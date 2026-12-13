@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson},pdftitle={Prescribing information variance at channel capacity}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Prescribed information variance}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 08\quad\textbar\quad Information theory and arithmetic}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}RESEARCH NOTE \enspace 08\hfill
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/notes/laws.tex}{Source and verification}\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Prescribing information variance at channel capacity\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright Rational channels, optimal likelihood laws and exact variance intervals\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
+\vspace{5pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+A channel can have many input distributions achieving its capacity.
+We ask which distributions of the information density can occur as
+the optimal input varies. For finite rational channels with rational
+optimal output, we characterize the entire polytope of likelihood
+laws by a common log mean and one reciprocal-moment condition.
+For the same rational channels and outputs at capacity $\log_2 B$
+with rational $B>1$, the possible intervals
+of information variances are exactly the intervals whose endpoints
+are finite sums of squared logarithms of positive rationals with
+nonnegative rational coefficients. If every channel entry must be
+positive, exactly the intervals with positive lower endpoint remain.
+Lean checks both directions of the variance interval classification,
+including the strictly positive variant. The general likelihood
+polytope converse is a written argument.
+A sharp bound quantifies the cost of excluding tiny likelihood
+ratios. We also give a conditional decision procedure for polynomial
+relations between the extremal variances of rational channels.
+\end{abstract}
+
+\Needspace{6\baselineskip}
+\section{A channel with two different optimal variances}
+
+Consider a channel with twelve output symbols. Its input symbols
+choose a row of probabilities. Use all twelve cyclic shifts of each
+of these two rows, with multiplicities indicated by underbraces:
+\[
+\begin{aligned}
+ u&=\tfrac1{12}\big(\underbrace{1/8,\ldots,1/8}_{4},
+                   \underbrace{1/2,\ldots,1/2}_{5},1,4,4\big),\\
+ v&=\tfrac1{12}\big(\underbrace{1/4,\ldots,1/4}_{8},1,1,4,4\big).
+\end{aligned}
+\]
+Every entry is positive. Each group of rows has uniform average.
+Relative to this average, subtract one bit from the information
+density. The resulting values on the first row are $-4,-2,-1,1$
+with respective probabilities $1/24,5/24,1/12,2/3$. On the second
+row they are $-3,-1,1$ with probabilities $1/6,1/6,2/3$.
+Both have mean zero. We will see that capacity is one bit and
+the variances at capacity fill precisely $[9/4,7/3]$ bits squared.
+The two distributions are mixed by the choice of input before
+transmission.
+
+Throughout, alphabets are finite and nonempty. Write $\log$ for
+base two and $\ln$ for the natural logarithm. A channel $W$ has
+probability rows $W_x$. For an input law $p$, its output law is
+$q=pW$. The joint law assigns mass $p_xW_{xy}$ to $(x,y)$.
+On positive-mass cells put
+\[
+ R=\frac{W_{xy}}{q_y},\qquad \imath=\log R,\qquad
+ I(p,W)=\mathbb E\imath,\qquad V(p,W)=\operatorname{Var}(\imath).
+\]
+Write $C=\max_p I(p,W)$ and let $\mathcal P_*$ be the maximizing
+input laws. We study $V_{\min}$ and $V_{\max}$, the extremes of
+$V$ over $\mathcal P_*$. These quantities occur in finite-blocklength
+coding \cite{ppv}. We use their definitions as information variances
+throughout, without asserting a uniform coding theorem over families
+of channels. The algebra and computation of maximizing distributions
+have a substantial literature, including Liang \cite{liang}. Our
+question is inverse. We prescribe the possible laws or their moments
+and construct a channel with exactly that set.
+
+\Needspace{6\baselineskip}
+\section{Which likelihood laws are possible?}
+
+A rational channel has rational transition probabilities. We first
+impose one additional hypothesis. The output law at capacity must
+be rational. No rationality is imposed on the input laws being
+optimized over.
+
+\begin{lemma}[The output at capacity]\label{center}
+Remove outputs which are identically unused. There is a unique
+output law $q_*$ among inputs at capacity. It has strictly positive
+entries. With $D$ denoting relative entropy in bits, put
+\[
+    \mathcal A=\{x:D(W_x\Vert q_*)=C\}.
+\]
+Then $D(W_x\Vert q_*)\le C$ for every $x$ and
+\[
+  \mathcal P_*=\{p\ge0:\ \sum_xp_x=1,\quad pW=q_*,\quad
+                                   p_x=0\text{ off }\mathcal A\}.
+\]
+\end{lemma}
+\begin{proof}
+Existence follows by continuity and compactness. Strict concavity
+of output entropy and linearity of the average row entropy give
+uniqueness of the output. If some reachable output has zero mass,
+mixing in a row that charges it with weight $t$ increases output
+entropy by $c t\log(1/t)+O(t)$ for $c>0$, whereas the change in
+mean row entropy is $O(t)$. This contradicts optimality. For a
+positive reference law $q$, expansion gives
+\begin{equation}\label{balance}
+    I(p,W)=\sum_x p_xD(W_x\Vert q)-D(pW\Vert q).
+\end{equation}
+At $q=q_*$ the final term has zero directional derivative at an
+optimal input. Mixing toward any row thus gives
+$D(W_x\Vert q_*)-C\le0$. Equality in the bound on $I$ requires
+both conditions in the display, and these suffice.
+\end{proof}
+
+Represent a probability law on a finite set of ratios by its vector
+of masses, adding zero coordinates as necessary. A rational law on
+positive rationals has rational masses and rational support points.
+
+\begin{theorem}[Likelihood law polytopes]\label{laws}
+For finite rational channels with rational optimal output, the possible
+sets of laws of $R$ at capacity $C$ are exactly the convex hulls of
+nonempty finite lists of rational laws $\pi_a$ on positive rationals
+satisfying
+\begin{equation}\label{fit}
+   \mathbb E_{\pi_a}\log R=C,\qquad
+   \mathbb E_{\pi_a}(1/R)\le1 .
+\end{equation}
+The sets realizable with every transition probability strictly
+positive are those for which the reciprocal inequality is equality
+throughout. All constructions may use a uniform optimal output.
+\end{theorem}
+\begin{proof}
+For necessity, Lemma~\ref{center} gives a rational polytope of
+optimizers after the active rows are identified. In particular
+its vertices are rational by linear elimination. With $q_*$ fixed,
+the distribution of $R$ is linear in $p$ and supported on positive
+rational values. Its image is therefore the convex hull of the laws
+at these vertices. The mean condition is automatic. In each active row
+\[
+           \mathbb E[1/R\mid x]=\sum_{y:W_{xy}>0}q_{*,y}\le1,
+\]
+with equality on positive rows.
+
+Conversely, choose one integer $N$ clearing all denominators of
+$\pi_a(r)/r$ over every atom of every law. In a row of type $a$
+put $N\pi_a(r)/r$ entries equal to $r/N$ for each $r$. These
+counts are integers and their sum is at most $N$. Fill the remaining
+places by zeros. The row sums to one. Against the uniform law $q$
+on $N$ symbols its likelihood ratio has precisely law $\pi_a$.
+
+Include every cyclic shift of every row as an input. All row divergences
+from $q$ are $C$. Averaging uniformly over the shifts of any type
+gives output $q$. Equation~\eqref{balance} becomes
+$I(p,W)=C-D(pW\Vert q)$, so an input is optimal exactly when its
+output is $q$. For any optimal input the law is the mixture of the
+$\pi_a$ with weights equal to the total input probabilities of the
+types. Conversely \emph{every} choice of those weights works by using
+uniform shifts within each type. If the reciprocal moments equal one,
+there are no empty places. This proves the assertion about positive
+channels as well.
+\end{proof}
+
+The theorem also prescribes the convex hull of the expectations of
+any fixed finite list of functions of the ratio. The same mixture
+weights must be used for all functions. In particular, as the log
+mean is fixed, the information variance is linear in these weights.
+
+\Needspace{6\baselineskip}
+\section{A complete interval prescription}
+
+Define the following cone over the nonnegative rationals, allowing
+the empty sum.
+\[
+ \mathcal V=\left\{\sum_{i=1}^l c_i(\log r_i)^2:
+       c_i\in\mathbb Q_{\ge0},\quad r_i\in\mathbb Q_{>0},\quad
+       l<\infty\right\}.
+\]
+We may replace any $r_i<1$ by its reciprocal. In particular all
+nonnegative rational numbers occur, by taking $r_i=2$.
+
+\begin{theorem}[Extremes at a fixed capacity]\label{var}
+Let $B>1$ be rational. Among finite rational channels with rational
+optimal output and capacity $C=\log B$, the possible pairs
+$(V_{\min},V_{\max})$ are exactly
+\[
+                 (u,v)\in\mathcal V^2,\qquad 0\le u\le v .
+\]
+Every intermediate value occurs on that same channel. If all entries
+must be positive, the only added requirement is $u>0$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{laws} the extrema are achieved at rational laws.
+Their variances are sums of the stated form since $R/B$ is rational.
+If the variance is zero then $R=B$ almost surely, and the reciprocal
+moment is $1/B<1$. This excludes zero for positive channels.
+
+For sufficiency we construct one law for each target, then use
+Theorem~\ref{laws}. Write $U=R/B$. We need $\mathbb E\log U=0$,
+$\mathbb E(\log U)^2=\sum_i c_i(\log r_i)^2$ and
+$\mathbb E(1/U)\le B$. Choose a large positive integer $m$ and
+use the atoms
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+$U$ & Mass\\
+\midrule
+$r_i^m$ & $c_i/[m(m+1)]$ for each $i$\\
+$1/r_i$ & $c_i/(m+1)$ for each $i$\\
+$1$ & $1-\sum_i c_i/m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Repeated atoms may be combined. Each pair contributes zero to the
+mean and exactly $c_i(\log r_i)^2$ to the second moment.
+The last mass is nonnegative when $m\ge\sum_i c_i$. Since $r_i\ge1$,
+\[
+   \mathbb E(1/U)\le1+\frac{\sum_i c_i(r_i-1)}{m+1}\le B
+\]
+for all sufficiently large $m$. The choice may be common to any
+finite list of targets. For the zero target the point mass at one
+suffices.
+
+For a positive target some $r_i>1$ has $c_i>0$. Reflect this same
+law by $U\mapsto1/U$. The two log moments are unchanged. The new
+reciprocal moment is at least $c_i r_i^m/[m(m+1)]$, which tends to
+infinity. For large $m$ a mixture of the original and reflected laws
+has reciprocal moment exactly $B$. Both moments being interpolated
+are rational, as is the mixing weight. This gives strictly positive
+rows. Taking just the endpoint laws completes the proof.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{A direct converse for the formal statement}
+
+The variance converse can bypass the vertex description.
+We give the argument because rational input probabilities are
+\emph{not} part of the hypothesis. Let $p$ attain either extreme
+variance and let its positive output $q_*$ be rational.
+
+First find a rational linear functional $f:\mathbb R\to\mathbb Q$
+with $f(1)>0$ and $f(p_x)>0$ for every $p_x>0$. Choose a basis of
+$\mathbb R$ over $\mathbb Q$. Only finitely many basis vectors occur
+in these finitely many coordinates and in one. Assign each of these
+basis vectors a rational number close enough to its real value to
+preserve all the strict inequalities. Extend by linearity, with
+arbitrary rational values on the rest of the basis. Put
+\[
+                        a_x=f(p_x)/f(1).
+\]
+Then $a$ is a rational probability vector with exactly the same
+support. Rationality of $W$ and $q_*$ gives $aW=q_*$.
+
+For small $\epsilon>0$ the vector $b=p+\epsilon(p-a)$ is still a
+probability law with the same output. On this set of inputs mutual
+information is linear. Since $p$ is an interior point of the segment
+from $a$ to $b$ when $a\ne p$, both endpoints attain capacity.
+On that segment information variance is also linear, because
+the mean and output law are fixed. Extremality at $p$ forces
+$V(a,W)=V(p,W)$. The expression
+\[
+     \sum_{x,y:\,a_x W_{xy}>0}a_x W_{xy}
+                     \log^2\!\left(\frac{W_{xy}}{Bq_{*,y}}\right)
+\]
+is therefore a presentation in $\mathcal V$ of the required
+endpoint. Here the coefficients and log arguments are rational.
+The sum itself may be transcendental.
+
+\Needspace{6\baselineskip}
+\subsection{Two small witnesses}
+
+For $B=5/4$ take cyclic shifts of two five-entry rows,
+\[
+        (1/4,1/4,1/4,1/4,0),\qquad (1/2,1/8,1/8,1/8,1/8).
+\]
+The centered log ratio in the first case is zero on its support.
+In the second it is equally likely to be $1$ or $-1$. Alongside
+the positive example in the introduction, this gives the following
+exact values in bits squared.
+% BEGIN CHECKED TABLE laws
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$2^C$ & Inputs & Outputs & All positive & $V_{\min}$ & $V_{\max}$\\
+\midrule
+$5/4$ & 10 & 5 & No & $0$ & $1$\\
+$2$ & 24 & 12 & Yes & $9/4$ & $7/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE laws
+
+\Needspace{6\baselineskip}
+\subsection{The cost of excluding small likelihoods}
+
+Why does the strictly positive construction use very small ratios?
+In this subsection let $X=\ln(R/B)$ and $V_e=\mathbb E X^2$ at
+an optimal input, so $V_e=(\ln 2)^2 V$. If every row in the
+support is positive, $\mathbb E e^{-X}=B$ and $\mathbb E X=0$.
+A lower bound on $X$ therefore constrains how small $V_e$ can be.
+
+\begin{proposition}[Sharp lower envelope]\label{sharp}
+Assume $B>1$ and $-X\le L$ almost surely, with all support rows
+positive. Necessarily $L>\ln B$. Write $v>0$ for the unique solution
+of
+\[
+           F_L(v)=\frac{v e^L+L e^{-v}}{L+v}=B .
+\]
+Then
+\[
+          V_e\ \ge\ Lv\ >\ \frac{(B-1)L^2}{e^L-1-L}.
+\]
+Equality in the first inequality holds precisely for the centered
+two-point law on $\{-L,v\}$. For rational $B>1$ and any $L>\ln B$,
+$Lv$ is the infimum over strictly positive rational channels with
+rational optimal output and optimal inputs satisfying the bound.
+It is attained in this class exactly when $e^L$, $e^v$ and $v/L$
+are rational.
+\end{proposition}
+\begin{proof}
+The variable $X$ cannot be constant. Consequently $e^L>B$.
+The function $F_L$ increases strictly from one to $e^L$ as $v$
+runs from zero to infinity. Its derivative has the sign of
+$e^{L+v}-1-L-v$.
+
+We give the exponential moment argument explicitly, in the spirit
+of Hoeffding's bounds \cite{hoeffding}. Let $Y=-X$ and
+$t=V_e/L>0$. The quadratic agreeing with $e^y$ at $L$ and tangent
+at $-t$ is an upper bound on $(-\infty,L]$, with equality only at
+the interpolation nodes. Indeed the remainder has the sign of
+$(y-L)(y+t)^2$ by the Hermite interpolation remainder formula.
+The expectation of the quadratic is determined by the first two
+moments. Evaluate it at the mean-zero law on $\{L,-t\}$, which
+has the same variance. This yields $B\le F_L(t)$ and the equality
+criterion. To see the simpler strict lower estimate, use
+\[
+      e^y=1+y+y^2\int_0^1(1-s)e^{sy}\,ds .
+\]
+The integral increases strictly with $y$. Apply this identity to
+the two-point law at $t=v$ and bound its integral by the value
+at $L$, strictly on the negative atom.
+
+For sharpness take rationals $r_k>1$ with $u_k=k\ln r_k\le L$
+and $u_k\to L$, discarding terms with $u_k\le\ln B$. For each
+$k$, at grid points $w=m\ln r_k$, $m=0,1,\ldots$, take the
+mean-zero law on $\{-u_k,w\}$, interpreted as the zero variable
+for $m=0$. Its exponential moment is $F_{u_k}(w)$ and its variance
+is $u_k w$. Find two consecutive grid points bracketing the
+solution of $F_{u_k}(w)=B$. Mix the two laws to achieve $B$
+exactly. The grid probabilities and exponential moments are
+rational, so the mixture weights are rational too. Thus $R=B e^X$
+has rational values and masses, mean log $\log B$ and reciprocal
+moment one. Theorem~\ref{laws} gives a strictly positive rational
+channel with this law at capacity. The grid spacing tends to zero
+and the roots converge to $v$ by strict monotonicity and continuity.
+The variances therefore tend to $Lv$.
+
+At exact equality, both values of $R$ are rational in the specified
+class. The law also has rational masses. Indeed every optimal input
+is a mixture of rational vertices and every vertex used in this
+mixture must have the same two-point law, since its support is
+contained in the two points and the mean is fixed. This forces
+$v/L$ rational. Conversely the three arithmetic conditions make the
+law realizable by Theorem~\ref{laws}.
+\end{proof}
+
+For instance, take $B=5/4$ and $L=\ln2$. Then $v=\ln2$ and the
+second row type of the five-output witness, used alone with its
+cyclic shifts, attains the infimum. In the twelve-output example
+the first row type has $L=4\ln2$ and $V_e=(9/4)(\ln2)^2$. The
+simpler estimate already gives $V_e>0.62$.
+
+\Needspace{6\baselineskip}
+\subsection{How many symbols pay for a large interval?}
+
+The common denominator in the construction can be very large.
+For one family the necessary dimension is determined up to a
+constant factor. The following construction uses a nonuniform
+optimal output to share the erasure symbols.
+
+\begin{proposition}[Dimension cost]\label{size}
+For integers $b\ge2$ and $m\ge1$ put $C=\log b$. There is a rational
+channel with $b^{m+1}+b$ inputs and as many outputs, capacity $C$ and
+variance interval $[0,mC^2]$. Every channel, including ones with
+irrational entries, attaining $mC^2$ at that capacity must have
+at least $e^{-2}b^{m+1}-1$ letters on \emph{each} side.
+\end{proposition}
+\begin{proof}
+Put $D=b^{m+1}$ and $t=1/(m+1)$. Use $D$ signal letters and $b$
+erasure letters. Each of the first $D$ rows identifies its own
+signal with probability $t$ and otherwise chooses a uniform
+erasure. Their average $q$ is uniform within each group. Each row
+has log ratio $(m+1)C$ with probability $t$ and zero otherwise.
+Its mean is $C$ and variance $mC^2$.
+
+Partition the outputs into $b$ equal-mass bins, each with $D/b$
+signals and one erasure. Append the $b$ conditionals of $q$ on
+these bins. Their equal mixture is $q$ and each has constant log
+ratio $C$. Thus \eqref{balance} proves the interval assertion.
+
+For the converse use natural logarithms temporarily. Discard inputs
+and outputs of probability zero at the chosen optimizer. Write
+$c=C\ln2$ and $d$ for the smaller alphabet size. For $r=W_{xy}/q_y$
+set $\phi(r)=r\ln r-r+1$ and $K_{xy}=q_y\phi(r)\ge0$. Every row
+sums to $c$ in these weights. The elementary inequality
+\[
+  r\ln^2 r\le (2+\max(0,\ln r))\phi(r)
+\]
+follows below one by differentiating $2\phi(r)-r\ln^2 r$.
+Above one the difference is $(r+1)\ln r-2(r-1)$, increasing
+from zero. Use zero-weight conventions at zero.
+Under the probability weights $p_x K_{xy}/c$, the mean of $r$ is
+at most $d$. For the input count use $p_x r\le1$ in each row.
+For the output count use $K_{xy}\le c$ and $\sum_xp_xr=1$ in
+each column. Jensen's inequality for $\ln(1+r)$ now bounds the
+uncentered second moment by $c(2+\ln(1+d))$. At the proposed
+variance this moment is $(m+1)c^2$. Rearrangement proves the bound.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\section{Arithmetic of the interval endpoints}
+
+The constructions above use elementary logarithm identities.
+There is an additional arithmetic description conditional on an
+explicit recent independence result. Let $K$ be the field of
+algebraic numbers in $\mathbb C$. We distinguish two inputs from
+the source file \cite{logs}.
+\begin{description}
+\item[(P)] The natural logarithms of all primes are algebraically
+independent over $K$.
+\item[(L)] A rationally linearly independent family of logarithms of
+positive algebraic numbers is algebraically independent over $K$.
+\end{description}
+The first is a restriction of the declaration adjoining $\pi$ to
+the prime logarithms. The second uses the separate logarithms
+declaration. A \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49117855320}{source build} checked the types and axioms of both declarations.
+The deductions here are written. We keep the inputs visible to identify precisely what
+is used below. They are unnecessary for Theorems~\ref{laws} and
+\ref{var}.
+
+\begin{proposition}[A rational Gram matrix]\label{gram}
+Let $z$ list $1$ followed by the binary logarithms of the odd primes
+in increasing order. Then $\mathcal V$ consists of
+$z^\top A z$ with $A$ a finitely supported rational symmetric
+positive semidefinite matrix. Under (P), $A$ is unique and the least
+number of nonzero summands in a presentation of this value is its
+rank. Under (P), the algebraic members of $\mathcal V$ are precisely the
+nonnegative rationals.
+\end{proposition}
+\begin{proof}
+Factoring a rational into primes writes its binary logarithm as an
+integer linear form in $z$. A sum of squares is therefore of the
+stated type. Conversely, split off a positive diagonal pivot by
+completing a square over the rationals. The remainder is again
+positive semidefinite, of rank one less. A matrix with zero diagonal
+and this positivity is zero. This produces as many squares as the
+rank with positive rational weights. Clearing the denominators of
+each linear form and absorbing their squares into the coefficient
+gives the required representation.
+
+Under (P), the nonconstant coordinates of $z$ are algebraically
+independent over $K$. Clear powers of $\ln2$ in a proposed relation
+and specialize its formal coordinate to one to see that a nonzero
+relation would remain nonzero. Thus comparing coefficients, including
+the linear and constant terms, determines $A$. Each summand contributes
+rank at most one. A value in $K$ requires all nonconstant coefficients
+to vanish, leaving a nonnegative rational.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{When the optimal output need not be rational}
+
+For this subsection only the entries of $W$ must be rational.
+They are given as exact fractions. This input convention matters for
+computability questions \cite{boche}. The following argument makes no
+claim about expressions by radicals for channel optimizers
+\cite{liang}.
+
+\begin{theorem}[Algebraic data and comparison]\label{decision}
+For any finite rational channel, $B=2^C$, the optimal output and
+the vertices of $\mathcal P_*$ are effectively algebraic.
+Assuming (L), polynomial equalities and real order comparisons
+with real algebraic coefficients among the capacities and endpoint
+variances of finitely many such channels are decidable.
+\end{theorem}
+\begin{proof}
+Remove unused columns. Take $D$ a common denominator of all entries.
+For $q>0$ impose the probability constraints on $p$, $q=pW$,
+$B>0$ and the polynomial tests
+\[
+       \prod_{y:W_{xy}>0} W_{xy}^{DW_{xy}}
+          \le B^D\prod_{y:W_{xy}>0} q_y^{DW_{xy}}
+             \quad\text{for every }x,
+\]
+with equality on the rows where $p_x>0$. These are exactly the
+divergence conditions of Lemma~\ref{center}. Conversely,
+\eqref{balance} proves optimality from these tests. The projection
+onto $(B,q)$ is a singleton. Real closed field quantifier elimination
+\cite{bpr} therefore gives algebraic values effectively. Fix them,
+test the active rows exactly, then enumerate the vertices of the
+resulting linear system over the real algebraic numbers.
+
+Every vertex variance is a quadratic expression in normalized
+logarithms of positive algebraic numbers, with real algebraic
+coefficients. The minimum and maximum occur at vertices since the
+mean and output law are fixed. It suffices to decide the sign of a
+polynomial in finitely many such logarithms, including the expressions
+for $C$ itself.
+
+Include $2$ in the list of arguments. Run two searches in parallel.
+First enclose the real expression by rational intervals of shrinking
+width, stopping if the enclosure misses zero. Second enumerate all
+integer exponent vectors and check exactly whether the corresponding
+product of the arguments is one. Each successful test gives a
+homogeneous rational linear relation on the natural logarithms.
+After dividing by $\ln2$ fix the coordinate of $2$ at one.
+Eliminate dependent variables in the current affine system and
+test whether the polynomial reduces identically to zero. If so,
+stop with equality. Both stopping rules are unconditionally sound.
+The premise (L) is used only to guarantee termination when the
+polynomial value is zero.
+
+A nonzero number is detected by the first search. In the zero case
+a finite basis of all rational linear relations eventually occurs
+in the second. Complete the independent coordinates starting with
+$\ln2$. By (L) and the same normalization argument as before, the
+remaining normalized coordinates have no polynomial relation over
+$K$. Thus the second search detects equality. This proves termination
+without a bound on the heights of the multiplicative relations.
+\end{proof}
+
+There is a useful test for algebraicity of a particular vertex
+variance. Under (L), this holds exactly when every positive joint
+cell at that vertex satisfies
+\[
+                     W_{xy}/(Bq_y)\in2^{\mathbb Q}.
+\]
+Indeed, in independent normalized coordinates each centered log is
+an affine form. If the quadratic sum is constant, every pure-square
+coefficient is zero. Each such coefficient is a sum of squares
+with strictly positive real weights on those cells. All slopes
+therefore vanish, and the remaining constants are rational.
+Conversely rational centered logs give algebraic variance. Testing
+a positive algebraic number $a$ of degree $d$ for membership in
+$2^{\mathbb Q}$ reduces to checking that $a^d$ is an integral
+power of two, allowing negative exponents. If $a^n=2^m$ in lowest
+terms, taking the field norm and the valuation at two gives $n\mid d$.
+
+\Needspace{6\baselineskip}
+\section{Reproduction and scope}
+
+The Lean project uses natural logarithms. Multiply a bit mean by
+$\ln2$ and a variance in bits squared by $(\ln2)^2$. The declaration
+\texttt{Law.realization} constructs a common finite alphabet and
+characterizes the optimal inputs for the cyclic channel. The lemma
+\texttt{Law.mixture} treats every real test function of the ratio.
+The theorems \texttt{prescribe\_channel} and
+\texttt{prescribe\_interval} give the prescribed moments of the
+actual joint information density under all optimal input laws.
+The component bound for the smaller alphabet in
+Proposition~\ref{size} is checked for balanced rows.
+The theorem \texttt{Endpoints.classification} states the complete
+equivalence of Theorem~\ref{var} in natural units, for each ordered
+pair of endpoints and with a flag requiring strict positivity.
+Its channel side includes a positive rational output common to all
+optimizers after removal of unused symbols. Its other side quantifies
+over finite rational presentations of the two variances. It uses no
+transcendence hypothesis. The necessity of the full likelihood-polytope
+description, the sharp lower envelope and its attainment criterion,
+the dimension construction, and the arithmetic applications are
+written arguments.
+
+The diagnostic reconstructs both small channel matrices and checks
+26 mixtures of their input laws. Independently of \eqref{balance},
+the exact row entropies equal $\log N-C$ for $N$ outputs. The
+uniform input attains output entropy $\log N$. Appending the uniform
+row, whose entropy is strictly larger, forces that new input to
+have zero mass at capacity. Starting with the nonnegative orthant,
+the diagnostic intersects the homogeneous constraints for uniform
+output one at a time and normalizes the final extreme rays. The
+five- and twelve-output examples give $7$ and $3971$ vertices with
+$3$ and $208$ distinct vertex variances respectively. At each step
+two rays are adjacent precisely when no third ray has support in
+their combined support, since faces are obtained by setting
+coordinates to zero. Retain the rays on the new hyperplane and
+intersect it with the adjacent pairs on opposite sides.
+
+There are also $126$ exact tests of the exponential-moment
+bracketing construction, including the two-point equality above.
+The diagnostic checks 480 row laws grouped
+into 160 triples, half of them requiring positive entries. It compares
+the rational coefficients of the first moment and rational Gram
+coefficients of the second, retaining the counts of repeated outputs
+instead of allocating very large matrices. The largest common output
+count in these checks has 767 binary digits. The dimension examples
+are expanded directly for nine pairs $(b,m)$, totaling 508 rows.
+These are tests of the formulas. They give no general efficiency
+guarantee for the common-denominator construction.
+
+\Needspace{10\baselineskip}
+\section*{Evidence and scope}
+\begingroup\small\raggedright
+The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-center}{\textbf{Mutual information against a reference output.}} \texttt{Laws.\allowbreak{}out\_\allowbreak{}prob}, \texttt{Laws.\allowbreak{}center}, \texttt{Laws.\allowbreak{}strict\_\allowbreak{}kl}, \texttt{Laws.\allowbreak{}balanced\_\allowbreak{}capacity}. The change of output identity, strict relative entropy and the capacity and maximizing condition when all rows have equal divergence.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-common-alphabet}{\textbf{Finite realization of rational likelihood laws.}} \texttt{Laws.\allowbreak{}Law.\allowbreak{}counts}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}one\_\allowbreak{}alphabet}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}Carries.\allowbreak{}prob}. The reciprocal condition gives integral frequencies for all rows on a single alphabet. Each row represents the required ratio law against a uniform reference.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-likelihood}{\textbf{Prescribing optimal likelihood laws.}} \texttt{Laws.\allowbreak{}Law.\allowbreak{}prior\_\allowbreak{}prob}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}uniform\_\allowbreak{}output}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}mixed\_\allowbreak{}prior}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}mixed\_\allowbreak{}prob}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}mixture}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}all\_\allowbreak{}laws}, \texttt{Laws.\allowbreak{}Law.\allowbreak{}realization}. A channel of cyclic shifts has the given capacity in nats. Every mixture of the stated ratio laws has an optimizing input and every optimizer gives such a mixture.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-moments}{\textbf{Centered moments with rational frequencies.}} \texttt{Prescribe.\allowbreak{}law\_\allowbreak{}moments}, \texttt{Prescribe.\allowbreak{}prescribe}. A family of paired atoms realizes prescribed sums of weighted log squares with a common capacity and the necessary reciprocal budget.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-interval}{\textbf{Exact interval at prescribed rational exponential capacity.}} \texttt{Prescribe.\allowbreak{}prescribe\_\allowbreak{}channel}, \texttt{Prescribe.\allowbreak{}prescribe\_\allowbreak{}interval}. A single finite rational channel has exactly the prescribed interval of optimal information variances in nats squared. Zero transition entries are allowed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-positive}{\textbf{Strictly positive interval construction.}} \texttt{Prescribe.\allowbreak{}full\_\allowbreak{}row}, \texttt{Prescribe.\allowbreak{}positive\_\allowbreak{}interval}, \texttt{Prescribe.\allowbreak{}zero\_\allowbreak{}impossible}. Positive lower endpoints can be realized without a single zero transition probability. Conversely, positive entries and positive capacity rule out zero variance even over the reals.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-fiber}{\textbf{Replacing extreme inputs by rational ones.}} \texttt{Endpoints.\allowbreak{}positive\_\allowbreak{}projection}, \texttt{Endpoints.\allowbreak{}rational\_\allowbreak{}input}, \texttt{Endpoints.\allowbreak{}information\_\allowbreak{}le}, \texttt{Endpoints.\allowbreak{}stationary}, \texttt{Endpoints.\allowbreak{}necessary}. A rational linear projection preserves signs on finitely many positive coordinates. Inside a rational output fiber, extrapolation preserves the variance at an extreme optimizer.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-interval-iff}{\textbf{Complete variance interval classification.}} \texttt{Endpoints.classification}. For each rational B greater than one and ordered pair of real endpoints, existence of a rational matrix at capacity ln B with common positive rational output and exactly that interval is equivalent to membership of both endpoints in the log-square cone. Requiring a positive matrix adds exactly a positive lower endpoint.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-input-tilt}{\textbf{The smaller alphabet in the second moment bound.}} \texttt{Dispersion.\allowbreak{}input\_\allowbreak{}moment}, \texttt{Dispersion.\allowbreak{}smaller\_\allowbreak{}alphabet}. For balanced rows the tilted first moment and variance bounds use the smaller alphabet.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-normalize}{\textbf{Algebraically independent coordinates after division by one of them.}} \texttt{Entropy.\allowbreak{}normalize}, \texttt{Entropy.\allowbreak{}relation\_\allowbreak{}test}. Clear powers of a common denominator and drop its coordinate. Polynomial relations in derived observables then reduce to polynomial substitution.
+\par\textbf{Partially formalized.} Converse on rational channels with rational optimal output. Dimension needed for a wide interval of variances.
+\par\textbf{Written proof.} Sharp variance floor for bounded likelihood losses.
+\par\textbf{Conditional.} Exact arithmetic of optimal variances.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
+\par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, proposed the elementary positivity bound, an independent vertex computation and the separation of soundness from termination. Codex derived the sharp two-point infimum, its rational attainment condition and the full interval proof in Lean. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/laws.md}{reading record}.
+This research note makes no claim of peer review or priority.
+\par\endgroup
+\Needspace{12\baselineskip}
+
+\begin{thebibliography}{9}
+\bibitem{ppv} Y. Polyanskiy, H. V. Poor and S. Verd\'u,
+\href{https://doi.org/10.1109/TIT.2010.2043769}{Channel coding rate
+in the finite blocklength regime}, IEEE Trans. Inform. Theory 56
+(2010), 2307--2359.
+\bibitem{hoeffding} W. Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability
+inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\bibitem{liang} X.-B. Liang,
+\href{https://doi.org/10.1109/TIT.2007.915703}{An algebraic, analytic,
+and algorithmic investigation on the capacity and capacity-achieving
+input probability distributions of finite-input-finite-output
+discrete memoryless channels}, IEEE Trans. Inform. Theory 54 (2008),
+1003--1023.
+\bibitem{logs} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean}
+{Numerical periods of mixed Tate motives and 1-motives},
+Lean declarations for prime and algebraic logarithms (2026).
+\bibitem{boche} H. Boche, R. F. Schaefer and H. V. Poor,
+\href{https://arxiv.org/abs/2202.12617}{Algorithmic computability and
+approximability of capacity-achieving input distributions}, arXiv:2202.12617v2 (2023).
+\bibitem{bpr} S. Basu, R. Pollack and M.-F. Roy,
+\href{https://doi.org/10.1145/235809.235813}{On the combinatorial and
+algebraic complexity of quantifier elimination}, J. ACM 43 (1996),
+1002--1045.
+\end{thebibliography}
+\end{document}

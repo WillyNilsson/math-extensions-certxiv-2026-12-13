@@ -1,0 +1,1133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson},pdftitle={Reliability of entanglement distillation with many helpers}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Entanglement distillation with many helpers}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 12\quad\textbar\quad Quantum information}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}RESEARCH NOTE \enspace 12\hfill
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/notes/assistance.tex}{Source and verification}\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Reliability of entanglement distillation with many helpers\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright Error exponents and the joint fluctuations of minimum cuts\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
+\vspace{5pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+Two specified parties want maximally entangled pairs from a known
+pure state. Any number of other laboratories may help by local
+operations and classical communication. We give bounds on the
+failure probability at finite block length in terms of the large
+Schmidt coefficients across the cuts separating the two parties.
+They determine the rate at every positive direct error exponent,
+extending the tripartite formula to arbitrarily many helpers.
+The same result holds for infidelity. At the entropy threshold
+all minimizing cuts enter a joint Gaussian limit, even when their
+marginal observables do not commute. With two independent W states
+and separate helpers, the limiting probability of success at the
+threshold is $\arcsin(1/4)/\pi$, about $8.04\%$.
+The proof also gives a restricted simultaneous smoothing theorem
+and a convex characterization of the fidelity exponent above
+capacity. The operational results are written proofs. Lean checks
+selected inequalities.
+\end{abstract}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\te}{\mathrm{tail}}
+\newcommand{\Cuts}{\mathcal C}
+\newcommand{\tight}{\mathcal I}
+\newcommand{\Bell}{\Phi}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+
+\Needspace{6\baselineskip}
+\section{Four cuts with the same entropy}
+
+Alice and Bob share two independent copies of the three-qubit
+state
+\[
+             \ket W=(\ket{100}+\ket{010}+\ket{001})/\sqrt3 .
+\]
+Each holds one qubit of each copy. Charlie holds the third qubit
+of the first copy and Dana the third of the second. All four
+laboratories can act on their own registers and talk to each other.
+They wish to turn many repetitions of this resource into Bell
+pairs between Alice and Bob.
+
+\begin{center}
+\begin{minipage}{0.45\linewidth}\centering
+\begingroup\setlength{\unitlength}{0.98pt}
+\begin{picture}(196,134)
+\color{navy}\linethickness{1.2pt}
+\Line(24,66)(96,108)\Line(168,66)(96,108)
+\Line(24,66)(96,24)\Line(168,66)(96,24)
+\color{accent}\linethickness{1.9pt}
+\Line(24,66)(168,66)
+\put(24,66){\circle*{10}}\put(168,66){\circle*{10}}
+\put(96,108){\circle{10}}\put(96,24){\circle{10}}
+\color{navy}
+\put(11,66){\makebox(0,0){$A$}}
+\put(181,66){\makebox(0,0){$B$}}
+\put(96,124){\makebox(0,0){$C$}}
+\put(96,8){\makebox(0,0){$D$}}
+\put(96,84){\makebox(0,0){$W_1$}}
+\put(96,48){\makebox(0,0){$W_2$}}
+\end{picture}\endgroup
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}\small
+{\sffamily\bfseries\color{navy}The two-helper example}\par
+Each triangle represents one shared state. Its edges are guides
+to the eye. The parties have no additional pair resources.
+
+\smallskip
+All four cuts separating $A$ and $B$ have entropy
+$H=2h_2(1/3)$ bits. At $\lfloor nH\rfloor$ requested pairs the
+limiting success probability is
+\[
+             \frac1\pi\arcsin\frac14=0.0804306\ldots .
+\]
+\end{minipage}
+\end{center}
+
+Each cut alone would give a limit of one half if laboratories
+on the same side could collaborate as a single party. What
+forces the much lower success probability? The fluctuations
+at the four cuts are correlated. We show that, to second order,
+the worst fluctuation determines the answer. The proof covers
+arbitrary pure inputs, including ones whose cut projections cannot
+be measured together.
+
+\Needspace{6\baselineskip}
+\subsection{Resources and conventions}
+
+There are two distinct terminals $A,B$ and $h\ge0$ helpers.
+The known joint input $\psi$ is a unit vector on a tensor product
+of finite-dimensional complex Hilbert spaces, one per laboratory.
+The number of laboratories is fixed in the asymptotic statements.
+Only local operations and classical communication (LOCC) are
+available. We allow unrestricted private workspaces initialized
+locally, and arbitrary finite protocols with finite outcome sets.
+Each laboratory can act jointly on all its copies. The target is
+\[
+              \ket{\Bell_K}=K^{-1/2}\sum_{i=1}^K\ket i_A\ket i_B .
+\]
+When $K$ is a power of two this is $\log K$ Bell pairs.
+All logarithms are base two except $\ln$.
+
+Write $P_K(\psi)$ for the supremal probability of an exact
+output with a public success flag, and $F_K(\psi)$ for the
+supremal squared fidelity of the unconditional output to that
+pure target. We have $P_K\le F_K$. In either case all other
+systems may be discarded. The fidelity convention gives the
+overlap $\langle\Bell_K|\rho|\Bell_K\rangle$. In particular the failure probability in $1-P_K$ is charged
+even if failure leaves other entanglement available.
+
+Let $\Cuts$ contain all $2^h$ sets $X$ of laboratories that contain
+$A$ and exclude $B$. Each represents the cut $X:X^c$ once.
+Write $\rho_X$ for the reduction of $\psi$ to $X$, $p_X$ for
+its eigenvalue list, and $S_X$ for the entropy of $p_X$.
+The positive entries are the squared Schmidt coefficients.
+Use the same notation on either side of a cut when only nonzero
+eigenvalues matter. Denote the matrix flattening of a vector $v$
+at $X$ by $v[X]$. Its Hilbert--Schmidt norm equals $\|v\|$.
+For $u>0$ put
+\[
+         b_X(\psi,u)=\sum_{p_X(i)>u}p_X(i),\qquad
+         H=\min_{X\in\Cuts} S_X .
+\]
+
+\Needspace{6\baselineskip}
+\subsection{Prior results and scope}
+
+Smolin, Verstraete and Winter \cite{svw} and Horodecki,
+Oppenheim and Winter \cite{how} established the first-order
+entanglement of assistance law. The rate with vanishing error
+is $H$. For ordinary bipartite concentration the reliability
+tradeoff was studied by Hayashi and coauthors \cite{hk},
+and second-order asymptotics by Datta and Leditzky \cite{dl}.
+
+Vrana \cite{vrana} determined the direct and strong converse
+exponents for a pure tripartite input. His Theorem 4.3 gives
+the direct rate in the presence of one helper. In the discussion
+on p.~29 he explains how to extend the zero-error rate to any
+fixed number of helpers. He points out a difficulty with the
+direct exponent. A projection on one side of a cut may require a
+joint operation in distinct laboratories.
+
+Our earlier work on state preparation along a tree \cite{tree}
+uses ordered products of spectral projections for a family of
+nested or disjoint cuts. Here the task is distillation, and two
+minimizing cuts can cross. Equality in strong subadditivity
+will account for the vanishing mean commutator in this case.
+
+We address the direct exponent using a separate analytical comparison
+at each cut and a common physical measurement. This gives
+Theorem~\ref{oneshot} and the general direct rate in
+Theorem~\ref{direct}. The additional question of how different
+minimizers interact at the entropy threshold leads to
+Theorem~\ref{gauss}. Section~\ref{convex} treats an optimization
+with a simultaneous constraint on every separating cut. Its
+regularization describes the strong converse exponent for
+\emph{fidelity}. We make no corresponding claim about the full
+strong converse exponent for exact heralded success.
+
+\Needspace{6\baselineskip}
+\section{A finite-block comparison}\label{finite}
+
+Put
+\[
+  m_h(T)=\lceil\log(256\cdot 2^h T)\rceil,\qquad
+  L_h(T)=8m_h(T)\qquad(T\ge1).
+\]
+The following bound has no dependence on the dimensions of the
+laboratories. In particular it applies unchanged if each helper
+has a large ancillary space.
+
+\begin{theorem}\label{oneshot}
+For every $K\ge1$ and $c>1$,
+\begin{equation}\label{lower}
+ (1-c^{-1/2})^2\max_{X\in\Cuts} b_X(\psi,c/K)
+       \le 1-F_K(\psi)\le 1-P_K(\psi).
+\end{equation}
+For $T\ge1$ and $K\le T/[2(4L_h(T))^h]$,
+\begin{equation}\label{upper}
+           1-P_K(\psi)\le 2\cdot4^h
+                  \sum_{X\in\Cuts} b_X(\psi,1/T).
+\end{equation}
+If every initial squared Schmidt coefficient on the separating
+cuts is at most $1/T$, a deterministic exact protocol exists for
+$K\le T/L_h(T)^h$.
+\end{theorem}
+
+A helper measures only once and can use previous announcements
+to choose its measurement. The last two parties perform ordinary
+bipartite concentration. All statements concern existence. No
+bound on the classical cost of designing a measurement is needed.
+
+\Needspace{6\baselineskip}
+\subsection{A common vector for the converse}
+
+For a channel with output the two $K$-dimensional terminals,
+take an isometric dilation $J$. Project $J\psi$ onto $\Bell_K$
+at the output and normalize the environment vector to get $e$.
+Use any unit vector at zero. Then
+\[
+  v=J^*(\Bell_K\otimes e),\qquad \|v\|\le1,\qquad
+  |\langle v,\psi\rangle|^2=F ,
+\]
+where $F$ is the squared fidelity of this protocol. For every
+separating cut $X$ and unit vector $u$ product across $X:X^c$,
+the output on $u$ is separable between the terminals. Its
+squared fidelity is at most $1/K$ by Cauchy--Schwarz on pure
+products and convexity. Consequently
+\begin{equation}\label{common}
+   \|v[X]\|_{\op}^2\le 1/K \qquad(X\in\Cuts).
+\end{equation}
+The same vector satisfies all these inequalities. In fact only
+preservation of separability in the stated input-output sense
+was used.
+
+Set $w=\langle v,\psi\rangle v$, with inner products linear in
+the second argument. Then $\|\psi-w\|^2\le 1-F$. If $P$ projects
+onto the $r$ eigenvectors of $\rho_X$ with eigenvalues greater
+than $c/K$, put $b=\|P\psi\|^2=b_X(\psi,c/K)$, with the
+unmentioned factors acting as identities. We have
+$\|Pw\|\le\sqrt{r/K}\le\sqrt{b/c}$, proving \eqref{lower}.
+
+\Needspace{6\baselineskip}
+\subsection{A finite measurement with all outcomes controlled}
+
+We need a local measurement for which several bounds hold on
+every outcome. The scalar sign argument below was suggested by
+GPT-6.3 Astra in a reading of our earlier work on conference keys
+\cite{keys}. We give the proof here. Vrana's deterministic
+argument \cite{vrana} also uses a convex hull of acceptable
+measurement vectors.
+
+\begin{lemma}\label{signs}
+Let $z$ be uniform on $\{-1,1\}^d$. If a set of bad signs has
+probability less than $1/60$, then there are weights $w_z\ge0$
+on the other signs with $\sum w_z=1$ and
+$\sum w_z zz^*=I_d$.
+\end{lemma}
+\begin{proof}
+Otherwise separate the identity strictly from the convex hull
+of the good matrices, then subtract the mean. This gives
+$Y=\sum_{i<j} a_{ij}z_i z_j$ with real coefficients, negative
+on all good signs. Its mean is zero, with
+$\sigma^2=\E Y^2=\sum a_{ij}^2>0$. Expand the fourth moment.
+An edge denotes a pair $i<j$. All vertex degrees must be even.
+Paired equal edges contribute at most $3\sigma^4$. Four distinct
+edges must form a cycle, and their contribution is at most
+$3\Tr B^4$ for the symmetric zero-diagonal matrix with entries
+$|a_{ij}|$. Each cycle has 24 orderings and eight oriented
+traversals with a marked start. Since
+$\Tr B^4\le(\Tr B^2)^2=4\sigma^4$, we get $\E Y^4\le15\sigma^4$.
+H\"older gives $\E|Y|\ge\sigma/\sqrt{15}$.
+Use $\E Y_+=\E |Y|/2$ and Cauchy--Schwarz to obtain
+$\Pr(Y>0)\ge1/60$, a contradiction.
+\end{proof}
+
+We use a trace-moment estimate for Rademacher series.
+Related matrix concentration bounds appear in \cite{tropp}.
+Keeping the initial second moment in the proof avoids an
+ambient dimension factor.
+
+\begin{lemma}\label{matrix}
+Let $t>0$. Suppose the rectangular complex matrices $N_i$ obey
+\[
+  \sum_i\|N_i\|_{\hs}^2\le 1,\qquad
+  \sum_i N_iN_i^*\le t I,\qquad \sum_i N_i^*N_i\le t I .
+\]
+For independent uniform signs $z_i$ and integer $m\ge1$,
+\begin{equation}\label{moment}
+        \E\left\|\sum_i z_iN_i\right\|_{\op}^{2m}
+                  \le 2(\pi m)^m t^{m-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Hermitian dilations
+$D_i=\left(\begin{smallmatrix}0&N_i\\N_i^*&0\end{smallmatrix}\right)$.
+Then $\sum D_i^2\le t I$. For $G=\sum g_iD_i$ with independent
+standard real Gaussians, $\E\Tr G^2\le2$. At each $j\ge2$,
+Gaussian integration by parts gives
+\[
+ \E\Tr G^{2j}
+ =\sum_i\sum_{k=0}^{2j-2}
+       \E\Tr(D_iG^kD_iG^{2j-2-k})
+ \le(2j-1)t\,\E\Tr G^{2j-2}.
+\]
+Indeed in an eigenbasis of $G$ bound each product of powers of two
+eigenvalues in absolute value by the weighted arithmetic mean of
+their absolute $(2j-2)$nd powers. The weights on a pair of indices
+are the symmetric squared moduli of the entries of $D_i$. This
+bounds the individual trace by $\Tr(D_i^2 G^{2j-2})$.
+
+Conditional on the Gaussian signs, the mean of $G$ is
+$\sqrt{2/\pi}\sum z_iD_i$. Jensen for the operator norm raised
+to $2m$ and $\|G\|_{\op}^{2m}\le\Tr G^{2m}$ prove \eqref{moment},
+since $(\pi/2)^m(2m-1)!!\le(\pi m)^m$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{Eliminate a helper}
+
+At a given step let the normalized current pure state be $\xi$.
+Choose an eigenbasis of the next helper's reduced density matrix
+and write $\xi=\sum_i\ket i \xi_i$. The vectors $\xi_i$ are
+orthogonal, possibly zero. For any sign vector $z$ the contraction
+$\xi_z=\sum z_i\xi_i$ therefore has norm one.
+
+Fix one cut $X:Y$ of the remaining laboratories separating
+$A$ from $B$. Flatten $\xi_i$ to matrices $M_i$ in that order.
+There are two predecessor cuts. One puts the helper on the $X$
+side and one on the $Y$ side. The two reductions on $X$ and
+$Y$ alone have matrices $\sum M_iM_i^*$ and
+$(\sum M_i^*M_i)^{\mathsf T}$ in the chosen bases.
+Let $P,Q$ project onto the eigenvalues at most $t$ of the first
+sum and the untransposed second sum. Define
+\[
+             N_i=P M_i Q,\qquad R_i=M_i-N_i .
+\]
+Then the hypotheses of Lemma~\ref{matrix} hold. For example
+$\sum N_iN_i^*\le P(\sum M_iM_i^*)P\le t I$. Also
+\begin{equation}\label{residual}
+      \sum\|R_i\|_{\hs}^2
+             \le b_X(\xi,t)+b_Y(\xi,t).
+\end{equation}
+Here $X$ and $Y$ on the right are the two old cut sides that
+exclude the helper. Decompose the removed part into $(I-P)M_i$
+and $PM_i(I-Q)$, orthogonal in Hilbert--Schmidt inner product.
+
+The projections $P,Q$ are used only to estimate this one cut.
+They can differ from cut to cut, even on overlapping subsystems.
+The actual helper measurement will act in the single eigenbasis
+chosen before considering any cut.
+
+Take $t\ge1/T$, $m=m_h(T)$ and $L=L_h(T)$.
+By Lemma~\ref{matrix} and Markov's inequality, for each cut
+\[
+ \Pr\left\{\left\|\sum z_i N_i\right\|_{\op}^2>Lt\right\}
+    \le 2t^{-1}(\pi/8)^m\le 2T2^{-m}.
+\]
+The union over at most $2^h$ cuts has probability at most $1/128$.
+Lemma~\ref{signs} gives weights supported entirely on good signs.
+Use the finite POVM with bras $\sqrt{w_z}\,z^*$ in the chosen
+eigenbasis and announce $z$. Its outcome probability is exactly
+$w_z$, with remaining normalized vector $\xi_z$.
+
+For a fixed outcome let $J$ project onto the eigenvalues of the
+new $X$ marginal larger than $4Lt$. Put $r=\operatorname{rank}J$
+and $b=\|J\sum z_iM_i\|_{\hs}^2$. Then $b\ge4rLt$ while
+$\|J\sum z_i N_i\|_{\hs}\le\sqrt{rLt}\le\sqrt b/2$. Consequently
+\[
+  b=b_X(\xi_z,4Lt)\le 4\left\|\sum z_i R_i\right\|_{\hs}^2 .
+\]
+Averaging with the \emph{actual} weights gives
+\begin{equation}\label{step}
+ \sum_z w_z b_X(\xi_z,4Lt)\le4\sum_i\|R_i\|_{\hs}^2
+                      \le4(b_X(\xi,t)+b_Y(\xi,t)).
+\end{equation}
+The first inequality uses the identity second moment, even though
+the signs under this distribution may be dependent.
+Summing over the new cuts counts each old cut once.
+
+\Needspace{6\baselineskip}
+\subsection{Completion of Theorem~\ref{oneshot}}
+
+Start at $t=1/T$ and use \eqref{step} conditionally at every
+elimination. After $h$ steps the only remaining cut separates
+$A$ and $B$. Its expected mass above $(4L)^h/T$ is at most
+$4^h$ times the original sum of tails.
+
+For each remaining pure bipartite state, project on one side onto
+the Schmidt probabilities at most $1/(2K)$. If the retained mass
+is at least $1/2$, the normalized state after success has maximum
+Schmidt probability at most $1/K$ and yields $\Bell_K$ exactly
+by Nielsen's majorization criterion \cite{nielsen}. Equivalently
+its Schmidt probabilities are a convex combination of uniform
+laws on $K$-subsets. One terminal can realize this mixture by a
+diagonal measurement and both can relabel on the announced
+subset. If the retained mass is less than $1/2$, declare failure.
+In either case failure costs at most twice the mass over $1/(2K)$.
+This proves \eqref{upper} in its stated range.
+
+When all predecessor tails vanish there is no residual, so every
+branch has maximum squared Schmidt coefficient at most $Lt$.
+Use $L$ in place of $4L$ at each step and apply majorization
+directly at the end. This proves the deterministic assertion.
+\hfill$\square$
+
+\Needspace{6\baselineskip}
+\section{Exponential reliability}\label{reliability}
+
+For $n$ copies let the requested size be $K_n$. We may take
+powers of two. For $r>0$ define $\mathcal R_P(r)$ as the supremum
+of $\limsup_n n^{-1}\log K_n$ subject to
+\[
+  \liminf_n -n^{-1}\log\bigl(1-P_{K_n}(\psi^{\otimes n})\bigr)\ge r,
+\]
+with $-\log0=+\infty$. Define $\mathcal R_F(r)$ similarly for
+infidelity. Supremal success probabilities can equivalently be
+approached to within $2^{-n^2}$ using finite protocols.
+
+For probability lists on the support of $p$ use
+\[
+  \ell_p(q)=\sum_i q_i\log(1/p_i),\quad
+  D(q\|p)=\sum_i q_i\log(q_i/p_i),\quad
+  H_\alpha(p)=\frac{\log\sum_i p_i^\alpha}{1-\alpha}.
+\]
+Zero-mass terms are zero. Denote by $H_\infty(p)$ the negative
+logarithm of its largest entry.
+
+\begin{theorem}\label{direct}
+For any positive finite $r$,
+\begin{align}
+  \mathcal R_P(r)=\mathcal R_F(r)
+     &=\min_{X\in\Cuts}\min_{q:\ D(q\|p_X)\le r}\ell_{p_X}(q)
+       \label{primal}\\
+     &=\min_{X\in\Cuts}\sup_{\alpha>1}
+             \left[H_\alpha(p_X)-\frac{r}{\alpha-1}\right].
+       \label{renyi}
+\end{align}
+Replacing the rate limsup by a liminf does not change the result.
+The optimal deterministic exact rate is $\min_X H_\infty(p_X)$.
+\end{theorem}
+
+The optimization in \eqref{renyi} is carried out anew at every cut.
+A bound forcing one common order $\alpha$ could miss this rate.
+
+\begin{proof}
+For a probability list $p$, the event contributing to
+$b(\psi^{\otimes n},1/T)$ for that cut consists of words with
+empirical law $q$ such that $\ell_p(q)<n^{-1}\log T$. A type
+with denominator $n$ has probability between
+$(n+1)^{-d}2^{-nD(q\|p)}$ and $2^{-nD(q\|p)}$, where $d$ is
+the alphabet size. Indeed, change measure from $q$ to $p$ on
+that type. Under $q$ the count vector $nq$ is a mode by the
+multinomial formula, and there are at most $(n+1)^d$ types.
+
+For any nonnegative $R$ strictly below \eqref{primal}, choose
+$R'$ strictly between them. Use $T=2^{nR'}$ and
+$K_n=2^{\lfloor nR\rfloor}$. The loss in $\log K_n$ allowed
+by \eqref{upper} relative to $\log T$ is only logarithmic in
+$n$, so this choice is feasible for large $n$. On every cut
+the compact set $\ell_{p_X}(q)\le R'$ is either empty or has
+minimum relative entropy strictly above $r$. A finite sum of
+the type bounds proves achievability for exact success.
+
+Conversely, if a subsequence has rate bounded away above
+\eqref{primal}, take a minimizing cut and law there. Mix the
+law a little with $p_X$ if needed to ensure $D(q\|p_X)<r$
+while keeping its cross entropy strictly below the subsequence
+rates. Approximate it by types with the corresponding denominators.
+For any fixed $c>1$ all those words eventually contribute to
+$b_X(\psi^{\otimes n},c/K_n)$. Their probability and
+\eqref{lower} contradict the required exponent even for
+infidelity. Rate zero is always possible.
+
+For any $\beta>0$ put $q_\beta(i)=p_i^{1+\beta}/\sum_j p_j^{1+\beta}$.
+Expanding $D(q\|q_\beta)\ge0$ gives
+$\ell_p(q)\ge H_{1+\beta}(p)-D(q\|p)/\beta$, with equality at
+$q_\beta$. The divergence $D(q_\beta\|p)$ varies continuously
+from zero to the negative logarithm of the total mass of the
+largest entries. Thus for an interior $r$ take $\beta$ giving
+divergence $r$. At or above that endpoint the limiting law is
+feasible and both sides reduce to $H_\infty(p)$. This includes
+a uniform list, proving \eqref{renyi}.
+
+Finally take $T=2^{n\min_X H_\infty(p_X)}$ in the deterministic
+part of Theorem~\ref{oneshot}. The zero rate case is trivial.
+Conversely perfect deterministic conversion requires every
+Schmidt probability across each separating cut to be at most
+$1/K_n$ by \eqref{lower} with $c\downarrow1$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{The transition below the entropy rate}
+
+The rate in \eqref{primal} tends to $H$ as $r\downarrow0$.
+There is also a direct estimate in the region immediately below
+$H$. Write $V_X$ for the variance of $-\log p_X(i)$ under
+$p_X$ and let $\tight=\{X:S_X=H\}$. Suppose
+$V_*=\max_{X\in\tight}V_X>0$ and $a_n\to0$, $\sqrt n a_n\to+\infty$.
+For $\log K_n=n(H-a_n)+o(na_n)$ both error measures $e_n$ obey
+\begin{equation}\label{moderate}
+             \lim_n\frac{-\ln e_n}{na_n^2}=\frac1{2V_*}.
+\end{equation}
+The natural logarithm on the left corresponds to $V_X$ in
+squared bits.
+
+Here are details to avoid polynomial losses when $na_n^2$ grows
+slowly. Use $T=K_n(n+1)^{2h+2}$ in \eqref{upper} and $c=2$ in
+\eqref{lower}. The displacement of either per-copy threshold is
+$o(a_n)$. Nonminimizing cuts have exponentially small tails by
+the type bound. Tight cuts of zero variance have no such tail.
+For a centered bounded real variable $Y$ of variance $V>0$ put
+$f(t)=\ln\E\exp(-tY)=Vt^2/2+O(t^3)$. For the event of a sample
+mean below $-a_n+o(a_n)$, the exponential Markov bound at
+$t=a_n/V$ gives the upper probability estimate. For the reverse
+bound, tilt each sample by $\exp(-tY-f(t))$ with
+$t=(1+\eta)a_n/V$ for fixed $\eta>0$. Under this law the mean
+is $-f'(t)=-(1+\eta)a_n+O(a_n^2)$ and variance stays bounded.
+With probability tending to one the sample mean is within
+$\eta a_n/2$ of $-(1+\eta)a_n$. On that interval the likelihood
+ratio back to the original law is at least
+$\exp(nf(t)-nt(1+2\eta)a_n)$. Let $\eta\downarrow0$. This
+proves \eqref{moderate} by the two finite-block bounds.
+
+\Needspace{6\baselineskip}
+\section{The joint law at the threshold}\label{fluct}
+
+For a cut $X$ let $L_X$ act as $-\log\rho_X$ on its support,
+as zero on the kernel, and by tensoring the result with the identity on the other
+laboratories. Put $D_X=L_X-S_X I$.
+For $X,Y\in\tight$ define
+\[
+             C_{XY}=\langle D_X\psi,D_Y\psi\rangle .
+\]
+This is a real positive semidefinite matrix, as shown below.
+Let $G$ be a centered real Gaussian vector of covariance $C$,
+allowing singular covariance. Set $Z=\min_{X\in\tight}G_X$.
+
+\begin{theorem}\label{gauss}
+Suppose $\log K_n=nH+\sqrt n\,r+o(\sqrt n)$. Then
+\begin{equation}\label{window}
+ \Pr\{Z>r\}\le\liminf_n P_{K_n}(\psi^{\otimes n})
+ \le\limsup_n F_{K_n}(\psi^{\otimes n})\le\Pr\{Z\ge r\}.
+\end{equation}
+Thus both optima converge to the same value at every continuity
+point. If all minimizing cuts have positive variance, this holds
+for every $r$. A zero-variance cut may create an atom at zero.
+\end{theorem}
+
+Two obstacles to reading off \eqref{window} from separate cuts
+are the possible noncommutation of their spectral projections
+and the fact that a projection at one cut may spoil the Schmidt
+bound at another. We treat them separately.
+
+\Needspace{6\baselineskip}
+\subsection{Why the covariance is real}
+
+For nested sets $X\subseteq Y$ the mean commutator
+$\langle\psi,[L_X,L_Y]\psi\rangle$ vanishes by taking the trace
+on $Y$ and using $[L_Y,\rho_Y]=0$. For any two minimizers the
+intersection and union are still separating sets. Strong
+subadditivity \cite{ssa} therefore gives
+\[
+        2H=S_X+S_Y\ge S_{X\cap Y}+S_{X\cup Y}\ge2H .
+\]
+The deficit in the first inequality has a minimum at the given
+state. Differentiate it along $e^{itL_X}\psi$. The derivative
+of the entropy on any set $J$ at zero is
+$i\langle\psi,[L_J,L_X]\psi\rangle$. Both nested terms and the
+$X$ term vanish. Hence the mean commutator for $X,Y$ vanishes
+as well. The Gram matrix $C$ is consequently real, and the
+intersection and union are minimizers.
+
+For clarity, the derivative formula is valid at singular
+marginals. Along the analytic unitary curve the total mass in
+the original null space is $O(t^2)$, being a squared projected
+norm. The corresponding number of smallest eigenvalues has
+sum bounded by that mass by the variational principle. Their
+entropy contribution is $O(t^2|\ln |t||)$ in fixed dimension.
+On the positive cluster one may use a smooth scalar function
+equal to $-x\log x$ there and zero near the origin. Differentiating
+its trace gives the trace against its derivative. For instance
+this follows by matching its value and first derivative at the
+finitely many initial eigenvalues by a polynomial, with an
+$O(t^2)$ remainder by the eigenvalue perturbation bound.
+The constant derivative term has zero trace against the marginal
+variation on the support. The remaining term gives the displayed
+commutator.
+
+\Needspace{6\baselineskip}
+\subsection{Ordered products of projections}\label{products}
+
+We give details of the fluctuation argument. Ordered characteristic
+functions are also used in quantum central limit theory
+\cite{qclt}. Define $L_{X,n}$ by replacing the value zero on the
+kernel in $L_X$ by $\log(n+1)$. Its mean is still $S_X$ and
+$L_{X,n}\psi=L_X\psi$. This choice ensures a finite value on
+every direction. Write
+\[
+ B_{X,n}=\sum_{j=1}^n L_{X,n}^{(j)},\qquad
+ A_{X,n}=(B_{X,n}-nS_X I)/\sqrt n,\qquad
+ \Psi_n=\psi^{\otimes n}.
+\]
+Superscripts indicate copies. Let
+$Q_X(u)=\mathbf1_{\{B_{X,n}>nH+\sqrt n\,u\}}$, with $n$
+implicit. These are analytical projections on the $X$ side.
+
+\begin{lemma}\label{ordered}
+For any fixed finite word of bounded continuous functions of
+one $A_{X,n}$ at a time with $X\in\tight$, its expectation on
+$\Psi_n$ tends to the classical expectation of the same word
+in the variables $G_X$. The same holds for half-line indicators
+whose endpoints are continuity points of the respective marginals.
+Any fixed product of the corresponding projections on $\Psi_n$
+can be approximated in norm to arbitrary fixed accuracy for all
+sufficiently large $n$ by a finite linear combination of vectors
+$\zeta_n^{\otimes n}$ with
+$\|\zeta_n\|=1$ and $\|\zeta_n-\psi\|=O(\log(n+1)/\sqrt n)$.
+The coefficients and number of terms may depend on the accuracy
+but are independent of $n$.
+\end{lemma}
+\begin{proof}
+First take a word of exponentials, with fixed indices $X_j$
+and real numbers $t_j$. Tensor factorization gives
+\[
+ \left\langle\Psi_n,\prod_j e^{it_j A_{X_j,n}}\Psi_n\right\rangle
+  =\left(1-\frac1{2n}\sum_{j,k}t_jt_k C_{X_jX_k}
+        +O\left(\frac{\log^3(n+1)}{n^{3/2}}\right)\right)^n .
+\]
+In the one-copy Taylor expansion the linear terms vanish,
+and each ordered quadratic term uses the same real covariance
+as its reverse. The one-copy generators have norm $O(\log(n+1))$.
+The limit is the classical joint characteristic function.
+
+We justify passing to discontinuous factors. Scale the chosen
+functions to have modulus at most one. For each marginal they
+can be approximated in Gaussian $L^2$ by finite sums of
+exponentials uniformly bounded by one on the real line. Indeed
+first smooth away discontinuities on intervals of arbitrarily
+small mass, then extend from a large compact interval to a
+continuous periodic function taking values in the unit disk
+and use Fej\'er means.
+
+Replace factors from right to left when acting on $\Psi_n$.
+For a vector $v_n$ given by the factors already replaced, its
+spectral measure for the next $A_{X,n}$ converges weakly to the
+$G_X$ measure weighted by the squared modulus of the corresponding
+classical product. To see this, expand
+$\langle v_n,e^{it A_{X,n}}v_n\rangle$ using the exponential
+calculation and apply the continuity theorem for characteristic
+functions, also at $t=0$ for the total mass. A zero limiting mass
+is immediate. Thus the squared norm error at that replacement
+converges to the squared approximation error in the weighted
+law. The weight is at most one, the other factors are contractions
+and the word length is fixed. The same approximation works for
+the classical expectation. This proves the claimed convergence.
+
+Each exponential product acts on $\Psi_n$ as $n$ identical
+one-copy unitaries applied to $\psi$. Telescoping the one-copy
+product gives the claimed distance bound. Expanding the fixed
+trigonometric polynomials gives the last assertion.
+\end{proof}
+
+Take $u\ne0$, so no marginal has a discontinuity there. For any
+order of the minimizing cuts put
+\[
+                 v_n(u)=\prod_{X\in\tight}Q_X(u)\Psi_n .
+\]
+By applying Lemma~\ref{ordered} to words and to products of one
+word's adjoint with another,
+\begin{equation}\label{limits}
+   \langle\Psi_n,v_n(u)\rangle,\quad \|v_n(u)\|^2
+                         \ \longrightarrow\ p(u)=\Pr\{Z>u\},
+\end{equation}
+and changing the order changes $v_n(u)$ by $o(1)$ in norm.
+
+\Needspace{6\baselineskip}
+\subsection{The converse in the window}
+
+Let $u<r$, $u\ne0$. At each minimizing cut the complementary
+projection $I-Q_X(u)$ on the $X$ registers has rank at most
+\[
+  2^{nH+\sqrt n\,u}\left(\Tr_X 2^{-L_{X,n}}\right)^n
+                    \le 2^{nH+\sqrt n\,u} e^{d_X},
+\]
+where $d_X$ is the fixed one-copy dimension on the $X$ side
+and the trace omits the identity tensor factors. This follows
+by summing the exponential on the low-surprisal eigenspaces.
+For the common vector of \eqref{common} the norm in any one
+of these subspaces is therefore $o(1)$, uniformly over protocols.
+
+Use $I-Q_1\cdots Q_s=\sum_{i=1}^s(I-Q_i)Q_{i+1}\cdots Q_s$.
+Pair with the common vector on the left and $\Psi_n$ on the
+right. Every term is $o(1)$, since the low-surprisal projection
+is leftmost. The remaining overlap is bounded by $\|v_n(u)\|$.
+By \eqref{limits}, $\limsup F_{K_n}\le p(u)$. Let $u\uparrow r$.
+
+\Needspace{6\baselineskip}
+\subsection{A separate approximation at every cut}\label{defects}
+
+For achievability fix $u>r$, $u\ne0$ with $p(u)>0$. Put
+$\phi_n=v_n(u)/\|v_n(u)\|$. For each separating cut $X$
+and any fixed $\delta>0$ there is, for all sufficiently large $n$,
+a vector $w_{X,n}$ satisfying
+\begin{equation}\label{individual}
+   \|\phi_n-w_{X,n}\|\le\delta,\qquad
+   \|w_{X,n}[X]\|_{\op}^2\le
+                2^{-nH-\sqrt n\,u+o(\sqrt n)} .
+\end{equation}
+The vectors used to certify different cuts may differ.
+
+For a minimizing $X$ reorder $Q_X(u)$ to the leftmost position,
+with norm error $o(1)$. Use Lemma~\ref{ordered} to approximate
+the factors to its right on $\Psi_n$. For a nonminimizing $X$
+approximate the entire product instead, then insert $Q_X(u)$
+on the left. The insertion costs $o(1)$ on each term
+$\zeta_n^{\otimes n}$. Indeed its one-copy expectation of $L_{X,n}$
+is $S_X+o(1)>H$ by the distance bound in the lemma. Its one-copy
+variance is $O(\log^2(n+1))$. Apply Chebyshev to the product
+state. We are reduced in both cases to finitely many terms
+\[
+                           Q_X(u)\zeta_n^{\otimes n}.
+\]
+
+Write $\zeta_n=a\psi+b\eta$ with unit $\eta\perp\psi$ and
+$|b|=O(\log(n+1)/\sqrt n)$, omitting the second term when
+unnecessary. Expand the tensor power before applying $Q_X(u)$.
+The terms indexed by different subsets of $\eta$ positions
+are orthogonal. Discarding all subsets larger than
+$s_n=\lceil\log^4(n+1)\rceil$ costs $o(1)$ in norm. The squared
+cost is a binomial tail with mean $n|b|^2=O(\log^2(n+1))$.
+
+For an undiscarded term, insert
+$2^{-B_{X,n}/2}2^{B_{X,n}/2}$ just to the right of $Q_X(u)$.
+The first factor together with that projection has norm at most
+$2^{-(nH+\sqrt n\,u)/2}$. The second factor acts copy by copy.
+On $\psi[X]$, multiplication on the left by $2^{L_{X,n}/2}$
+gives a partial isometry of norm one, directly from the Schmidt
+decomposition. On $\eta[X]$ the result has operator norm at most
+$C_X\sqrt{n+1}$, since the nonzero spectrum of the original
+marginal is fixed. At most $s_n$ positions pay this factor.
+There are at most $(n+1)^{s_n+1}$ retained subsets. The total
+extra factor is $2^{O(\log^5(n+1))}=2^{o(\sqrt n)}$. Summing
+the fixed finite combination and dividing by $\|v_n(u)\|$ proves
+\eqref{individual}, since the initial approximation accuracy
+could be arbitrarily small and $\|v_n(u)\|$ stays bounded below.
+
+\Needspace{6\baselineskip}
+\subsection{Returning to the physical input}
+
+Take $K'_n=n^4K_n$ and $T_n=K'_n(n+1)^{2h+2}$. For any
+$X$, \eqref{individual} implies
+\[
+                         b_X(\phi_n,1/T_n)\longrightarrow0.
+\]
+Indeed the projection onto Schmidt probabilities above $1/T_n$
+has rank at most $T_n$. The norm of the approximating vector
+there is at most $\sqrt{T_n}\|w_{X,n}[X]\|_{\op}=o(1)$, since
+$u>r$. The projected norm of $\phi_n$ is at most $\delta+o(1)$.
+Let $\delta$ decrease to zero.
+
+By Theorem~\ref{oneshot} the input $\phi_n$ admits a deterministic
+channel of squared fidelity tending to one at size $K'_n$, using
+a fixed fallback on failures. Run that very channel on $\Psi_n$.
+Its common vector as in \eqref{common}, chosen using $\phi_n$,
+is within $o(1)$ of $\phi_n$ up to phase, so the resulting
+squared fidelity is at least $p(u)-o(1)$ by \eqref{limits}.
+
+To recover \emph{exact} heralded success, refine the channel
+into pure output branches by recording local Kraus outcomes
+and measuring discarded registers locally. The initial state
+is pure and all refinements can be announced. This leaves the
+average fidelity unchanged. In a branch remove the Schmidt
+probabilities exceeding $1/(nK_n)$. There are at most $nK_n$
+such entries. Their contribution to the overlap amplitude
+with $\Bell_{K'_n}$ is at most $n^{-3/2}$ by the uniform target
+marginal. If the remaining mass is $s$, the branch fidelity
+is at most $(\sqrt s+n^{-3/2})^2$. A Schmidt projection followed
+by majorization yields $\Bell_{K_n}$ with probability at least
+$s-1/n$, declaring failure when $s<1/n$. Averaging proves success
+at least $p(u)-o(1)$. Let $u\downarrow r$. Values with $p(u)=0$
+need no argument. This completes Theorem~\ref{gauss}.
+\hfill$\square$
+
+\Needspace{6\baselineskip}
+\section{Two W states revisited}\label{wexample}
+
+For one W state on $A,B,C$, the two separating cuts have
+entropy $h_2(1/3)$, where $h_2$ is the binary entropy. On the
+$A$ side the surprisal equals $\log(3/2)$ plus the indicator
+of a one. On the other cut $AC:B$ we can use
+$L_{AC}\ket W=L_B\ket W$, by the Schmidt expansion.
+The two indicators have means $1/3$, variance $2/9$ and
+covariance $-1/9$. The corresponding centered limiting pair
+$(X,Y)$ has correlation $-1/2$. Its probability of both entries
+being positive is $1/6$ by the angle of the intersection of two
+half-planes under a rotationally symmetric Gaussian.
+
+This really is a case with noncommuting observables on the
+chosen sides. The $AC$ marginal has an eigenspace spanned by
+$(\ket{10}+\ket{01})/\sqrt2$ of eigenvalue $2/3$, with the
+orthogonal difference in its kernel. The $A$ marginal separates
+those two coordinate directions.
+
+For the state in Section 1 take two independent Gaussian pairs
+$(X_i,Y_i)$ with the indicated covariance. On the input vector
+each cut surprisal fluctuation is the sum of its contributions
+on the two W factors. Each term can be transferred to the
+opposite side on its own factor. All four choices occur. Thus
+\[
+           Z=\min(X_1,Y_1)+\min(X_2,Y_2).
+\]
+In each pair, the half-sum and half-difference are independent
+with variances $1/18$ and $1/6$. It follows that
+\[
+ \Pr\{Z\ge0\}
+  =\Pr\{N\ge\sqrt{3/2}(|U|+|V|)\}
+  =\Pr\{N\ge\sqrt3\max(|U|,|V|)\}
+\]
+for three independent standard normals $N,U,V$. The second
+equality rotates the last two coordinates through 45 degrees.
+The cone above a square of half-width $a=1/\sqrt3$ at height
+one has solid angle
+\[
+  \int_{-a}^a\!\!\int_{-a}^a\frac{dx\,dy}{(1+x^2+y^2)^{3/2}}
+           =4\arcsin\!\left(\frac{a^2}{1+a^2}\right).
+\]
+For example, integrate first in $x$ and substitute
+$y=\sqrt{1+a^2}\tan\theta$ in the remaining integral. Division
+by $4\pi$ proves the number on the first page.
+
+\Needspace{6\baselineskip}
+\subsection{An independent count}
+
+For a check of the Gaussian calculation, take $n$ independent
+uniform letters in $\{A,B,C\}$. Let $J$ be the smaller of the
+counts of $A$ and $B$. The number of words with $J=j$ is
+\[
+ \binom nj\left(2\sum_{k=j}^{n-j}\binom{n-j}k-\binom{n-j}j\right).
+\]
+Use independent $J_1,J_2$ for the two factors. The ordinary
+multivariate central limit theorem gives the same limits for the
+two columns below as Theorem~\ref{gauss} at $r=0$ for the
+respective states. The table gives classical event probabilities
+rounded from exact counts. It makes no claim to evaluate the
+finite-block LOCC optima.
+
+% BEGIN CHECKED TABLE assistance
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & $\Pr(3J\ge n)$ & $\Pr(3(J_1+J_2)\ge 2n)$\\
+\midrule
+3 & 0.444444444 & 0.197530864\\
+30 & 0.243909256 & 0.108325195\\
+300 & 0.189286100 & 0.088413058\\
+3,000 & 0.173625218 & 0.082871653\\
+24,000 & 0.169106020 & 0.081284920\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE assistance
+
+\Needspace{6\baselineskip}
+\section{Simultaneous limits on the Schmidt coefficients}\label{convex}
+
+Define a finite optimization
+\begin{equation}\label{test}
+ B_K(\psi)=\max\left\{|\langle v,\psi\rangle|^2:
+  \|v\|\le1,\quad \|v[X]\|_{\op}\le K^{-1/2}
+                             \quad (X\in\Cuts)\right\}.
+\end{equation}
+One can maximize the real part of the overlap and square the
+result, since a global phase is free. The constraints are convex
+and admit semidefinite representations. In particular every
+operator constraint is equivalent by a Schur complement to
+\[
+  \begin{pmatrix}K^{-1/2}I&v[X]\\v[X]^*&K^{-1/2}I\end{pmatrix}
+                  \succeq 0.
+\]
+
+\begin{theorem}\label{testbound}
+For every finite pure input,
+\[
+           \frac{B_K(\psi)}{2 L_h(K)^h}
+                      \le F_K(\psi)\le B_K(\psi).
+\]
+Consequently for any $R\ge0$ and $K_n=2^{\lceil nR\rceil}$,
+\begin{equation}\label{regular}
+   \lim_n\frac{-\log F_{K_n}(\Psi_n)}{n}
+        =\inf_{j\ge1}\frac{-\log B_{K_j}(\Psi_j)}j.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The upper bound is \eqref{common}. Choose an optimizer $v$
+and put $a=\|v\|^2>0$. In particular $B_K\le a$. If
+$Ka<L_h(K)^h$, even a fixed product state gives the lower
+bound via fidelity $1/K$. Otherwise put $T=Ka$ and
+$M=\lfloor T/L_h(T)^h\rfloor$. On $v/\sqrt a$ the cut
+probabilities are all at most $1/T$. Hence Theorem~\ref{oneshot}
+gives an exact deterministic $\Bell_M$ on this input, with
+$1\le M\le K$ and $M\ge Ka/(2L_h(K)^h)$.
+
+Use the same channel on $\psi$. Its squared fidelity to
+$\Bell_M$ is at least $B_K/a$, by applying the dilation to the
+two input vectors and projecting onto the target. Embed both
+outputs in the first $M$ coordinates of the desired registers.
+This multiplies the squared fidelity by exactly $M/K$ and
+cancels the factor $1/a$. In particular no assumption that
+the original optimum is of order one enters the proof.
+
+Tensoring feasible vectors is feasible at the product target
+dimension. Since $K_jK_l\ge K_{j+l}$ and the feasible set
+increases as the target dimension decreases, the negative
+logarithms on the right of \eqref{regular} are subadditive.
+They are finite, as $B_K\ge1/K$. Apply the subadditive
+lemma and the finite bounds. The additive cost in the exponent
+is $O_h(\log(n+1))$ before division by $n$.
+\end{proof}
+
+The exponent in \eqref{regular} is positive for $R>H$.
+Indeed choose a minimizing cut and $\eta>0$ with $H+\eta<R$.
+The input lies in a Schmidt subspace of rank at most
+$2^{n(H+\eta)}$ apart from exponentially small squared mass,
+by the type bound. Projecting a feasible $v$ onto that subspace
+gives exponentially small norm by \eqref{common}. The formula
+is regularized. It does not assert that a fixed block size
+suffices, or that maximizing the fidelity is computationally easy.
+
+\Needspace{6\baselineskip}
+\subsection{Smoothing overlapping cuts}
+
+Simultaneous min-entropy smoothing is a separate question studied
+by Drescher and Fawzi \cite{df}. Collins \cite{collins} showed
+that simultaneous typicality can fail even on four qubits.
+Here we obtain a positive result for the full family of cuts
+separating a specified pair at one common threshold.
+
+\begin{corollary}\label{smooth}
+Let
+\[
+  \epsilon=2\cdot4^h\sum_{X\in\Cuts} b_X(\psi,1/T)<1,\qquad
+  K=\left\lfloor\frac{T}{2(4L_h(T))^h}\right\rfloor\ge1.
+\]
+There exists a single unit vector $\phi$ such that
+\[
+ |\langle\phi,\psi\rangle|^2\ge 1-\epsilon,\qquad
+ \max_{X\in\Cuts}\|\phi[X]\|_{\op}^2\le
+                         \frac1{K(1-\epsilon)}.
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{upper} and Theorem~\ref{testbound} an optimizer of
+\eqref{test} has squared overlap at least $1-\epsilon$.
+Normalize it. Its squared norm before normalization was at
+least $1-\epsilon$.
+\end{proof}
+
+In particular this does not simultaneously impose the individual
+entropy of every marginal. Even for four laboratories the three
+two-versus-two cuts used in \cite{collins} cannot all separate
+the same two terminals.
+
+An extension allows different thresholds. Give each unordered
+pair $ij$ of laboratories an auxiliary integer dimension
+$d_{ij}\ge1$, and write $d_X$ here for the product of those
+dimensions crossing $X$. Replace $1/T$ in the tails of
+Corollary~\ref{smooth} by $d_X/T$ for each cut. With the new
+$\epsilon<1$ and the same $K$, the resulting unit vector on the
+\emph{original} systems can be chosen to satisfy
+\[
+         \|\phi[X]\|_{\op}^2\le d_X/[K(1-\epsilon)]
+                     \qquad(X\in\Cuts).
+\]
+Indeed apply the common vector bound before normalization to
+the input tensored with maximally entangled states of these
+dimensions. The new Schmidt probabilities are the old ones
+divided by $d_X$, each repeated $d_X$ times. Contract the test
+vector against the auxiliary state to get a vector on the
+original systems. The norm is at most one, the desired overlap
+is unchanged, and the operator norm at cut $X$ grows by at most
+$\sqrt{d_X}$. To see this, expand the auxiliary bra in a Schmidt
+basis of that cut. Each product bra is a contraction on the
+flattening, and the coefficients sum to $\sqrt{d_X}$. Normalize
+as before. This is a mathematical construction of a vector. It
+does not give the laboratories any free entangled pairs in the
+distillation model.
+
+\Needspace{6\baselineskip}
+\section{Checks and limitations}
+
+The standard-library program \texttt{diagnostics/assistance.py}
+computes the table by Pascal recurrences. It compares all words
+up to length nine and evaluates the binomial expression directly
+through length 42. For the half-space estimate it tests all
+$1024$ choices of coefficients in $\{-1,1\}$ on the ten pairs
+of five signs, using every sign vector. The largest observed
+fourth-moment ratio is $32/5$ and the smallest positive mass
+is $3/16$. Lemma~\ref{signs} is proved for arbitrary real
+coefficients.
+
+The optional NumPy command \texttt{python tools/test\_assistance.py}
+constructs the four lifted marginal observables on the two W
+states. In a binary ordering of the helper choices it finds
+\[
+           9 C=\begin{pmatrix}
+              4&1&1&-2\\1&4&-2&1\\1&-2&4&1\\-2&1&1&4
+           \end{pmatrix}.
+\]
+It tests noncommutation as operators and the vanishing mean
+commutators. As a negative control a complex four-qubit input
+away from the minimum gives a nonzero mean commutator. Its
+predicted entropy derivative agrees with the centered finite
+difference to within $10^{-7}$.
+
+The same tool tests 246 comparisons in recursive eliminations,
+recomputing the eigenbasis on each branch. At these small sizes
+it uses all signs with a bound computed directly from their
+operator norms. Of the comparisons, 123 give mean output tail
+strictly between $10^{-6}$ and $1-10^{-6}$ and 89 have residual
+squared norm below $10^{-10}$. This tests the local accounting
+of \eqref{step}. It does not supply the all-dimension
+concentration or the existence of the supported frame, which
+are proved in Section~\ref{finite}.
+
+Our input must be pure and known. The protocols need not be
+efficient. The displays for multiple minimizers apply at the
+scale of $\sqrt n$ and do not determine the smaller correction
+at an atom. The estimates on both sides of the entropy threshold
+use different error criteria as specified in their statements.
+
+\Needspace{29\baselineskip}
+\section*{Evidence and scope}
+\begingroup\small\raggedright
+The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-local}{\textbf{Frame identity and helper elimination.}} \texttt{Assistance.\allowbreak{}frame}, \texttt{Assistance.\allowbreak{}eliminate}, \texttt{Assistance.\allowbreak{}iterate}. Weighted signs with identity second moments. Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. Construction of the good frame and the matrix moment estimate are written proofs.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-assist-project}{\textbf{Projection loss and return to exact success.}} \texttt{Assistance.\allowbreak{}adjoint}, \texttt{Assistance.\allowbreak{}heavy}, \texttt{Assistance.\allowbreak{}exact\_\allowbreak{}recovery}. Inner product bound in a real Hilbert space, heavy-subspace comparison, and the final recovery inequality. The quantum channel and measurement constructions are written.
+\par\textbf{Partially formalized.} Direct one-shot bounds independent of local dimensions. Direct exponential rates with multiple separate helpers. A joint Gaussian threshold for both performance measures. Convex test for the strong converse fidelity exponent.
+\par\textbf{Written proof.} A real covariance at all minimizing cuts. An arcsine probability for two independent W states. A restricted simultaneous smoothing bound.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
+\par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
+GPT-6.3 Astra (OpenAI), used as an AI critic and mathematical collaborator, proposed the sign-frame argument in an earlier reading of the conference-key paper. Codex extended it to matrix tails and derived the direct exponent, covariance argument, spectral comparison and W example. The earlier reading did not cover this manuscript.
+This research note makes no claim of peer review or priority.
+\par\endgroup
+\Needspace{12\baselineskip}
+
+\begin{thebibliography}{99}
+\bibitem{svw} J. A. Smolin, F. Verstraete and A. Winter,
+\href{https://arxiv.org/abs/quant-ph/0505038}{Entanglement of assistance and multipartite state distillation},
+arXiv:quant-ph/0505038 (2005).
+\bibitem{how} M. Horodecki, J. Oppenheim and A. Winter,
+\href{https://arxiv.org/abs/quant-ph/0512247}{Quantum state merging and negative information},
+arXiv:quant-ph/0512247 (2005).
+\bibitem{hk} M. Hayashi, M. Koashi, K. Matsumoto, F. Morikoshi and A. Winter,
+\href{https://arxiv.org/abs/quant-ph/0206097}{Error exponents for entanglement concentration},
+arXiv:quant-ph/0206097 (2002).
+\bibitem{dl} N. Datta and F. Leditzky,
+\href{https://arxiv.org/abs/1403.2543}{Second-order asymptotics for source coding, dense coding and pure-state entanglement conversions},
+arXiv:1403.2543 (2014).
+\bibitem{vrana} P. Vrana,
+\href{https://arxiv.org/abs/2507.13778}{Error exponents for tripartite-to-bipartite entanglement transformations},
+arXiv:2507.13778 (2025).
+\bibitem{tree} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d9121c695022d603916677340701119bb0c363e2/papers/tree.pdf}{Tree entanglement costs beyond the entropy rate},
+research note 01 (2026), public repository.
+\bibitem{keys} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/d9121c695022d603916677340701119bb0c363e2/papers/advantage.pdf}{When Bell pairs beat private bits},
+research note 11 (2026), public repository.
+\bibitem{tropp} J. A. Tropp,
+\href{https://arxiv.org/abs/1004.4389}{User-friendly tail bounds for sums of random matrices},
+arXiv:1004.4389 (2010).
+\bibitem{nielsen} M. A. Nielsen,
+\href{https://arxiv.org/abs/quant-ph/9811053}{Conditions for a class of entanglement transformations},
+arXiv:quant-ph/9811053 (1998).
+\bibitem{ssa} E. H. Lieb and M. B. Ruskai,
+\href{https://doi.org/10.1063/1.1666274}{Proof of the strong subadditivity of quantum-mechanical entropy},
+J. Math. Phys. 14 (1973), 1938--1941.
+\bibitem{qclt} K. Yamagata, A. Fujiwara and R. D. Gill,
+\href{https://arxiv.org/abs/1210.3749}{Quantum local asymptotic normality based on a new quantum likelihood ratio},
+arXiv:1210.3749 (2012).
+\bibitem{df} L. Drescher and O. Fawzi,
+\href{https://arxiv.org/abs/1312.7642}{On simultaneous min-entropy smoothing},
+arXiv:1312.7642 (2013).
+\bibitem{collins} B. Collins,
+\href{https://arxiv.org/abs/2609.25726}{The Failure of Simultaneous Quantum Typicality},
+arXiv:2609.25726 (2026).
+\end{thebibliography}
+\end{document}

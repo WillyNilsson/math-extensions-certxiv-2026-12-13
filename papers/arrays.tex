@@ -1,0 +1,736 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson},pdftitle={The alphabet cost of pairwise independence}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Pairwise independence}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 05\quad\textbar\quad Number theory and experimental design}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}RESEARCH NOTE \enspace 05\hfill
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/notes/arrays.tex}{Source and verification}\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright The alphabet cost of pairwise independence\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright Two uniform seed symbols, sharp overhead and exact alphabet sizes\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
+\vspace{5pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+How large an alphabet suffices to generate $n$ pairwise independent
+uniform symbols from two seed symbols? In the index-one model the
+least size lies between $n-1$ and $7(n-1)/6$. The upper factor is
+sharp at seven columns. Excluding that case, the field construction
+needs at most $23(n-1)/20$, attaining this factor only at 21 columns.
+We give infinite families with minimum alphabet exactly $n$ and
+exactly $n+1$, respectively. The counting bound fails on a set of
+lower density at least one half. Lean checks the counting bound, both constant-factor constructions,
+a one-column completion lemma and the first-power case of the
+Bruck--Ryser obstruction. The elementary construction uses a pair
+of corrected period-$210$ floor inequalities. A separate route via the Schoenfeld estimate
+gives decreasing overhead. A written argument reduces the sharp
+factor for all arrays after the seven-column exception to plane
+existence at five orders, using the order-ten nonexistence result.
+\end{abstract}
+
+\Needspace{6\baselineskip}
+\section{An alphabet rather than a rate}
+
+Let $n\ge3$. Call a map $f:[q]^2\to[q]^n$ tight if projection onto any
+two distinct output coordinates is a bijection from the seed space
+$[q]^2$ to $[q]^2$. Here $[q]$ is an alphabet of size $q\ge2$.
+A uniform seed makes every pair of outputs uniform and independent.
+The sample space is as small as possible, since every output pair
+has $q^2$ possibilities. Equivalently, the image is an orthogonal array
+of strength two and index one. Define
+\[
+ q_*(n)=\min\{q\ge2:\ \text{a tight map exists}\},
+ \qquad Q(x)=\min\{q\ge x:\ q\text{ is a prime power}\}.
+\]
+We choose the common alphabet as part of the design. In general we
+claim only $q_*(n)\le Q(n-1)$. Equality at every size would require
+further results about the existence of nonlinear arrays.
+
+\begin{theorem}\label{factor}
+For every integer $n\ge3$, writing $x=n-1$,
+\[
+       x\le q_*(n)\le Q(x)\le 7x/6 .
+\]
+At $n=7$ we have $x=6$ and $q_*(7)=Q(6)=7$.
+In particular $7/6$ is the sharp universal upper factor.
+For $x\ne6$ there is the stronger estimate
+\[
+ q_*(n)\le Q(x)\le 23x/20,\qquad
+ Q(x)=23x/20\ \Longleftrightarrow\ x=20 .
+\]
+This second sharp constant concerns the field construction.
+It does not settle the minimum alphabet at 21 columns.
+\end{theorem}
+
+\begin{proof}[The two combinatorial bounds]
+Fix one seed. At each coordinate, exactly $q-1$ other seeds agree
+with the fixed seed, by pairing that coordinate with any other.
+These $n$ sets are disjoint by pairwise injectivity. Thus
+$n(q-1)\le q^2-1$, giving $q\ge n-1$.
+
+Conversely, take a finite field $\mathbb F_q$ and let $a,b$ range
+independently over it. Use the $q$ coordinates $a+tb$ with
+$t\in\mathbb F_q$, and one more coordinate $b$. Any two determine
+$a,b$ uniquely. Take any $n\le q+1$ coordinates. This is the usual
+affine-plane construction. A convenient source for orthogonal array
+terminology and applications to quantum states is \cite{go}.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{An elementary proof checked from the floor sums}
+
+We prove both constant factors directly. The argument fits in the portable
+Lean project and needs neither a prime-interval theorem nor any
+hypothesis on zeta zeros. It uses the classical Chebyshev--Sylvester
+method. For its history, including a different period-$210$ scheme and
+the iteration of pairs of bounds, see Gantumur \cite{cs}. Our aim is a
+short certificate with explicit errors at every integer.
+
+Let $\Lambda$ denote the von Mangoldt function, $\psi(x)=\sum_{d\le x}
+\Lambda(d)$ and $F(n)=\ln(n!)$. Define
+$K(t)=\sum_d a_d\lfloor t/d\rfloor$ with these coefficients and all
+others zero.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrrrrr}
+\toprule
+$d$&1&2&3&5&6&7&10&14&21&42&70&210\\
+$a_d$&2&$-2$&$-2$&$-2$&1&$-2$&1&1&1&$-1$&$-1$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $[d]=\mathbf1_{\{t\ge d\}}$ and integer $t\ge1$ we use
+\begin{align*}
+ K(t)+[6]-[11]-[13]+[14]-[19]&\le2,\\
+ K(t)+[6]+[10]-[11]-[13]+2[15]\qquad&\\[-6pt]
+       {}-[17]-[23]+[28]+[36]&\ge2.
+\end{align*}
+Indeed $\sum a_d/d=0$, so $K$ has period $210$. On one period its
+range lies in $[0,3]$. From $t=36$ the corrections are $-1$ and $2$.
+All that remains is to test $1\le t<36$.
+
+Put $T(n)=\sum_d a_d F(\lfloor n/d\rfloor)$. Multiply the two tests
+at $t=\lfloor n/j\rfloor$ by $\Lambda(j)$ and sum over $1\le j\le n$.
+The identity $\ln m=\sum_{j\mid m}\Lambda(j)$ turns the $K$ term
+into $T(n)$. Each $[d]$ contributes $\psi(\lfloor n/d\rfloor)$.
+This brackets $2\psi(n)$ between the resulting two expressions.
+
+Fix $N$ and put $B=1+\ln(N+1)$. For $0\le z\le N$ the difference
+between $F(\lfloor z\rfloor)$ and $z\ln z-z$ has magnitude at most
+$B$, with $0\ln0=0$. To see this, integrate $\ln t$ between $1$ and
+the integer part and compare with its left and right sums. Passing
+to $z$ increases the integral by at most $\ln z$ for $z\ge1$.
+For $z<1$ the error is at most one. Therefore for $n\le N$,
+\begin{align*}
+  |T(n)-\kappa_0 n|&\le17 B,\\
+  \kappa_0&=(146\ln2+99\ln3+65\ln5+42\ln7)/210
+                 \ \in [1.887,1.8873].
+\end{align*}
+For the last enclosure compare $a=2^{146}3^{99}5^{65}7^{42}$ to
+$b=2^{572}$. Direct integer arithmetic gives $a/b<0.839$ and
+$b/a<1.194$. Apply $\ln u\le u-1$ in both directions and use
+$0.6931471803<\ln2<0.6931471808$.
+
+Suppose $l\,n-EB\le\psi(n)\le un+EB$ for all $0\le n\le N$, with
+$0\le l\le1$ and $u,E\ge0$. At $\lfloor n/d\rfloor$ we may use the
+same bounds with real argument $n/d$ and error $(E+1)B$.
+The two tests thus give another such enclosure provided
+\begin{align*}
+  2l'&\le 1.887+l/6-u/11-u/13+l/14-u/19,\\
+  2u'&\ge 1.8873+u/6+u/10-l/11-l/13+2u/15\\
+     &\hspace{20mm}{}-l/17-l/23+u/28+u/36,\\
+  E'&=5E+14.
+\end{align*}
+Starting with Mathlib's elementary bound
+$0\le\psi(n)\le(4+\ln4)n$, the following rounded choices suffice.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Round&1&2&3&4&5&6\\
+\midrule
+$l$&0.3482&0.7429&0.8770&0.9190&0.9320&0.9361\\
+$u$&2.1951&1.4054&1.1691&1.0962&1.0736&1.0666\\
+$E$&14&84&434&2184&10934&54684\\
+\bottomrule
+\end{tabular}
+\end{center}
+The initial triple is $(0,5.4,0)$. For $x\ge2^{28}$ an integer,
+take $N=\lfloor(23x-1)/20\rfloor$. The tangent bound on $\ln$
+at $2^{29}$ gives $B\le x/12000000$ since $N\le2x$.
+The last enclosure implies
+\[
+  \psi(N)-\psi(x)\ge0.9361N-1.0666x-109368 B>0.
+\]
+Thus some prime power is strictly between $x$ and $23x/20$.
+Below $1024$ begin at $x=2$, skipping the exceptional arguments
+$6,20$ where direct factorization gives $7,23$. For each listed
+prime power $q$ check $x\le q$ and $20q<23x$, then continue at $q+1$.
+\begin{center}\small
+\begin{tabular}{l}
+\toprule
+2, 3, 4, 5, 8, 9, 11, 13, 16, 19, 23, 27, 32, 37, 43, 49, 53, 61\\
+71, 81, 89, 103, 113, 131, 151, 173, 199, 229, 263, 293, 337, 383\\
+439, 503, 577, 661, 761, 863, 991, 1129\\
+\bottomrule
+\end{tabular}
+\end{center}
+From $1024$ to $2^{28}-1$, a second list of $96$ prime powers in
+\texttt{Elementary.lean} suffices. To reproduce it, start at $1024$
+and repeatedly choose the largest $p^k$ with $p<20000$ prime, $k\ge1$
+and $20p^k<23x$, then continue at $p^k+1$. The Lean certificate checks
+the coverage inequalities and primality directly. Maximality in this
+search plays no part in the proof.
+
+\Needspace{6\baselineskip}
+\subsection{An obstruction for arbitrary arrays}
+
+The following specialization of the Bruck--Ryser theorem \cite{br}
+gives an elementary proof at order six and an infinite family.
+
+\begin{proposition}\label{obstruct}
+Suppose $x\equiv1,2\pmod4$ and some prime $p\equiv3\pmod4$
+divides $x$ exactly once. Then $q_*(x+1)\ge x+1$. If $x+1$ is a
+prime power then $q_*(x+1)=x+1$.
+\end{proposition}
+\begin{proof}
+A tight array with $x+1$ columns and alphabet $x$ would give an
+affine plane. Regard its $x^2$ seeds as points. The $x$ fibers of each
+column form one parallel class of lines. Lines from distinct classes
+meet exactly once. The counting bound is an equality, so any two
+points share one line. Adjoin a point at infinity to each class, put
+it on its $x$ lines and add the line of all $x+1$ new points.
+
+Here is the character-sum proof formalized in Lean. Set
+$v=x^2+x+1$ and let $A$ be the $v$ by $v$ \emph{complement} incidence
+matrix, with one for a point outside the line. Distinct lines meet in
+one point and distinct points determine one line. Thus every row sums
+to $x^2$ and
+\[
+ AA^\top=A^\top A=xI+x(x-1)J
+\]
+where $J$ is all ones. Reduce modulo $p$ and let $U=\ker A$.
+All rows lie in $U$, and the all-ones vector $\mathbf1$ does too.
+If $z\in U$, lift its coordinates arbitrarily to integers.
+The squared norm of $Az$ is divisible by $p^2$. By the Gram identity
+and the exact divisibility assumption on $x$, this gives
+\[
+       Q(z):=\sum_i z_i^2=\left(\sum_i z_i\right)^2
+                  \quad\text{in }\mathbb F_p .
+\]
+
+Let $\chi(t)=\exp(2\pi i t/p)$ and $G=\sum_t\chi(t^2)$.
+The total of $\chi(Q(z))$ over all $z\in\mathbb F_p^v$ is $G^v$.
+Average the same sum after translating $z$ by $A^\top b$, with
+$b$ uniform in $\mathbb F_p^v$. The quadratic change is
+$2b^\top A z$ since $AA^\top=0$ modulo $p$. Orthogonality of characters
+kills every term outside $U$ and preserves those in $U$. On $U$,
+average again after translating by $a\mathbf1$, $a\in\mathbb F_p$.
+The coordinate sum increases by $a$ because $v=1\bmod p$. Hence
+\[
+                          pG^v=|U|G.
+\]
+
+For clarity $G^2=-p$. In the sum of $\chi(t(a^2+b^2))$ over $t,a,b$,
+summing first in $t$ gives $p$, since $-1$ is a nonsquare.
+For $t\ne0$, write $t=r^2+s^2$, possible since the squares and
+$t$ minus the squares each have $(p+1)/2$ elements. The invertible
+map $(a,b)\mapsto(ra-sb,sa+rb)$ scales the form by $t$, so the sum
+equals $p^2+(p-1)G^2$. This proves the formula. Finally $v\equiv3
+\pmod4$. Dividing the preceding identity by $G$ gives
+$|U|=p(-p)^{(v-1)/2}<0$, a contradiction. This excludes alphabet
+$x$. The field construction proves the last assertion.
+\end{proof}
+
+Taking $x=6$, $p=3$ completes Theorem~\ref{factor}.
+More generally let $n=7^{6j+1}$, $j\ge0$. Since $7^6\equiv1\pmod{36}$,
+we have $x=n-1\equiv6\pmod{36}$. Thus $x\equiv2\pmod4$ and
+$3$ divides $x$ exactly once. The proposition gives $q_*(n)=n$
+for this entire sequence.
+
+\Needspace{6\baselineskip}
+\subsection{When the minimum exceeds the column count}
+
+These are classical completion phenomena for finite nets
+\cite{bruck}. Choosing two coordinates as row and column labels
+identifies the other coordinates with mutually orthogonal Latin
+squares. The deficiency is $q+1-n$. We include elementary proofs
+for the two small deficiencies used here.
+
+\begin{lemma}[One missing column]\label{complete1}
+A tight array with $q$ columns over $q\ge2$ symbols extends to
+$q+1$ columns.
+\end{lemma}
+\begin{proof}
+Join two different seeds when they agree in no column.
+Each seed $x$ has $q-1$ neighbors, by the counting argument above.
+In a fiber of column $i$ missing $x$, each other coordinate
+determines a unique seed agreeing with $x$ there. These $q-1$
+seeds are distinct by the two-coordinate property. Thus exactly
+one seed of that fiber is a neighbor of $x$. Two neighbors of $x$
+cannot agree with each other, since such a fiber would contain
+both. Consequently adjacency together with equality is an equivalence
+relation with $q$ classes of size $q$. Each class meets every old
+fiber once. Its class label is the required column.
+\end{proof}
+
+\begin{lemma}[Two missing columns]\label{complete2}
+A tight array with $q-1$ columns over $q\ge5$ symbols extends to
+$q+1$ columns.
+\end{lemma}
+\begin{proof}
+Use the same graph with adjacency meaning no agreement. Its degree
+is $2(q-1)$. Two adjacent seeds have $q-2$ common neighbors and
+two distinct nonadjacent seeds have two. To verify the first count,
+exclude from the other $q^2-2$ seeds both sets of $(q-1)^2$ that
+match an endpoint, adding back $(q-1)(q-2)$ matches to both in
+distinct columns. In the nonadjacent case the sets each have
+$(q-1)^2-1$ members among the other seeds. Their intersection has
+$q-2$ matches in the shared column and $(q-2)(q-3)$ in two distinct
+nonshared columns.
+
+In the neighborhood of a vertex $x$, the induced graph has
+$2(q-1)$ vertices of degree $q-2$. It cannot contain an independent
+triple. Their three closed neighborhoods inside this graph would
+each have size $q-1$, with pairwise intersections of size at most
+one, since $x$ is already a common neighbor outside. Their union
+would have size at least $3(q-1)-3>2(q-1)$. Therefore the $q-1$
+nonneighbors of any vertex within this induced graph form a clique.
+It exhausts their degrees. The remaining $q-1$ vertices form
+another clique.
+
+It follows that each edge belongs to a unique clique of size $q$,
+and each seed belongs to two such cliques. There are $2q$ cliques.
+Their intersection graph is $q$-regular and triangle-free. Indeed, a
+triangle of cliques would have three distinct intersection points
+forming a triangle of seeds. The local two-clique description puts
+any such triangle in just one clique. In a triangle-free $q$-regular
+graph on $2q$ vertices the neighbors of a vertex form an independent
+set of size $q$, each adjacent to every vertex in the complement.
+The intersection graph is thus complete bipartite. Each part gives a
+partition of the seeds and hence a new coordinate, orthogonal to the
+old ones and to the other new coordinate.
+\end{proof}
+
+The restriction $q\ge5$ cannot simply be dropped. At $q=4$, use
+$(x,y,x+y)$ over $\mathbb Z/4\mathbb Z$. A fiber of any new
+orthogonal coordinate would contain a permutation of every symbol
+in each of the three old coordinates. The sum of the first two
+columns on this fiber is $2+2=0\bmod4$, whereas the sum of the
+third column would be $2\bmod4$. In the field of order four
+the three analogous columns do extend.
+
+In particular $q_*(22)=23$ and $q_*(70)=71$.
+For the first equality the counting bound starts at 21. Order 21
+is excluded by Proposition~\ref{obstruct} with $p=3$. Order 22 would
+complete by Lemma~\ref{complete1} and is excluded with $p=11$.
+For the second use 69 and 70 with $p=3,7$ respectively.
+In each case the next order is prime. These examples were suggested
+by Claude Fable.
+
+The first equality belongs to an infinite family. Let
+$Q_0=23^{330j+1}$, $j\ge0$. Since $23^{330}\equiv1$ modulo
+$4$, $9$ and $121$ by Euler's theorem, $Q_0-2$ and $Q_0-1$
+have the same three residues as 21 and 22 respectively. The same
+two obstructions and the field construction give
+\[
+                     q_*(Q_0-1)=Q_0.
+\]
+At 21 columns, Lemmas~\ref{complete1} and \ref{complete2} exclude
+orders 21 and 22 in turn. Thus $q_*(21)=20$ if a projective
+plane of order 20 exists, and $q_*(21)=23$ otherwise.
+The equivalence at order 20 follows by deleting the line at infinity
+from a projective plane and using parallel classes as coordinates,
+or by the completion of an affine plane above. We make no assertion
+about existence of that plane.
+
+\begin{proposition}[A two-order gap]\label{gap}
+Suppose $n\equiv1\pmod4$, $n\ge5$, and each of $n,n+1$ has a
+prime congruent to three modulo four dividing it exactly once.
+Then $q_*(n)=n-1$ or $q_*(n)\ge n+2$. If $n+2$ is a prime power
+the two possible values are $n-1$ and $n+2$, with the former
+occurring exactly when a projective plane of order $n-1$ exists.
+\end{proposition}
+\begin{proof}
+Order $n$ would complete by Lemma~\ref{complete1}, and order $n+1$
+by Lemma~\ref{complete2}. Proposition~\ref{obstruct} rules out
+both completions. A plane at order $n-1$ is equivalent to the full
+array there. A prime power $n+2$ supplies the claimed upper bound.
+\end{proof}
+For instance $q_*(69)\in\{68,71\}$ and
+$q_*(77)\in\{76,79\}$. The congruences for $Q_0$ above give this
+dichotomy at every $n=Q_0-2$. The question of the plane of order
+$n-1$ is left separate in each case.
+
+\Needspace{6\baselineskip}
+\subsection{How often the counting bound fails}
+
+Claude Fable suggested replacing the sparse families by congruence
+classes. For instance, if $n-1\equiv6,21,30,33\pmod{36}$, the prime
+$3$ gives $q_*(n)\ge n$. If $n\equiv2\pmod4$, $n\equiv4,7\pmod9$
+and $7$ divides $n$ exactly once, we obtain $q_*(n)\ge n+1$.
+These tests alone give densities $1/9$ and $1/147$ respectively.
+Allowing more obstructing primes gives stronger bounds.
+
+\begin{proposition}[Lower densities]\label{density}
+The sets of column counts with $q_*(n)\ge n$ and with $q_*(n)\ge n+1$
+have lower natural densities at least $1/2$ and $1/4$ respectively.
+\end{proposition}
+\begin{proof}
+Almost every positive integer has a prime $p\equiv3\pmod4$ dividing
+it exactly once. Indeed, avoiding this event for each prime in a
+finite list has density $\prod_p(1-1/p+1/p^2)$ by the Chinese
+remainder theorem. The product tends to zero because
+$\sum_{p\equiv3\bmod 4}1/p$ diverges.
+
+For completeness, write $\chi$ for the nonprincipal character modulo
+four, taking values $0,1,-1$ on even numbers, $1$ and $3$ modulo
+four respectively. For $s>1$ the alternating series
+$\sum_{m\ge1}\chi(m)m^{-s}$ is positive and at most one.
+Divide the series for $\zeta(s)$ by this series. By absolute
+convergence and unique factorization the ratio is
+\[
+  (1-2^{-s})^{-1}\prod_{p\equiv3\bmod4}
+           \frac{1+p^{-s}}{1-p^{-s}} .
+\]
+If the reciprocal sum converged this expression would stay bounded
+as $s\downarrow1$, contradicting divergence of the harmonic series.
+
+Thus in the two residue classes $n-1\equiv1,2\pmod4$,
+Proposition~\ref{obstruct} excludes alphabet $n-1$ outside a set of
+density zero. For $n\equiv2\pmod4$ it excludes both orders $n-1,n$
+outside a set of density zero, using Lemma~\ref{complete1} for
+alphabet $n$. The two exceptional sets can be discarded together.
+\end{proof}
+The same argument shows that the hypotheses of
+Proposition~\ref{gap} hold on a set of natural density $1/4$.
+The assertions do not give plane constructions in the remaining
+residue classes.
+
+\Needspace{6\baselineskip}
+\subsection{Which plane orders control the second factor?}
+
+The field construction and the optimum over all arrays need not
+have the same worst cases. Write $\Pi_j$ for existence of a
+projective plane of order $j$ and set
+\[
+             A=\sup_{n\ge3,\ n\ne7}\frac{q_*(n)}{n-1}.
+\]
+The following finite reduction uses the computer-assisted
+nonexistence result at order ten \cite{lam,bright} and a classical
+completion result. We do not decide the remaining plane questions.
+
+\begin{theorem}\label{four}
+The supremum is attained. Its value is given by the first
+applicable row of the following table.
+\[
+ \begin{array}{lcc}
+ \text{Condition} & A & \text{Attaining }n\\\hline
+ \neg\Pi_{20} &23/20&21\\
+ \Pi_{20}\ \text{and}\ \neg\Pi_{15}&8/7&15\\
+ \Pi_{20},\Pi_{15}\ \text{and none of } \Pi_{34},\Pi_{35},\Pi_{36}
+      &37/33&34\\
+ \text{Otherwise}&11/10&11
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+A sieve through $400000$ gives precisely the pairs
+\[
+          (x,Q(x))=(6,7),(10,11),(14,16),(20,23),(33,37)
+\]
+with $10Q(x)\ge11x$. To reproduce this finite step, sieve the
+integers through twice the endpoint by marking multiples of each
+prime starting at its square. Mark all powers of the surviving
+primes, including the first powers. Scan marked integers in increasing
+order, testing the first marked integer at least $x$ for every
+$2\le x\le400000$. The last prime power needed is within the
+sieved range, as also follows from Theorem~\ref{factor}.
+For larger $x$, Dusart \cite[Proposition 6.8]{du} gives a prime
+between $x$ and $x(1+1/(25\ln^2 x))$, strictly below $11x/10$.
+This appeal to a prime estimate is confined to the finite reduction,
+independent of the elementary proof of Theorem~\ref{factor}.
+
+Omit $x=6$. At $x=10$ a full array is excluded by nonexistence
+of the plane, so $q_*(11)=11$. At $x=14$, order 14 fails by the
+obstruction at seven. Order 15 is possible exactly under $\Pi_{15}$
+by one-column completion. Otherwise the field of order 16 suffices.
+At $x=20$ use the dichotomy already proved.
+
+At $x=33$, order 33 fails by the obstruction at three. Orders
+34 and 35 are possible exactly when their planes exist, by
+Lemmas~\ref{complete1} and \ref{complete2}. A 34-column array
+of order 36 is a net of deficiency three. The corollary of Bruck's
+Theorem 4.3 \cite{bruck} embeds such a net in an affine plane
+since $36>p(2)=23$ in his notation, by his equation (4.18).
+Conversely deleting columns of the full array gives the required
+array in all three cases. If any of these planes exists the ratio
+is at most $36/33<11/10$. Otherwise it is $37/33$ by the field
+construction. Comparing the four cases proves the table.
+\end{proof}
+
+
+
+\Needspace{6\baselineskip}
+\section{A decreasing overhead from an explicit estimate}
+
+In this section we use the explicit input
+\begin{equation}\label{psi}
+          |\psi(t)-t|<\sqrt t\,\ln^2 t/(8\pi),\qquad t\ge73.2 .
+\end{equation}
+Schoenfeld \cite{sch} derived this under the Riemann hypothesis. The
+shorter Lean work based on Alp\"oge's proof with Claude \cite{rh}
+and the separate Lean equivalence project \cite{equiv} allow the exact
+input to be connected by theorem application. Sutherland reports
+independent machine checks \cite{checks}. We distinguish the portable
+implication from the separate combined build. The unconditional proof
+of the constant in Section 1 does not require this input.
+
+\begin{theorem}[Calibrated prime-power window]\label{window}
+Assume \eqref{psi}. For real $x\ge256$ put
+$\rho(x)=\ln^2(x)/(8\pi\sqrt x)$. Then
+\[
+  Q(x)\le x\frac{1+\rho(x)}{1-\rho(x)},\qquad
+  \log_2(Q(x)/x)\le
+              \log_2\frac{1+\rho(x)}{1-\rho(x)}.
+\]
+There is even a prime power strictly greater than $x$ in this window.
+The upper bound on the extra bits decreases to zero.
+\end{theorem}
+\begin{proof}
+The logarithmic derivative of $\rho$ is
+$(2/\ln x-1/2)/x\le0$ here. Also $\rho(256)<1/13$.
+For instance $\ln2<0.694$ and $\pi>3.14$ suffice. Let
+$y=x(1+\rho(x))/(1-\rho(x))$. Then
+\[
+      \psi(y)>y(1-\rho(y))\ge x(1+\rho(x))>\psi(x).
+\]
+The support of the jump measure is exactly the set of prime powers.
+Higher powers need not be subtracted because they already give field
+sizes. Since the relative factor is below $7/6$, this also provides
+a second route to the large-$x$ part of Theorem~\ref{factor}.
+For $x\ge1024$ the estimate $\rho(x)\le\rho(1024)<3/43$
+gives a strict bound of $23/20$. Indeed $\ln1024<7$,
+$\sqrt{1024}=32$ and $\pi>3.14$ suffice.
+\end{proof}
+
+This bound is useful for tracing the precise dependency through
+$\psi$. It is not the best asymptotic short-interval estimate assuming
+RH. For example, Carneiro, Milinovich and Soundararajan
+\cite[Theorem 5]{cms} give the smaller asymptotic increment
+$(22/25)\sqrt x\ln x$ for a prime, valid for $x\ge4$.
+
+\Needspace{6\baselineskip}
+\section{Randomized sampling and exact quadrature}
+
+Let $X_i$ denote the outputs on a uniform seed. For any real functions
+$g_i$ on the alphabet with means $\mu_i$ and variances $v_i$ under
+the uniform law, pairwise independence gives
+\[
+  \mathbb E\left(\frac1n\sum_i g_i(X_i)\right)=\frac1n\sum_i\mu_i,
+  \qquad
+  \operatorname{Var}\left(\frac1n\sum_i g_i(X_i)\right)=
+                     \frac1{n^2}\sum_i v_i .
+\]
+Thus two seed symbols reproduce the mean and variance of this estimator
+under full independence. Averaging over the $q^2$ seeds also integrates
+exactly any sum of terms each depending on at most two coordinates,
+since every such projection is uniform. Higher joint distributions
+need not agree. The alphabet comparison pertains to $n$ coordinates,
+with the alphabet chosen as part of the design.
+
+\Needspace{6\baselineskip}
+\section{Checks and provenance}
+
+The finite-field test constructs the full $q+1$ columns for the following
+alphabet sizes. It uses polynomial remainder arithmetic, verifies that
+multiplication by each nonzero element permutes the field and tests
+every coordinate pair on all $q^2$ seeds. In total it checks $2{,}735$
+coordinate pairs.
+% BEGIN CHECKED TABLE arrays
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Alphabet & Seeds & Columns & Pairs tested\\
+\midrule
+2 & 4 & 3 & 3\\
+3 & 9 & 4 & 6\\
+4 & 16 & 5 & 10\\
+5 & 25 & 6 & 15\\
+7 & 49 & 8 & 28\\
+8 & 64 & 9 & 36\\
+9 & 81 & 10 & 45\\
+16 & 256 & 17 & 136\\
+25 & 625 & 26 & 325\\
+27 & 729 & 28 & 378\\
+32 & 1,024 & 33 & 528\\
+49 & 2,401 & 50 & 1,225\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE arrays
+
+We hid each single column of the field examples through order nine
+and recovered the fibers in all 45 cases. For orders five through
+nine in the table we also recovered the missing fibers in all 124
+two-column deletions. The cyclic and field arrays of order four
+both pass the degree and common-neighbor checks. Their graphs have
+zero and eight four-cliques respectively.
+
+At Fable's suggestion we also tested the two-column argument
+outside field planes. Write $\mathbb F_9=\mathbb F_3[t]/(t^2+1)$.
+Replace $a+sb$ by $a+s b^3$ for nonsquare $s$, retaining ordinary
+multiplication on squares and the original column $b$. Differences
+of distinct slope maps are additive permutations. For slopes of
+opposite square class a nonzero kernel vector would have its square
+equal to a nonsquare. The cases of the same class and zero slope are
+immediate. Thus these columns again give a tight array.
+
+An incidence check certifies failure of Desargues' theorem.
+Encode $c+dt$ by $c+3d$ and $(a,b)$ by $9a+b$ using these integer
+codes. The triangles $(74,5,55)$ and $(37,6,12)$ have corresponding
+vertices joined through point zero. Intersections of corresponding
+sides, in pair order $12,13,23$, are $67,50,18$, which are not
+collinear. The script constructs all lines as coordinate fibers,
+checks this witness and recovers every one of the ten single
+deletions and all 45 pairs of deletions in the twisted example.
+
+In Lean, \texttt{Tight} records the pairwise bijections. The restriction
+$q\ge2$ in the paper excludes degenerate alphabets that can satisfy
+that predicate alone. The code proves Lemma~\ref{complete1}.
+It also proves the first-power obstruction from the pairwise bijections
+and the exact minima at 7, 22 and 70 columns. The two-column lemma,
+progressions, equivalence at 21 columns and density argument are
+written deductions.
+The portable theorem \texttt{Elementary.generator} proves both
+constant-factor field constructions without an analytic input.
+The project also checks the alternative interval implication from
+\eqref{psi}, the two finite covers below 256 and 1024, the counting
+bound and both generator guarantees from \eqref{psi}. The base-two expression and the limit in
+Theorem~\ref{window} are elementary written deductions.
+The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/bridges/primes}
+{separate upstream build} is on the Lean version used by the source
+projects. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49100120694}
+{combined Lean 4.35.0 build} supplied the analytic input, audited the
+two generator theorems with factors $7/6$ and $23/20$, and replayed
+the application against its compiled imports. The finite reduction, its external inputs and the sampling
+application are outside that replay.
+
+\Needspace{10\baselineskip}
+\section*{Evidence and scope}
+\begingroup\small\raggedright
+The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-jump}{\textbf{Prime power from a Chebyshev jump.}} \texttt{Alphabets.jump}. A strict increase in the sum of von Mangoldt weights forces a prime power in the specified half-open interval.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-prime-window}{\textbf{A decreasing window under the Schoenfeld estimate.}} \texttt{Alphabets.\allowbreak{}relative\_\allowbreak{}error}, \texttt{Alphabets.\allowbreak{}rho\_\allowbreak{}anti}, \texttt{Alphabets.\allowbreak{}large\_\allowbreak{}alphabet}, \texttt{Alphabets.\allowbreak{}calibrated}. The estimate is a displayed hypothesis in the portable project. The explicit ratio decreases from x = 256 onward.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-small-order}{\textbf{Small prime-power cover and obstruction at six.}} \texttt{Alphabets.\allowbreak{}small\_\allowbreak{}alphabet}, \texttt{Alphabets.\allowbreak{}six\_\allowbreak{}tight}. The finite interval and the prime-power obstruction are unconditional. They do not address every nonlinear array.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-prime-factor}{\textbf{Uniform prime-power factor under the explicit estimate.}} \texttt{Alphabets.alphabet\_bound}. Given the Schoenfeld estimate the selected size is between x and seven sixths of x for every integer x at least two.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-second-factor}{\textbf{Second extremal ratio for the field construction.}} \texttt{Alphabets.\allowbreak{}short\_\allowbreak{}cover}, \texttt{Alphabets.\allowbreak{}below\_\allowbreak{}second}, \texttt{Alphabets.\allowbreak{}twenty\_\allowbreak{}tight}, \texttt{Alphabets.\allowbreak{}second\_\allowbreak{}generator}. The interval cover below 1024 and the gap at 20 are finite results. The global strict bound away from 6 and 20, and the sampler guarantee excluding n = 7, use the displayed Schoenfeld estimate.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-periodic}{\textbf{An elementary enclosure of the second Chebyshev function.}} \texttt{Elementary.\allowbreak{}floor\_\allowbreak{}bounds}, \texttt{Elementary.\allowbreak{}psi\_\allowbreak{}interval}, \texttt{Elementary.\allowbreak{}elementary\_\allowbreak{}window}. Two floor inequalities and six rounds of an explicit recurrence give an unconditional two-sided log-error estimate and a strict prime-power window for integers at least 2\textasciicircum{}28.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-elementary}{\textbf{Both constant-factor generators without an analytic hypothesis.}} \texttt{Elementary.\allowbreak{}short\_\allowbreak{}interval}, \texttt{Elementary.\allowbreak{}generator}. The finite certificates and floor estimates prove a strict 23/20 window away from six and twenty. For every n $\ge$ 3 the same construction gives a tight sampler within factor 7/6, and within 23/20 when n $\ne$ 7.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-array-build}{\textbf{Pairwise bijections over a finite field.}} \texttt{Arrays.\allowbreak{}of\_\allowbreak{}field}, \texttt{Arrays.\allowbreak{}of\_\allowbreak{}prime\_\allowbreak{}power}. Affine coordinates over a field with q elements yield a tight array with up to q+1 columns.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-array-count}{\textbf{Counting bound without linearity.}} \texttt{Arrays.column\_bound}. At most q+1 columns for q squared seeds if every two-coordinate projection is bijective, q at least two.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-completion}{\textbf{Completing a tight array with one missing column.}} \texttt{Arrays.\allowbreak{}unique\_\allowbreak{}partner}, \texttt{Arrays.\allowbreak{}together\_\allowbreak{}trans}, \texttt{Arrays.\allowbreak{}append\_\allowbreak{}column}, \texttt{Arrays.\allowbreak{}completion}. For an arbitrary alphabet of size q at least two, every index-one array with q columns admits a new column. No field or external arithmetic input is needed.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-design}{\textbf{A finite character obstruction.}} \texttt{Design.\allowbreak{}gauss\_\allowbreak{}square}, \texttt{Design.\allowbreak{}obstruction}. Quadratic character-sum calculation and contradiction from the two integer Gram identities when the order is 1 or 2 modulo 4 and a prime 3 modulo 4 divides it exactly once.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-order-six}{\textbf{The universal factor is attained.}} \texttt{Six.\allowbreak{}excludes}, \texttt{Six.\allowbreak{}six\_\allowbreak{}impossible}, \texttt{Six.\allowbreak{}seven\_\allowbreak{}exact}. The pairwise bijections imply both Gram identities. The obstruction applies to arbitrary arrays with a prime of the specified multiplicity, and the minimum at seven columns is seven.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-two-orders}{\textbf{Minimum alphabet at 22 and 70 columns.}} \texttt{Six.\allowbreak{}two\_\allowbreak{}orders}, \texttt{Six.\allowbreak{}twenty\_\allowbreak{}two}, \texttt{Six.\allowbreak{}seventy}. Combining exclusion with one-column completion forces minimum alphabets 23 and 71, respectively.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-array-existence}{\textbf{Alphabet bound and generator from an explicit analytic input.}} \texttt{Arrays.exists\_generator}. The portable implication takes Schoenfeld as a hypothesis. The separate Lean 4.35 build supplies it from pinned upstream sources.
+\par\textbf{Partially formalized.} Sharp overhead for arbitrary tight arrays. An infinite family with minimum alphabet n+1.
+\par\textbf{Written proof.} Lower densities of failures of the counting bound. Skipping two orders on a set of density one quarter. Five plane orders control the second worst overhead.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
+\par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, suggested the 23/20 factor, deletion and order-four tests, completion and density questions, the two-order gap and a non-Desarguesian test. Codex derived the infinite families, the density proof and the five-order reduction. It formalized one-column completion, the character-sum obstruction and the elementary field guarantees from period-210 floor sums. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/arrays.md}{reading record}.
+This research note makes no claim of peer review or priority.
+\par\endgroup
+\Needspace{12\baselineskip}
+
+\begin{thebibliography}{10}
+\bibitem{go} D. Goyeneche and K. \.Zyczkowski,
+\href{https://arxiv.org/abs/1404.3586}{Genuinely multipartite entangled
+states and orthogonal arrays}, Phys. Rev. A 90, 022316 (2014).
+\bibitem{du} P. Dusart,
+\href{https://arxiv.org/abs/1002.0442}{Estimates of some functions over
+primes without R.H.}, preprint (2010), Proposition 6.8.
+\bibitem{br} R. H. Bruck and H. J. Ryser,
+\href{https://doi.org/10.4153/CJM-1949-009-2}{The nonexistence of certain
+finite projective planes}, Canad. J. Math. 1 (1949), 88--93.
+\bibitem{bruck} R. H. Bruck,
+\href{https://doi.org/10.2140/pjm.1963.13.421}
+{Finite nets. II. Uniqueness and imbedding}, Pacific J. Math. 13
+(1963). See also the discussion of deficiencies one and two.
+\bibitem{sch} L. Schoenfeld,
+\href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{Sharper bounds
+for the Chebyshev functions $\theta(x)$ and $\psi(x)$. II}, Math. Comp.
+30 (1976), Theorem 10.
+\bibitem{rh} L. Alp\"oge with Claude,
+\href{https://alpo.ge/remark.pdf}{proof background}, and
+\href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact}
+{the shorter Lean edition} by the Anthropic team and Claude (2026).
+\bibitem{equiv} A. V. Sutherland,
+\href{https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627}
+{Schoenfeld's bound for $\psi$ is equivalent to the Riemann hypothesis},
+Lean sources (2026).
+\bibitem{checks} A. V. Sutherland,
+\href{https://math.mit.edu/~drew/shortgrh/}{Verification files for the
+shorter Lean proof of RH and GRH for Dirichlet $L$-functions} (2026).
+\bibitem{cms} E. Carneiro, M. B. Milinovich and K. Soundararajan,
+\href{https://arxiv.org/abs/1708.04122}{Fourier optimization and prime gaps},
+Theorem 5.
+\bibitem{lam} C. W. H. Lam, L. Thiel and S. Swiercz,
+\href{https://doi.org/10.4153/CJM-1989-049-4}{The non-existence of finite
+projective planes of order 10}, Canad. J. Math. 41 (1989), 1117--1123.
+\bibitem{bright} C. Bright, K. K. H. Cheung, B. Stevens, I. Kotsireas
+and V. Ganesh,
+\href{https://arxiv.org/abs/2012.04715}{A SAT-based resolution of
+Lam's problem} (2020).
+\bibitem{cs} T. Gantumur,
+\href{https://arxiv.org/abs/2512.02466}{An expository review of the Chebyshev--Sylvester method in prime number theory} (2025).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "abstract": "A resource lists the vertices it can join. Spending it selects one pair of those vertices. We prove that disjoint trees through all terminals can be packed up to the ordinary partition bound if there are at most two optional vertices. For two, we construct four integer type counts from three partition optima. Every integer point of the projection onto the demand and the two appearance counts is attainable. A three-optional-vertex example already separates the partition bound from fractional packing. With one optional vertex we give the full interval of counts both allowing and forbidding a leaf, and compute the endpoints with quadratically many minimum cuts. For $r$ optional vertices a mixed-integer formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases, including construction of disjoint choices and pruning to trees. It also proves that the finite root-orientation formulation has exactly the same feasible integer demands and appearance counts as actual resource-disjoint tree selections.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 proposed the one-helper merger and flow tests, joint table, jump estimate, leaf restrictions and a two-tree special case of the projection question. Codex derived the full two-helper criterion, its algorithm and rounding proof, the nonleaf exchange and the three-helper calculation. It implemented the Lean proofs and exhaustive checks. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "Steiner trees",
+    "hypergraphs",
+    "partition inequalities",
+    "representative selection",
+    "Lean 4"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "Each resource can connect one pair of its listed vertices. If all but at most two vertices are required, counting the resources that cross each partition into groups containing required vertices gives the exact maximum number of disjoint trees. Lean checks the equivalence for one and two optional vertices. With three optional vertices even fractional packing can fall short.",
+  "primary_category": "math.CO",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Packing trees when each resource offers a choice of pairs"
+}

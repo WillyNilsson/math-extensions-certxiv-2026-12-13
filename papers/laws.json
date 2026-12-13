@@ -1,0 +1,30 @@
+{
+  "abstract": "A channel can have many input distributions achieving its capacity. We ask which distributions of the information density can occur as the optimal input varies. For finite rational channels with rational optimal output, we characterize the entire polytope of likelihood laws by a common log mean and one reciprocal-moment condition. For the same rational channels and outputs at capacity $\\log_2 B$ with rational $B>1$, the possible intervals of information variances are exactly the intervals whose endpoints are finite sums of squared logarithms of positive rationals with nonnegative rational coefficients. If every channel entry must be positive, exactly the intervals with positive lower endpoint remain. Lean checks both directions of the variance interval classification, including the strictly positive variant. The general likelihood polytope converse is a written argument. A sharp bound quantifies the cost of excluding tiny likelihood ratios. We also give a conditional decision procedure for polynomial relations between the extremal variances of rational channels.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 proposed the elementary positivity bound, an independent vertex computation and the separation of soundness from termination. Codex derived the sharp two-point infimum, its rational attainment condition and the full interval proof in Lean. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "discrete memoryless channels",
+    "information density",
+    "channel dispersion",
+    "rational matrices",
+    "Lean 4"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "A communication channel can have many ways of achieving its maximum average rate, yet the fluctuations can differ. We characterize all possible intervals of fluctuations in a class of rational channels. Lean checks the equivalence in both directions, including channels with only positive entries.",
+  "primary_category": "math.PR",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Prescribing information variance at channel capacity"
+}

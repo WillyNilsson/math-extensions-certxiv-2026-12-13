@@ -1,0 +1,715 @@
+\begin{abstract}
+A known pure state is to be prepared at terminals whose distances are
+realized by a tree. We charge for ideal Bell pairs by length, with free
+classical communication. We show that the entire one-shot fidelity curve,
+even with arbitrary extra relay points and postselection, reduces to pure
+approximation with simultaneous tree ranks. For independent copies we
+derive a joint Gaussian formula for the second-order cost. Its covariance
+uses the fluctuations of the marginal information operators. Equal edge
+entropies and even equal edge spectra can give different second-order costs.
+When the marginal outside a root system commutes with the lifted subtree
+marginals, we also determine the logarithmic correction up to bounded
+error. It is minus one half the sum of the lengths of the nonflat edges
+times the logarithm of the block length. An exact product rule extends
+this correction to independent pieces meeting at shared vertices.
+The quantum arguments are written proofs.
+\end{abstract}
+
+\section{Setting and claim}
+
+Let $T$ be a finite tree with positive edge lengths $\ell_e$, reduced to the
+subtree spanned by distinct terminals. Terminals may be internal vertices.
+The tree vertices are available at their tree distances. One may add
+any finite set of relays. In each trial there is a \emph{single} metric
+on the union of tree vertices and relays, restricting to the prescribed
+tree distances. In particular, triangles containing both a branch vertex
+and a new relay obey the same metric inequalities. A resource edge $u v$
+supplies $m_{uv}$ independent Bell pairs at
+cost $d(u,v)m_{uv}$. The finite vector of supplies is fixed before
+the trial. Count the initial supply irrespective of success. Equivalently
+one can impose a hard budget on each randomized choice of supply. No other shared resource is available. Operations are local with
+free classical communication (LOCC). Postselection may condition on an
+event of positive probability. The converse also applies to separable
+instruments. The cost measures information resources. Relays at zero distance can
+be included by allowing a pseudometric, since the argument uses only
+the triangle inequalities and the available tree edges.
+
+The target $\psi$ is a known unit vector on finite-dimensional terminal
+systems. The score of a state $\sigma$ is squared fidelity
+$\langle\psi|\sigma|\psi\rangle$. Root $T$ and let $A_e$ be the set
+of terminals below edge $e$. Write $r_e(v)$ for the Schmidt rank of $v$
+at $A_e$ versus its complement and $p_e$ for the nonzero spectrum of the
+target marginal $\rho_e$. Logs are base two unless specified.
+
+Yamasaki, Soeda and Murao established the exact fixed-tree preparation
+criterion and gave upper and lower bounds on approximate edge costs
+\cite[Theorems 5 and 7]{ysm}. We ask whether extra geometry or rare
+success can improve fidelity, and how the different truncation errors fit
+together. Our score uses overlap with a pure target, so comparison with
+trace-distance results requires care.
+
+\begin{theorem}[One-shot reduction]\label{tree}
+Under a fixed per-trial supply budget $C\ge0$, with postselection
+on outcomes permitted, the optimal score is
+\[
+  \max_{\substack{b\in\mathbb Z_{\ge0}^{E(T)}\\
+                  \sum_e\ell_e b_e\le C}}
+  \ \max_{\substack{\|\phi\|=1\\r_e(\phi)\le 2^{b_e}\ \forall e}}
+                   |\langle\psi|\phi\rangle|^2 .
+\]
+The optimum is attained deterministically on the specified tree.
+\end{theorem}
+\begin{proof}
+Map the terminals to their positions in the continuous tree and add the
+other network vertices one at a time. For a new vertex $v$, intersect
+the closed tree balls about the earlier images of $u$ with radii $d(u,v)$.
+They intersect pairwise by nonexpansion and the triangle inequality.
+A finite family of pairwise intersecting closed subtrees has a common
+point. Indeed, pick the subtree whose nearest point to the root is deepest.
+For each other subtree the path from the root to an intersection point
+passes through both nearest points, so that deepest point belongs to both.
+Thus the map extends without increasing any distance. This is the finite
+tree instance of the extension principle \cite{ap}.
+
+For each edge $e$ cut at each interior position away from projected
+vertices. Write $B_e(t)$ for the number of crossing input pairs.
+A resource edge crosses cuts of total length equal to the distance
+between its images. Therefore
+\[
+   \sum_e\ell_e b_e \ \le\ \sum_e\int_e B_e(t)\,dt\ \le\ C,
+   \qquad b_e=\min_t B_e(t).
+\]
+Choose one minimizing position per edge. There are finitely many constant
+intervals. Each cut splits the terminals in the prescribed way. In the
+finite-sum implementation we pad shorter lists with zero-length
+copies of genuine slices, retaining the same crossing indicators.
+
+Refine the successful map into product Kraus branches, resolving all
+discarded local registers in product bases. Each normalized terminal
+vector in this ensemble has rank at most $2^{b_e}$ across \emph{every}
+selected cut. The input has that rank and the branch acts by linear
+maps on the two sides. The same branch decomposition works for all cuts.
+An average of scores cannot exceed the largest allowed pure score.
+The assertion also passes to limits by closedness of the convex hull of
+the compact set of admissible pure density matrices in finite dimension.
+
+Conversely, prepare any allowed $\phi$ at the root. Compress each child
+subtree into its Schmidt support, teleport that register through the
+corresponding edge and decompress. Recurse from each child. Local isometries
+preserve the vector on these supports. No truncation or success condition
+is used. The rank conditions define a closed set by minors, and at finite
+cost there are only finitely many budgets. This proves attainment.
+\end{proof}
+
+In particular the exact cost for $n$ copies is
+$\sum_e\ell_e\lceil n\log r_e(\psi)\rceil$.
+The branch-vertex assumption is used only for the upper bound. The converse
+even permits a network in which only the terminal distances are prescribed,
+provided that all network vertices share a single metric.
+The fixed-budget convention matters. With only an expected-cost
+constraint one could prepare the state exactly with probability
+$\eta$ and spend nothing otherwise. This attains average fidelity
+at least $\eta$ at a fraction $\eta$ of the exact cost and can
+change even the first-order rate for a flat target. The proof also
+explains why optimizing each edge against a different
+approximating vector would give a weaker converse.
+
+\section{An ordered sandwich}
+
+Fix a rank budget $b$ and let $F_n(b)$ be the inner optimum of
+Theorem~\ref{tree} for $\Psi=\psi^{\otimes n}$. Order the $m$ edges so
+that descendants come before ancestors. The sets $A_j$ are laminar.
+Let $P_j(t)$ retain eigenvectors of $\rho_j^{\otimes n}$ with eigenvalues
+at least $2^{-t}$, acting by identity elsewhere. Put
+$Q(t)=P_1(t_1)\cdots P_m(t_m)$, so ancestors act first on the target.
+For a vector $t$ write $a(t)=\langle\Psi|Q(t)|\Psi\rangle$ and
+$s(t)=\|Q(t)\Psi\|^2$.
+
+\begin{proposition}\label{sandwich}
+For every $\gamma>0$,
+\[
+ \frac{|a(b)|^2}{s(b)} \ \le\ F_n(b)\ \le\
+ \min\{1,(\sqrt{s(b+\gamma\mathbf1)}+m2^{-\gamma/2})^2\}.
+\]
+Interpret $0/0$ as zero.
+\end{proposition}
+\begin{proof}
+When $P_j(b_j)$ is applied on the target, its range on $A_j$ has
+dimension at most $2^{b_j}$. Every subsequent projection acts on one
+side of that cut. Thus $Q(b)\Psi$ obeys all the ranks, and normalizing it
+gives the lower bound.
+
+For the converse apply the projections at $t=b+\gamma\mathbf1$ in
+\emph{reverse} order to an admissible $\phi$. Just before applying
+$P_j$, the vector $v=P_{j-1}\cdots P_1\phi$ still has rank at most
+$2^{b_j}$ at $j$, because all preceding subtrees are disjoint from or
+contained in $A_j$. Also $\|v\|\le1$. Across that cut every Schmidt
+coefficient of $(1-P_j)\Psi$ is at most $2^{-(b_j+\gamma)/2}$.
+By a Schmidt expansion of $v$ and Cauchy--Schwarz,
+$|\langle\Psi|(1-P_j)v\rangle|\le2^{-\gamma/2}$.
+The reverse triangle inequality bounds each change in the absolute
+overlap by the modulus of its change. Telescope these $m$ changes
+and bound the final absolute overlap by
+$\|P_1\cdots P_m\Psi\|$. No commutation of nested projectors is required.
+\end{proof}
+
+\section{Joint fluctuation law}
+
+Let $H_e$ be the entropy of $p_e$ and $L_e$ the operator $-\log\rho_e$
+on the support, extended by zero on the kernel and by the identity on the
+other tensor factors (i.e., tensored with that identity). Set $X_e=L_e-H_e I$,
+and use $\omega(D)=\langle\psi|D|\psi\rangle$.
+Define the matrix
+\[
+                 V_{ef}=\omega(X_e X_f).
+\]
+This is a real positive semidefinite matrix. For disjoint subtrees the
+operators commute. If $A_e\subseteq A_f$, cyclicity inside the marginal
+on $A_f$ gives $\omega([X_e,X_f])=0$, since $X_f$ commutes with
+$\rho_f$. Thus the Gram matrix of the vectors $X_e\psi$ is real.
+Let $Z$ be a centered real Gaussian with this covariance, allowing singularity.
+
+Put $Y_{e,n}=n^{-1/2}\sum_{l=1}^n X_e^{(l)}$, with the superscript
+denoting the copy.
+
+\begin{lemma}[Replacing projections on the target]\label{support}
+In $Q(t)\Psi$ one can replace every $P_e(t_e)$ by the spectral
+half-line projection of $Y_{e,n}$ with endpoint
+$(t_e-nH_e)/\sqrt n$. If $p_e$ is flat and $t_e\ge nH_e$, the
+corresponding factor can be omitted. The same replacements apply
+before taking the norm squared of the resulting vector.
+\end{lemma}
+\begin{proof}
+The support of an ancestor marginal lies in that of every descendant
+marginal tensored with the remaining space. Indeed the projection onto
+the smaller marginal's kernel has zero expectation in the larger
+marginal, hence kills its support. Apply the projections in the
+order in which they act on the target. Each previously applied
+ancestor has range inside the support required by the next factor.
+Disjoint projections preserve that support. The original and
+replacement operators agree there. By induction the actual vectors
+agree at every step, even though the operators can differ on the
+kernel. On a flat support $Y_{e,n}=0$, giving the last assertion.
+No support invariance in the reverse order is needed.
+\end{proof}
+
+\begin{lemma}[Ordered spectral windows]\label{windows}
+Let $J=\{e: V_{ee}>0\}$. Suppose
+$t_e=nH_e+\sqrt n\,z_e+o(\sqrt n)$ on $J$, and $t_e\ge nH_e$ on its
+complement. Then
+\[
+             a(t),\ s(t)\ \longrightarrow\
+             G(z):=\Pr[Z_e\le z_e\ \text{for all }e\in J] .
+\]
+An empty list of conditions has probability one.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{support} to replace the windows on the target vector.
+Here is a direct proof of the limit for any fixed word of the remaining
+spectral projections, including repetitions. For fixed real $u_j$ and
+indices $e_j$ in the given order, independence of copies gives
+\[
+ \langle\Psi|\prod_j e^{i u_jY_{e_j,n}}|\Psi\rangle
+ =\left(\omega\!\left(\prod_j e^{i u_jX_{e_j}/\sqrt n}\right)\right)^n
+ \ \longrightarrow\
+ \exp\!\left(-\tfrac12\sum_{j,k}u_j u_k V_{e_j e_k}\right).
+\]
+Indeed the linear term vanishes, and the ordered quadratic terms yield
+the symmetric form just computed. The one-copy remainder is $O(n^{-3/2})$
+in norm, since the word and local dimensions are fixed. By Fourier
+inversion and dominated convergence this proves the product assertion
+for smooth compactly supported scalar test functions.
+
+To justify the discontinuities, replace the projections by smooth
+contractions, starting at the right. With all factors to its right already
+smooth, write their product as $B_n$. The squared replacement error in
+the vector is the integral of the squared scalar difference against
+the spectral measure of $Y_{e,n}$ in $B_n\Psi$. These finite measures
+converge weakly to the Gaussian marginal weighted by the squared modulus
+of the product of those scalar functions. Indeed their characteristic
+functions converge by the preceding exponential calculation with the
+smooth factors on both sides, including at frequency zero. This also
+covers zero limiting mass. The limiting measure has no atom at the
+endpoint since $V_{ee}>0$. Let $P_{e,n}$ denote the half-line projection at endpoint $z_{e,n}$
+and let $g$ be a smooth compactly supported contraction. Denote the
+classical product of the fixed right-hand factors by $B(Z)$.
+For any left product of contractions $A_n$,
+\begin{align*}
+ \limsup_n\|A_n(P_{e,n}-g(Y_{e,n}))B_n\Psi\|^2
+ &\le \lim_n\|(P_{e,n}-g(Y_{e,n}))B_n\Psi\|^2\\
+ &=\mathbb E\big[|\mathbf1_{\{Z_e\le z_e\}}-g(Z_e)|^2|B(Z)|^2\big].
+\end{align*}
+For the equality, bracket the moving discontinuity by a fixed small
+interval about $z_e$ and use weak convergence outside it. Then take
+the interval length to zero. This applies to the bounded integrand
+also on the tails by tightness. For a word of length $l$ and
+$\epsilon>0$, choose $g$ at this step to make the last expression
+less than $(\epsilon/l)^2$. This is possible by a smooth cutoff at
+large absolute value and a smooth transition near the atomless
+endpoint. Fix it before proceeding one position to the left.
+Classically the identical expression bounds the squared error after
+multiplication by the remaining bounded factors. Telescoping now costs
+at most $\epsilon$ in limiting norm on either side. The smooth products
+converge as already proved. Let $\epsilon$ decrease to zero.
+Apply the result to the word and its adjoint times itself.
+In the classical limit the indicators are idempotent.
+\end{proof}
+
+\begin{theorem}[Optimal second-order cost]\label{cost}
+Let $C_n(\eta)$ be the least budget for squared fidelity at least a fixed
+$0<\eta<1$. Then
+\[
+ C_n(\eta)=n\sum_e\ell_e H_e+\sqrt n\,D_\eta+o(\sqrt n),
+ \qquad
+ D_\eta=\min_{\Pr[Z\le z]\ge\eta}\sum_e\ell_e z_e .
+\]
+All vector comparisons are componentwise. On a zero-variance coordinate
+the constraint requires $z_e\ge0$.
+\end{theorem}
+\begin{proof}
+If all positive-variance offsets converge to $z_e$ and flat edges get
+at least $nH_e$ bits, Proposition~\ref{sandwich} with
+$\gamma=n^{1/4}$ and Lemma~\ref{windows} give $F_n(b)\to G(z)$.
+For $G(z)=0$ use just the upper bound. The Gaussian minimum exists
+because each coordinate has a finite lower quantile and the lengths
+are positive, making feasible sublevel sets compact. Feasibility is closed,
+including on flat coordinates.
+
+Increase all offsets of a minimizer by a fixed $\delta>0$ and round the
+budgets up. The limiting probability strictly exceeds $\eta$ unless it
+already does so. For nonempty $J$ the Gaussian has positive density on
+its linear support and the continuous function
+$\max_{e\in J}(Z_e-z_e)$ has no atoms and unbounded upper range there.
+When the probability is in $(0,1)$, a segment within the support and
+a relatively open neighborhood of it give strict increase. If $J$ is
+empty, exact preparation with rounding suffices. Let $\delta$ decrease
+to zero to get the upper bound.
+
+For the converse any fidelity-$\eta$ budget has offsets bounded below.
+Across a cut the squared overlap is at most the sum of the largest
+$2^{b_e}$ marginal eigenvalues. This is at most
+$\Pr[-\log p_e^{\otimes n}\le b_e+\gamma]+2^{-\gamma}$, where the
+information is evaluated at a string drawn from that distribution.
+With $\gamma=n^{1/4}$, a subsequence of offsets tending to $-\infty$
+would drive this upper bound to zero by Chebyshev's inequality.
+On a flat edge the bound $\eta\le2^{b_e-nH_e}$ gives
+a nonnegative limiting offset. Positive lengths and the cost upper bound
+now bound all offsets above for minimizing budgets. Pass to a convergent
+subsequence, increasing flat budgets to $\lceil nH_e\rceil$ if necessary
+at total cost $O(1)$. The limiting offsets are feasible by the joint
+limit, proving the lower bound.
+\end{proof}
+
+\section{A logarithmic correction for commuting marginals}
+
+Let $\rho$ be the marginal of $\psi$ on all terminals except the
+root, leaving the full state when the root has no terminal system.
+Regard a subtree operator on $A_e$ as acting on this space. Suppose
+\begin{equation}\label{commute}
+                  [\rho,\rho_e\otimes I]=0\quad\text{for all }e .
+\end{equation}
+For instance the root may purify a distribution of classical labels
+on the other vertices, using orthogonal records. Condition~\eqref{commute}
+is stronger than vanishing expectation of the commutators used above.
+It implies pairwise commutation of all lifted marginal operators by
+taking partial traces to each ancestor. Disjoint supports commute
+directly.
+
+The quantities in the expansion are independent of the rooting.
+For any bipartition, applying the same scalar function of a marginal
+on either side to the pure target gives the same vector, by the
+Schmidt decomposition. In particular $X_e\psi$, its Gram matrix,
+and the entropy and rank data are unchanged by exchanging sides.
+Condition~\eqref{commute} can depend on the root. If the root
+carries no system, $\rho$ is pure. Commutation then forces $\psi$
+to be an eigenvector of every lifted marginal, making every positive
+spectrum flat.
+
+Here is a useful one-shot form of the argument. Let $N_e(t)$ count
+positive eigenvalues at least $2^{-t}$, including multiplicity.
+Write $S_e$ for the information values in the joint spectral law.
+For thresholds with $N_e(t_e)\le2^{b_e}$ and any $\gamma_e\ge0$,
+\begin{equation}\label{oneshotcomm}
+ \Pr[S_e\le t_e\ \forall e]\le F_1(b)
+ \le\Pr[S_e\le b_e+\gamma_e\ \forall e]+\sum_e 2^{-\gamma_e}.
+\end{equation}
+The left side uses the intersection of the windows. The right side
+is the support argument below with arbitrary thresholds and a single
+copy. Zero eigenvalues have zero probability in this law.
+
+\begin{theorem}[Third order]\label{third}
+Suppose \eqref{commute} holds for some rooting. Let $J$ be the set of edges with nonzero
+information variance. At every fixed $0<\eta<1$,
+\[
+ C_n(\eta)=n\sum_e\ell_e H_e+\sqrt n\,D_\eta
+             -\tfrac12\log_2 n\sum_{e\in J}\ell_e+O(1).
+\]
+The bounded remainder may depend on the target, tree and fidelity.
+\end{theorem}
+\begin{proof}
+If $J$ is empty, the flat-edge bounds in Theorem~\ref{cost} suffice.
+Otherwise the joint spectral law in $\rho$ is classical. Write $S_e$
+for the sum of $n$ copies of the information on a nonflat edge.
+Its joint mean and covariance are $nH$ and $nV$ on $J$. We first
+establish two estimates with errors uniform over all thresholds.
+
+\emph{Achievability.} There is a fixed $c_0$ such that at every nonflat
+edge the number of positive marginal eigenvalues at least $2^{-t}$,
+counted with multiplicity, is at most $c_0 2^t/\sqrt n$.
+The number is $\mathbb E[2^{S_e}\mathbf1_{\{S_e\le t\}}]$.
+Each unit interval has probability $O(n^{-1/2})$ by the scalar
+Berry--Esseen inequality, uniformly in its location. Sum the geometric
+series on intervals $(t-j-1,t-j]$ for $j\ge0$. This proof includes
+lattice distributions. Therefore one may take
+$t_e=b_e+\frac12\log_2 n-\log_2 c_0$ for every $e\in J$. On flat edges
+take $b_e=\lceil nH_e\rceil$. Projecting on the intersection of the
+commuting spectral windows and normalizing achieves squared fidelity
+at least $\Pr[S_e\le t_e\text{ for all }e\in J]$. The vector has the
+required ranks at nonflat edges by the window ranks. On a flat edge,
+let $\Pi$ denote the product of the nonflat windows. Commutation gives
+$\Pi\rho^{\otimes n}\Pi\le\rho^{\otimes n}$. Taking the partial
+trace shows that the projected state stays within the original marginal
+support, of dimension $2^{nH_e}$. The same support argument applies
+if a flat window is omitted in \eqref{oneshotcomm} at full budget.
+
+\emph{Converse.} For a candidate vector $\phi$, let $P_e^\phi$ be its
+marginal support projection on edge $e$ and $P$ the product of those
+projections on edges leaving the root. All these projections act
+outside the root. The nesting argument of Lemma~\ref{support} applied
+to $\phi$ gives $P\le P_e^\phi$ on every edge. Also
+$(P\otimes I_{\rm root})\phi=\phi$. Thus the squared overlap is at
+most $\operatorname{Tr}(\rho^{\otimes n}P)$. Set
+$t'_e=b_e+\frac12\log_2 n$ and let $B_e$ project onto the bad
+spectral window at $e$, the complement of $P_e(t'_e)$ for the target.
+These $B_e$ commute with one another and with $\rho^{\otimes n}$.
+The projection on their union is dominated by $\sum_{e\in J} B_e$.
+We obtain
+\begin{align*}
+ |\langle\Psi|\phi\rangle|^2
+ &\le \Pr[S_e\le t'_e\text{ for all }e\in J]
+    +\sum_{e\in J}\operatorname{Tr}(\rho^{\otimes n} B_e P_e^\phi)\\
+ &\le \Pr[S_e\le t'_e\text{ for all }e\in J]+|J|/\sqrt n .
+\end{align*}
+Indeed $\rho^{\otimes n}B_e$ is positive. Taking its partial trace
+to the subtree leaves an operator bounded above by $2^{-t'_e}I$,
+while $P_e^\phi$ has local rank at most $2^{b_e}$. No commutation of
+candidate and target projections is assumed.
+
+\emph{Optimization.} Both displayed probabilities have Gaussian
+approximations with error $O(1/\sqrt n)$ uniformly in the vector
+of thresholds. Whiten on the range of $V$ and apply the convex-set
+Berry--Esseen bound \cite{raic} to the inverse images of lower orthants.
+The law has bounded support before summation. The Gaussian probability
+$G(z)$ is log-concave by Pr\'ekopa's marginal theorem \cite{pre},
+applied in these same coordinates.
+
+For precision, on any fixed compact set of offsets a common increase
+of order $1/\sqrt n$ suffices to raise a probability within
+$O(1/\sqrt n)$ of $\eta$ to $\eta+A/\sqrt n$ for any fixed $A>0$.
+Choose $D>0$ large enough that $G(z+D\mathbf1)\ge(1+\eta)/2$
+throughout the compact set. Concavity of $\ln G$ on this segment
+bounds its increase at shift $s\le D$ from below by
+$(s/D)\ln((1+\eta)/(2G(z)))$. This is a fixed positive multiple
+of $s$ for $G(z)$ sufficiently close to $\eta$.
+
+For the upper cost bound use a Gaussian minimizer on $J$ and raise
+its thresholds by a sufficiently large constant in bits to absorb
+the probability error, the counting constant and rounding. For the
+lower bound take the offsets of $t'_e$ on $J$ at optimal budgets.
+They lie in a fixed compact set by the marginal and cost bounds of
+Theorem~\ref{cost}. A constant increase in bits makes the resulting
+Gaussian vector constraint feasible. Flat edges cost at least
+$nH_e+\log_2\eta$ bits each. Multiplying by the edge lengths and
+subtracting the common half-logarithm on $J$ proves the formula.
+\end{proof}
+
+\subsection{Gluing independent targets at a vertex}
+
+The logarithmic formula extends to some targets which fail
+\eqref{commute} for every rooting. The key is an exact product rule.
+Claude Fable suggested the case of one independent state per edge.
+
+\begin{proposition}[Articulation product]\label{glue}
+Split the edges of a tree into connected subtrees. Let the target
+be a product of pure states, one on the vertices of each subtree,
+using separate registers at shared vertices. Trivial registers are
+allowed. At fixed edge budgets the optimal score is the product of the
+optimal scores on the subtrees, for each block length.
+If each piece satisfies \eqref{commute} with its own choice of root,
+Theorem~\ref{third} holds for the whole tree.
+\end{proposition}
+\begin{proof}
+First split the tree into two pieces meeting only at $v$ and write
+the target as $\beta\otimes\gamma$. Root both at $v$.
+Let $P$ be the product of the support projections of an admissible
+unit vector $\phi$ on the first piece's branches leaving $v$.
+These branches exclude the registers at $v$. By nesting, the range
+of $P$ respects every descendant support bound on that piece.
+Thus $\chi=(P\otimes I)\beta$ has squared norm at most the first
+piece's optimal score, by normalizing it when nonzero.
+Since $P$ fixes $\phi$,
+\[
+ \langle\beta\otimes\gamma|\phi\rangle
+   =\langle\gamma|(\langle\chi|\otimes I)\phi\rangle .
+\]
+The contraction has norm at most $\|\chi\|$. It acts entirely on one
+side of every remaining cut and hence preserves the second piece's rank
+bounds. Normalizing gives the desired upper bound. A product of
+optimizers gives equality. To iterate, split off a piece meeting the
+rest at only one vertex. Such a piece exists because the incidence
+graph of pieces and shared vertices is a tree. It is connected, and a
+cycle would give a closed trail of distinct edges in the original tree.
+
+For the last assertion use the commuting bounds on each piece.
+The product of the lower probabilities is the joint probability for
+independent pieces. The upper errors add up to $O(n^{-1/2})$ by
+telescoping products of numbers in $[0,1]$. The covariance is block
+diagonal because the pure-state cut vectors can be computed on either
+side, with every other factor acting as a spectator on its support.
+The same Gaussian optimization as above now applies.
+\end{proof}
+
+In particular a product of bipartite edge states has score
+$\prod_e\sum_{j\le2^{b_e}}p_{e,j}^{\downarrow}$ for one copy, padding
+each decreasing spectrum with zeros. Here $D_\eta$ uses the product
+of the individual Gaussian distribution functions on the nonflat edges.
+On a path with three nonflat edge states, every rooting leaves some
+edge wholly away from the root. The pure projector on that edge fails
+to commute with its one-sided marginal, since the nonzero Schmidt
+probabilities are unequal. The product rule still applies.
+
+\section{An example that distinguishes correlations}
+On the path $A$--$R$--$B$ of unit edges, with all three vertices terminals,
+put
+\[
+ |\psi_p\rangle=\sum_{x,y}\sqrt{p(x,y)}\,|x\rangle_A|x,y\rangle_R|y\rangle_B.
+\]
+At leaf budgets $b_A,b_B$ the exact optimal score equals the maximum
+$p$-mass of a rectangle of sizes at most $2^{b_A},2^{b_B}$.
+Indeed project the target onto the candidate's two leaf supports.
+The norm squared is $\sum p(x,y)P_{xx}Q_{yy}$ since $R$ holds orthogonal
+labels. Each diagonal lies in the box $[0,1]$ with a trace bound.
+Maximizing successively allows indicator vectors in both boxes, attained
+by a normalized restriction. This applies also to strings of $n$ copies.
+
+Take both marginals Bernoulli$(1/4)$. If $X=Y$, the optimal symmetric
+second-order cost is $2\sigma\Phi^{-1}(\eta)$. If they are independent,
+it is $2\sigma\Phi^{-1}(\sqrt\eta)$. Here $\Phi$ is the standard normal
+distribution function and $\sigma=\sqrt3\log_2(3)/4$. The first case
+takes a minimum of the two offsets. In the second, concavity of
+$\log\Phi$ makes equal offsets optimal (differentiate twice and use
+$x\Phi(x)+\Phi'(x)>0$, obtained by integrating $\Phi$).
+Thus the two edge spectra agree but the optimal second-order prices differ.
+The commutation condition holds with root $R$. For independent
+nonuniform binary labels it fails with root $A$. The non-root marginal
+then factors as the diagonal $X$ law on a register at $R$ times
+the projector onto $\sum_y\sqrt{p_Y(y)}|y,y\rangle$ on the other
+register and $B$. The projector does not commute with the nonflat
+marginal on $B$. The previously established cost is unchanged.
+Both examples have the correction $-\log_2 n+O(1)$ by Theorem~\ref{third}.
+In the equal-label case there is a direct check. If $j$ is the smallest
+binomial quantile reaching $\eta$, Berry--Esseen gives
+$j=n/4+\sqrt{3n}\,\Phi^{-1}(\eta)/4+O(1)$. The number of required
+strings lies between the cumulative binomial counts through
+$j-1$ and through $j$. Both are within fixed positive factors of
+$\binom nj$ by geometric summation. Stirling's formula supplies
+$-\frac12\log_2 n$ on each edge. This special case motivated the
+general commuting-marginal argument.
+
+\subsection{Integer check at ninety percent fidelity}
+For $n$ copies, strings of Hamming weight $j$ have probability
+$3^{n-j}/4^n$ each. Let $M_n(b)$ be the sum of the $2^b$ largest
+integer numerators. These are obtained from binomial layer counts with
+a partial last layer, so no numerical logarithms enter the thresholds.
+In the equal-label case the optimum is the smallest $2b$ with
+$10M_n(b)\ge 9\cdot 4^n$. In the independent case minimize $a+b$ with
+$10M_n(a)M_n(b)\ge 9\cdot16^n$. Both budget coordinates can be limited
+to $[0,n]$. Each must itself achieve the marginal threshold. For each
+eligible first coordinate the least feasible second coordinate can only
+decrease, giving a linear scan after computing the table. The displayed
+splits choose the smallest first coordinate among optimizers.
+
+% BEGIN CHECKED TABLE tree
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Equal labels & Independent & One optimal $(a,b)$\\
+\midrule
+8 & 14 & 15 & $(7,8)$\\
+32 & 56 & 58 & $(28,30)$\\
+128 & 220 & 223 & $(111,112)$\\
+512 & 860 & 870 & $(433,437)$\\
+2,048 & 3,390 & 3,410 & $(1704,1706)$\\
+4,096 & 6,744 & 6,774 & $(3384,3390)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE tree
+
+The columns are total Bell pairs on two unit edges. At $n=4096$ the
+difference is $30$ pairs. The Gaussian formula predicts a leading
+difference of approximately $0.48133\sqrt n$. The finite computation
+tests the example directly. It does not test the discontinuous spectral
+limit for general noncommuting states.
+
+Additional checks at fidelities $1/10$ and $1/2$ give gaps of 72 and
+47 pairs at $n=4096$. With lengths $(1,2)$ at $9/10$, the minimizing
+independent split is $(3393,3382)$. Direct enumeration verifies both
+costs for 324 small parameter combinations.
+For a separate order check use a root purification of
+$\rho=(2/3)|v\rangle\langle v|+(1/3)|01\rangle\langle01|$
+on two vertices in a chain, with the first qubit at the leaf. Take $v=(3|00\rangle+4|11\rangle)/5$.
+The leading joint eigenspace and the leading first-qubit eigenspace
+have noncommuting projections. With the joint projection applied
+first the squared norm is $6/25$. Reversing the order gives $54/625$.
+Taking $v=|00\rangle$ instead gives $2/3$ in both orders.
+
+As a further test take independent labels with one fair leaf and one
+Bernoulli$(1/4)$ leaf. At fidelity $9/10$ the fair leaf needs all
+$n$ bits, since giving it one less caps the marginal score at $1/2$.
+The total price is $n$ plus the biased leaf's quantile price. An
+exact integer recurrence follows the last binomial layer, whose
+index increases by either zero or one at the next copy. At every
+integer $256\le n\le65536$ the residual after subtracting the first
+two terms and adding $\frac12\log_2 n$ lies between $-1.406$ and
+$-0.093$ bits. Only the biased leaf contributes a logarithmic
+correction. This finite range illustrates the rounding fluctuations.
+
+\subsection{Negative correlation and an exact finite separation}
+
+Claude Fable proposed the test law
+$p(0,0)=1/2$, $p(0,1)=p(1,0)=1/4$. The information correlation
+is $-1/3$. Identify binary strings with subsets of $[n]$. In units
+of $4^{-n}$ the weight of a pair $(x,y)$ is
+$2^{n-|x|-|y|}$ for disjoint sets and zero otherwise. The rectangle
+problem above now has a useful finite reduction. Put
+\[
+ R(i,j)=\sum_{t=0}^{\min(j,n-i)}\binom{n-i}{t}2^{n-i-t}.
+\]
+This is the weight of one row of size $i$ against the columns through
+layer $j$. Its full weight is $3^{n-i}$.
+
+\begin{proposition}[Two partial layers]\label{partial}
+For side cardinalities $A,B$ let $i,j$ be the smallest radii of
+Hamming balls containing at least $A,B$ strings respectively. Suppose
+$i,j\ge1$, $i+j\le n$, and in both orders
+\[
+   R(i-1,j-1)\ge 2R(i,j),\qquad R(i,j-1)\ge 3^{n-i-1}.
+\]
+There is an optimal rectangle taking every layer below $i,j$,
+respectively, and filling the remaining places from layers $i,j$.
+Write $f,g$ for the fractions taken of these two layers, $M$ for the
+weight of the entire $(i,j)$ cell and $W$ for the expected weight
+under independent uniform choices of the two partial layers. The
+optimal weight is between $W$ and
+\[
+ W+M\sqrt{\frac{ij}{(n-i)(n-j)}f(1-f)g(1-g)}.
+\]
+\end{proposition}
+\begin{proof}
+Fill both sides to their allowed cardinalities. Compare with the
+complete lower layers. Let $l$ be the number of missing rows below
+$i$ and $h$ the number taken above $i$. Use primed letters on the
+other side. The selected boundary row count exceeds the required one
+by $l-h$. In the lower-by-lower rectangle, losses from missing rows
+are at least $l R(i-1,j-1)$, with the corresponding column bound as
+well. Charge half to each side to avoid double counting.
+Contributions involving any higher layer are at most
+$h3^{n-i-1}+h'3^{n-j-1}$.
+
+Adjust each boundary set to the required size by adding or removing
+elements. The old boundary rows against lower columns exceeded the
+new contribution by at most $(l-h)R(i,j-1)$, including its sign.
+On the boundary cell, deleting excess rows can lose at most
+$(l-h)_+[R(i,j)-R(i,j-1)]$, with the analogous bound for columns.
+Together the old weight minus the adjusted rectangle's weight is
+at most the sum, in both orders, of
+\[
+ l\big[R(i,j)-\tfrac12 R(i-1,j-1)\big]
+   +h\big[3^{n-i-1}-R(i,j-1)\big]\le0 .
+\]
+This proves the reduction.
+
+For the remaining cell take conditional expectation $T$ from the
+uniform $j$-layer to the uniform $i$-layer given disjointness. Its
+adjoint reverses the layers. For $|D|=r$, the function
+$\mathbf1_{\{D\subseteq y\}}$ maps to
+\[
+ \frac{\binom jr}{\binom{n-i}r}\prod_{a\in D}(1-\mathbf1_{\{a\in x\}}).
+\]
+Filter the function space by spans of containment indicators of degree
+at most $r$. On successive quotients $T^*T$ acts by the scalar
+\[
+  \frac{\binom ir\binom jr}{\binom{n-i}r\binom{n-j}r}
+ \quad (r\le\min(i,j)),
+\]
+by expanding the product twice. For $r>i$ the first map has image
+in a lower degree and the quotient scalar is zero. The filtration
+through $j$ spans all functions. Self-adjointness and $i+j\le n$
+therefore bound the squared norm off constants by $ij/((n-i)(n-j))$.
+Apply Cauchy--Schwarz to the centered selection indicators. The
+independent choices already give the stated lower bound in expectation.
+\end{proof}
+
+At fidelity $1/2$ the following are exact integer costs on the unit
+path. The last column counts splits tested at one bit below the claimed
+cost, after interchanging leaves and removing individual budgets whose
+marginal mass is insufficient.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Independent & Negative correlation & Witness & Splits\\
+\midrule
+% BEGIN ANTI ROWS
+256 & 419 & 421 & $(209,212)$ & 7\\
+1024 & 1675 & 1678 & $(839,839)$ & 13\\
+4096 & 6681 & 6688 & $(3338,3350)$ & 27\\
+% END ANTI ROWS
+\bottomrule
+\end{tabular}
+\end{center}
+For each witness, $W\ge4^n/2$. Every tested split satisfies both
+hypotheses of Proposition~\ref{partial} and its upper bound is strictly
+below $4^n/2$, tested by squaring only after checking the sign.
+Monotonicity then rules out every smaller total. The integer calculation
+uses the cell weights $\binom ni\binom{n-i}j2^{n-i-j}$ on $i+j\le n$
+and bilinear interpolation at the two boundary fractions.
+
+There is a second certificate for the larger two examples. Subtract
+nonnegative prices per selected row and column from the rectangle
+weight. The resulting objective is supermodular on the disjoint union
+of the two sets of strings, since each nonnegative pair reward requires
+both endpoints. The largest maximizer is invariant under simultaneous
+coordinate permutations, a special case of the Lean lemma
+\texttt{symmetric\_closure}. It is also downward closed on each side,
+since replacing a string by a subset cannot decrease its pointwise
+weights and a largest maximizer contains every maximizing replacement.
+It therefore consists of two Hamming balls, allowing empty sides.
+The program checks candidate prices against the ball sums, adding
+back the prices of the allowed side cardinalities. This bound alone
+leaves a one-bit gap for $n=256$.
+
+\section{Scope}
+The main results here are written proofs offered for scrutiny. They
+require a fixed finite target, a fixed finite tree, and free local
+preparation, correction and classical communication. They do not model
+unheralded losses, time to completion, or initially shared catalysts.
+The joint limit is a proposed refinement of separate edge bounds under
+this fidelity convention. No priority determination is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{ysm} H. Yamasaki, A. Soeda and M. Murao,
+\href{https://arxiv.org/abs/1705.00006}{Graph-associated entanglement
+cost of a multipartite state in exact and finite-block-length approximate
+constructions}, Phys. Rev. A 96, 032330 (2017).
+\bibitem{ap} N. Aronszajn and P. Panitchpakdi,
+\href{https://doi.org/10.2140/pjm.1956.6.405}{Extension of uniformly
+continuous transformations and hyperconvex metric spaces}, Pacific J.
+Math. 6 (1956), 405--439.
+\bibitem{raic} M. Rai\v{c},
+\href{https://arxiv.org/abs/1802.06475}{A multivariate Berry--Esseen
+theorem with explicit constants}, Bernoulli 25 (2019), 2824--2853.
+\bibitem{pre} A. Saumard and J. A. Wellner,
+\href{https://doi.org/10.1214/14-SS107}{Log-concavity and strong
+log-concavity: a review}, Statist. Surv. 8 (2014), Theorem 3.3.
+\end{thebibliography}

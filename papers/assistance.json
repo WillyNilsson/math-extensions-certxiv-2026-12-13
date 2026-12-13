@@ -1,0 +1,30 @@
+{
+  "abstract": "Two specified parties want maximally entangled pairs from a known pure state. Any number of other laboratories may help by local operations and classical communication. We give bounds on the failure probability at finite block length in terms of the large Schmidt coefficients across the cuts separating the two parties. They determine the rate at every positive direct error exponent, extending the tripartite formula to arbitrarily many helpers. The same result holds for infidelity. At the entropy threshold all minimizing cuts enter a joint Gaussian limit, even when their marginal observables do not commute. With two independent W states and separate helpers, the limiting probability of success at the threshold is $\\arcsin(1/4)/\\pi$, about $8.04\\%$. The proof also gives a restricted simultaneous smoothing theorem and a convex characterization of the fidelity exponent above capacity. The operational results are written proofs. Lean checks selected inequalities.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. GPT-6.3 Astra proposed the sign-frame argument in an earlier reading of the conference-key paper. Codex extended it to matrix tails and derived the direct exponent, covariance argument, spectral comparison and W example. The earlier reading did not cover this manuscript. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "GPT-6.3 Astra",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "entanglement of assistance",
+    "error exponents",
+    "quantum information",
+    "entanglement distillation",
+    "second-order asymptotics"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "Two parties want Bell pairs from a pure state shared with several helpers. We derive how fast failure can vanish and show how ties between the minimum cuts change the probability of success. With two separate helpers and two W states the limiting probability at the entropy threshold is about 8 percent, although each individual cut permits 50 percent. The proofs are analytic. Lean checks component inequalities.",
+  "primary_category": "quant-ph",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Reliability of entanglement distillation with many helpers"
+}

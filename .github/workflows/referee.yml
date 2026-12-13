@@ -1,0 +1,108 @@
+name: Paired mathematical readings with Fable and Astra
+on:
+  workflow_dispatch:
+    inputs:
+      manuscript:
+        description: Public manuscript ID, up to eleven joined by -and-, or all for offline preview only
+        required: true
+        default: advantage
+        type: string
+      credits_only:
+        description: Run Fable once per selected paper using confirmed promotional funds with no paid fallback
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: bounded-review
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.repository == 'WillyNilsson/OpenAIAnthropicMathExtensions' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_referee*.py' -v
+      - name: Check all manuscripts and evidence before enabling live access
+        env:
+          NOTE: ${{ inputs.manuscript }}
+        run: |
+          python3 -m tools.editions --papers "$NOTE"
+          python3 -m tools.astra --papers "$NOTE" --fingerprint
+      - name: Record both input digests without model credentials
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paired-public-inputs
+          path: build/paired/*.json
+          retention-days: 7
+          if-no-files-found: error
+
+  reserve:
+    needs: preview
+    if: inputs.credits_only && github.run_attempt == 1 && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    outputs:
+      receipt: ${{ steps.slot.outputs.receipt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: slot
+        name: Check the cumulative ledger and reserve a unique round
+        env:
+          SLOT_TOKEN: ${{ github.token }}
+          NOTE: ${{ inputs.manuscript }}
+        run: python3 -m tools.editions --papers "$NOTE" --stage reserve
+
+  critique:
+    needs: reserve
+    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main' && inputs.credits_only
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 280
+    outputs:
+      accounted: ${{ steps.publication.outputs.accounted }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: publication
+        name: Independent manuscript reviews with bounded total usage
+        env:
+          EDITION_RECEIPT: ${{ needs.reserve.outputs.receipt }}
+          MATH_KEY: ${{ secrets.MATH_KEY }}
+          NOTE: ${{ inputs.manuscript }}
+        run: python3 -m tools.editions --papers "$NOTE" --stage review
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && hashFiles('build/editorial/*.json') != ''
+        with:
+          name: untrusted-publication-feedback
+          path: build/editorial/*.json
+          retention-days: 7
+          if-no-files-found: error
+
+  settle:
+    needs: [reserve, critique]
+    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.ref == 'refs/heads/main' && inputs.credits_only
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record only the numerical receipt in the ledger
+        env:
+          SLOT_TOKEN: ${{ github.token }}
+          EDITION_RECEIPT: ${{ needs.reserve.outputs.receipt }}
+          ACCOUNTED: ${{ needs.critique.outputs.accounted }}
+        run: python3 -m tools.editions --stage settle

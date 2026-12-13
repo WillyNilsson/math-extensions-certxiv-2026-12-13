@@ -1,0 +1,45 @@
+# Reading record for packing trees with selectable pairs
+
+## Publication reading of 2696045d
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/2696045d75d055338aebb1593fe041aa55b57834/notes/ports.tex), its claim records and diagnostic code in [run 49096592387](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49096592387). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Fewer tests.** Fable proposed checking just one merge at a time in a fixed optimizing partition. It showed why this suffices for the bonus inequality and left the active cap open. Codex used the surplus over the optimum to recover every single-block test, which removes the restriction on the cap. The three Lean declarations are `local_bonus`, `single_iff_merges` and `reduced_parameter`.
+* **Building actual trees.** Fable singled out the gap between the score inequality and tree existence. We replaced reliance on the vector proof in the formalization with a deletion proof for integer component counts. The Lean proof now covers the choice of pairs, projection onto resource owners, all markings, pruning, the ordinary test, the count test and the interval. The alternative vector proof remains in the paper. We clarified its rank count and made the empty and singleton markings explicit.
+* **Stress test.** Fable suggested repeated resources on three terminals. A separate implementation checks all 59,049 inventories with multiplicities up to two, including both branches of the reduced test. The diagnostic enumerates exact witnesses for each inventory size by reconstructing connectivity and tracking attainable counts. We retain the larger single-copy tests.
+* **Complexity.** The new formulation with integer type counts and continuous rooted orientations is a separate written development. The optional-vertex running time has no Lean claim.
+
+The request SHA-256 was `4b5a4dc92201e27e4d51aa79eec3723d592d4246a974a390db985e67338ccfc3`. The GitHub archive for the round was artifact 16668559884, with SHA-256 `5505eac822d6fc855f527a233740b4355b48fa20c89ec8a392f3e876d685cc91`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 98e9d9c2
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/98e9d9c2cde9d65135b7ede4eaf6958b535bc42b/notes/ports.tex), its claim records and diagnostic code in [run 49103545114](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49103545114). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+* **Scope.** Fable compared the definitions with each clause. We adopted the request to instantiate the subset test at the level of an actual inventory, using the true internal resources and their nonempty supports. We specify the existential lower endpoint, the inequalities giving its ceiling, the connectivity definition and the separate status of the orientation formulation.
+* **Joint profiles.** Fable proposed the table indexed by block count and number of marks. We checked it by grouping the prescribed-count inequalities and proved the segment property and joint linear characterization in Lean. The reduction to a table and the replication statement are written consequences.
+* **Additional test.** On Fable's suggested family with two optional vertices we enumerate every admissible four-count profile by explicit moves and by independent component-rank tests. The program also checks orientations of the single-tree witnesses at all roots. We did not independently solve all the continuous linear programs. No gaps in the projected count were found in this finite family. No general interval statement about such projections is claimed.
+
+The request SHA-256 was `22979993d0b3d7a0daff240184d8aa222b78b293fc7e25cbd843ffd6062a2cee`. The GitHub archive for the round was artifact 16671823302, with SHA-256 `4edfecb28edeca83afb71505b681f73b905ce8de445ae360e78304eb28a6a3e3`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 97467f32
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/97467f32854d3d02dabe38e0ba8945ef99315a26/notes/ports.tex), its claim records and diagnostic code in [run 49106299944](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49106299944). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+Fable proposed charging each chosen block a cost of k, rewarding covered resources and forcing one block in turn. We checked the substitution in the merger test. It gives the largest violation, since the reduction is valid for any threshold. We adopted the closure construction and tested all tied maximizers. We removed an unsupported suggestion about gaps in projected integer counts.
+
+Finding the initial optimizer was left open in the report. Codex derived a successive insertion argument and used a second cost node for the clipped helper bonus. This lets the same algorithm handle a prescribed count directly. We proved the insertion, clipping and penalty lemmas in Lean. The cut count for both endpoints and for the largest demand follows by jumping between integer violations with strictly decreasing penalties. We compared with the earlier helper-free work of Frank, Király and Kriesell and of Baïou and Barahona. None of the flow code or complexity estimates is certified by the Lean replay.
+
+The request SHA-256 was `e998de2e2a945a3959421261f9ee2813805a6eccf31ac9fc807ae47bebadf035`. The GitHub archive for the round was artifact 16673723874, with SHA-256 `507063c6654aa0d6bb9baae481f98780541f66a9a506324f721a4e67d7d7a02e`. Artifact retention is temporary. The paper and the decisions above are kept in Git.
+
+## Publication reading of 140d2bbd
+
+Claude Fable 5.2 (Anthropic) read [the public manuscript](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/140d2bbdcd6ed364b6e24dac92031f036273a681/notes/ports.tex), its claim records and diagnostic code in [run 49117956805](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49117956805). It had no browsing, execution or repository access. This record identifies ideas adopted after checking, including cases where our conclusions differ. The report is AI assistance and carries no peer-review status.
+
+The reading recommended keeping the combinatorial criterion separate from its information applications. Fable used the supplied packing context to distinguish a resource offering a choice of pairs from a broadcast channel. We verified the request against the recorded hash. The strongest new results below were developed after the reading.
+
+* Fable asked whether the appearance count for one optional vertex remains an interval when there is a second. It supplied a special argument for two trees. We proved this for every demand by rounding two coordinates together. The same argument fills all integral projected pairs of counts. The Lean proof of rounding uses the restrictions on component increments stated in the paper. We tested 52,736 projections, including 217 with fractional endpoints.
+* We subsequently found a stronger result. Ordinary terminal-bearing partitions suffice to construct disjoint trees through all terminals with two optional vertices, even for selectable pairs. A partition optimizer gives compatible placements of both helpers. The new Lean modules check the score argument and the equivalence for actual resources. The three-helper example with parameters from Nitinawarat and Narayan demonstrates the boundary. The finite tests compare the new profile with explicit tree assignments.
+* Fable derived a bound on the number of failed endpoint jumps from the available helper resources. We maximized its integer product and specified the tie convention and positive-jump hypothesis. Its earlier graph-reading suggestion on pruning leaves led to the general exchange argument for selectable pairs.
+* The mixed-integer orientation argument, cut algorithms and their computational complexity remain written results.
+
+The request SHA-256 was `70ae548a169a393d6c088b11cd07ee9dea6db7621ababa11fc552150ac0f91fd`. The GitHub archive for the round was artifact 16678888635, with SHA-256 `f5f8964a770f990aa90a99a5556fe1580cef2347e17c1d9592d38faa3bb39afd`. Artifact retention is temporary. The paper and the decisions above are kept in Git.

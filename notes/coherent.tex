@@ -1,0 +1,616 @@
+\begin{abstract}
+A tensor on a tree can have the same Schmidt coefficients at
+each cut as another tensor and a different cost of approximate
+preparation. We treat tensors whose flattenings are disjoint unions
+of rank-one rectangles in a common product basis. For independent
+copies at fixed accuracy we obtain the joint Gaussian correction
+and a negative half-logarithm per fluctuating cut, with a bounded
+remainder. The result holds both for pure-state fidelity and for
+integer tensor approximation with a free divisible error on binary
+supports. The proof uses a single loss on the complement of the
+support to control overlapping exceptional events. It works for
+some states whose subtree marginals fail a commutation condition
+at every root. A joint version of the cut bound applies to single
+networks in Euclidean space.
+\end{abstract}
+
+\section{One distribution for all cuts}
+
+Consider a nonzero complex tensor $Y$ on the vertices of a fixed
+finite tree with $m\ge1$ edges and a finite nonempty alphabet at
+each vertex. Relay vertices can carry singleton alphabets. Fix a
+product basis, put $W=\|Y\|_F^2$ and let $\Omega$ be the set of its
+nonzero entries. Choose a word $x\in\Omega$ with probability
+$|Y_x|^2/W$. All logs are base two unless written $\ln$.
+
+At each edge, flatten $Y$ into a matrix with the two sets of
+vertices on opposite sides. We assume that the support in each
+flattening is a union of nonempty rectangles
+$A_i\times B_i$, with pairwise disjoint $A_i$ and pairwise
+disjoint $B_i$, and that the matrix on each rectangle has rank one.
+There is just one basis choice for the whole tree. On a given
+cut we may write
+\[
+  Y_{uv}=\sqrt{p_i}\,a_i(u)b_i(v)
+       \quad ((u,v)\in A_i\times B_i),\qquad
+          \|a_i\|_2=\|b_i\|_2=1 .
+\]
+Thus $p_i$ is the squared norm of the block. The label $J_e$ of
+a sampled word at edge $e$ is determined by \emph{either} side of
+the cut. Its distribution consists of the numbers $p_i/W$, which
+are also the nonzero squared Schmidt coefficients of $Y/\sqrt W$.
+Define
+\[
+          I_e=-\log\Pr(J_e),\qquad H_e=\mathbb E I_e,\qquad
+          V=\operatorname{Cov}(I).
+\]
+The probability is evaluated at the sampled label. We evaluate
+all coordinates on the same word. In particular these definitions
+make sense without any joint diagonalization of quantum marginals.
+
+\subsection{Two approximation problems}
+
+Use nonnegative integer budgets $b_e$. A candidate tensor $Z$
+has flattening rank at most $2^{b_e}$ at each edge, over the
+coefficient field of the problem. Define the best score $F(b)$
+as the maximum of $1-\|E\|_F^2/W$ in either of the following models.
+\begin{itemize}
+\item In the complex model $E=Y-Z$. Optimizing the scalar multiple
+of a nonzero candidate identifies the score with the best squared
+overlap of unit vectors with the stated ranks. The maximum exists
+by compactness on the unit sphere.
+\item In the arithmetic model $Y$ is the indicator of its support,
+$Y=Z+MG+E$, with $aZ$ and $G$ integral for given integers
+$a\ge1$ and $M\ge2$. Ranks of $Z$ are over the reals. A single
+triple of tensors works for every edge. The rank and size of $G$
+are unrestricted. A maximum exists by discreteness of squared
+errors. This score measures relative squared error.
+\end{itemize}
+The binary case connects to the arithmetic approximation of
+shared indices in \cite{atg}. The complex problem measures the
+best pure-state fidelity at prescribed tree ranks. We use the
+same proof for the two problems, except for one inequality on
+sampled identity matrices.
+
+For a fixed tree with positive lengths $\ell_e$, give a candidate
+cost $\ell\cdot b$. In the complex model, minimizing this cost at
+a fixed fidelity also gives the minimum distance-weighted Bell
+pair supply for tree preparation with available branch points
+\cite{tree,ysm}. Here the known pure target lives at the terminals,
+classical communication is free, supplies are fixed before the
+trial, and all additional relays share one metric extending the
+tree metric. To recall the reduction, map all added vertices
+nonexpansively into the continuous tree. For each new vertex the
+closed balls about earlier images, with prescribed distances as
+radii, intersect pairwise. Connected subtrees of a tree have the
+finite Helly property, as one sees by choosing the deepest
+nearest-to-root point. Cut at a minimum-crossing interior location
+on each edge. Integrating crossing counts proves that these minimum
+counts $b_e$ cost at most the initial supply. Each refined local
+operation branch, resolving discarded registers in product bases,
+has all the corresponding rank bounds simultaneously. Conditioning
+on success of positive probability cannot exceed the best pure
+overlap. Conversely, compress into each child Schmidt support,
+teleport down the tree and decompress recursively. This direction
+is deterministic.
+
+\section{A bound that charges the complement once}
+
+Write $K=1$ in the complex model. In the arithmetic model take
+$K=1$ when $a=1$. Otherwise we may take
+\[
+          K=\frac{\ln(Ma)}{\ln(M/2)+1/4}.
+\]
+This is at least one. On an identity restriction of order $r$ write
+$E_0=I-Z_0-MG_0$, $\operatorname{rank}Z_0\le R$ with the same
+arithmetic constraints. For positive diagonal $D$ we use
+\begin{equation}\label{sample}
+                r-\|D E_0 D^{-1}\|_F^2\le K R .
+\end{equation}
+For $a=1$, sort diagonal weights in decreasing order. Delete one
+index for every nonzero on or above the diagonal of $E_0$, removing
+at most $\|D E_0 D^{-1}\|_F^2$ indices. The remaining principal
+submatrix of $Z_0$ is unit triangular modulo $M$, hence has full
+real rank.
+
+For general $a$ we give the short spectral argument of \cite{rect}.
+Let the nonzero complex eigenvalues of $I-E_0$ have moduli $t_i$
+for $1\le i\le s$, counting multiplicities. Their product in
+modulus is a nonzero characteristic coefficient in absolute value.
+In each principal minor, expansion by rows uses at most $R$ rows
+from $Z_0$ in any nonvanishing term. Hence this coefficient is in
+$M^{s-R}a^{-R}\mathbb Z$ and
+$\sum_i\ln(M/t_i)\le R\ln(Ma)$. For $t>0$ the tangent to $\ln t$
+at two and $(t-1)^2\ge0$ give
+\[
+       \ln(M/t)\ge(\ln(M/2)+1/4)(2t-t^2).
+\]
+Indeed $\ln(2/t)\ge 1-t/2\ge (2t-t^2)/4$.
+Unitary triangularization after similarity bounds the left side of
+\eqref{sample} by $\sum_i(2t_i-t_i^2)$, proving the estimate.
+In the complex problem the only required fact is that the squared
+distance from the identity to a rank-$R$ matrix is at least $r-R$.
+
+\begin{lemma}[One cut]\label{cut}
+Put
+\[
+ L=\sum_{x\notin\Omega}|E_x|^2,\qquad
+       g_x=(|Y_x|^2-|E_x|^2)_+\quad(x\in\Omega).
+\]
+At a cut with rank bound $R$, let $T$ be the union of blocks of
+squared norm at most $u$, where $u>0$. Then for $0<\theta\le1$,
+\[
+                 \sum_{x\in T}g_x\le K R u/\theta+\theta L .
+\]
+\end{lemma}
+\begin{proof}
+Independently in each such block sample one row $U_i$ with
+probabilities $|a_i|^2$ and one column $V_i$ with probabilities
+$|b_i|^2$, independently of each other. Keep the index if
+$|E_{U_i V_i}|<|Y_{U_i V_i}|$ and a separate independent coin
+of probability $t_i=\theta p_i/u$ succeeds. On the retained
+submatrix divide row $i$ by $p_i^{1/4}a_i(U_i)$ and column $i$
+by $p_i^{1/4}b_i(V_i)$. This turns the target into an identity.
+
+In the complex model these operations preserve the rank bound.
+In the arithmetic model use the constant positive block factors.
+Writing $h_i=|A_i|$, $k_i=|B_i|$, we have $p_i=h_i k_i$, and the
+two divisions are precisely a similarity with
+$D_{ii}=(h_i/k_i)^{1/4}$. Apply \eqref{sample} to the original
+integer-target submatrix with this $D$. Integrality is required
+before the similarity.
+
+The expected sum of the retained diagonal gains is
+$\sum_{i:p_i\le u}(t_i/p_i)\sum_{x\in A_i\times B_i}g_x$.
+For off-diagonal costs drop the tests on the sampled errors and
+keep the coins. The sampling probabilities cancel the factors
+$|a_i(U_i)|^2|b_j(V_j)|^2$ in the denominator, leaving a coefficient
+\[
+         t_it_j/\sqrt{p_i p_j}\le\theta^2/u
+\]
+on each squared error in $A_i\times B_j$ for $i\ne j$. Those cells
+are off support and the sets are disjoint. Thus
+$(\theta/u)\sum_T g_x\le KR+\theta^2 L/u$, which proves the lemma.
+\end{proof}
+
+\begin{theorem}[Simultaneous windows]\label{windows}
+Let $N_e(t)$ count labels of information at most $t$. If
+$N_e(t_e)\le 2^{b_e}$ for all $e$, then for arbitrary real $s_e$,
+\begin{equation}\label{sandwich}
+ \Pr[I\le t]\ \le\ F(b)\ \le\
+ \Pr[I\le s]+K\left(\sum_e 2^{(b_e-s_e)/2}\right)^2 .
+\end{equation}
+The left side uses the tree. The right side holds on any finite
+nonempty family of cuts with the stated rectangle property, even
+crossing cuts, and real log rank budgets. It can be applied to a
+subfamily, ignoring the other constraints.
+\end{theorem}
+\begin{proof}
+For the lower bound retain the entries on which every cut label
+passes its threshold and zero all others. Fix an edge $e$. Its
+mask retains at most $2^{b_e}$ rank-one blocks. Each other edge
+has a side contained in one side of $e$. On the original support,
+its mask is a function of that side, since the label is determined
+from either side. Extend it arbitrarily away from occurring
+assignments. Thus every other mask acts by row or column deletion
+at $e$. The rank bound follows for each edge. The score is the
+probability of retention, and in the arithmetic model we used
+$G=0$.
+
+For a binary target this construction also has zero-one local tree
+factors. Root the tree and associate to a child assignment the
+binary function of the outside assignment obtained from $Y$.
+Nonzero functions are precisely the distinct rectangle labels
+on that cut. Replacing a child assignment by any representative
+with the same function leaves the global indicator unchanged for
+every outside assignment. The next function can therefore be
+computed from the child labels and the local symbol. Reject zero
+functions and discarded labels, testing the full word at the root.
+A local factor indicates the allowed deterministic transitions.
+An accepted word has exactly one surviving internal labeling. No
+rejection index is needed. An empty list allows the zero tensor.
+
+For the converse use the same $g_x$ and $L$ on every cut. With
+$F$ the attained score,
+\[
+                     W F+L\le\sum_{x\in\Omega} g_x .
+\]
+On a bad event $I_e>s_e$ apply Lemma~\ref{cut} with
+$u=W2^{-s_e}$ and weight $\theta_e>0$, summing weights to one.
+Sum these inequalities on the union of bad events. Elsewhere use
+$g_x\le |Y_x|^2$. Nonnegativity of the gains permits overlaps.
+The total allowance for off-support errors is exactly $L$, so
+it cancels. We obtain
+\[
+           F\le\Pr[I\le s]+K\sum_e 2^{b_e-s_e}/\theta_e .
+\]
+Take $\theta_e$ proportional to $2^{(b_e-s_e)/2}$. Replacing $L$
+by $W$ on each cut before summation would lose a factor in the
+logarithmic correction below.
+\end{proof}
+
+\section{The cost through logarithmic order}
+
+Take $N$ independent copies, grouping the $N$ alphabets at each
+vertex. Rectangle labels are now tuples and their information
+vector is $S_N=\sum_{\nu=1}^N I^{(\nu)}$. Fix $0<\eta<1$ and
+positive lengths $\ell_e$. Let $C_N(\eta)$ be the minimum cost
+at score at least $\eta$. Allow the arithmetic parameters to vary
+with $N$, writing $K_N$ for the resulting factor. In the complex
+model $K_N=1$. Put
+\[
+ J=\{e: V_{ee}>0\},\qquad
+ D_\eta=\min\{\ell\cdot z:\ \Pr[Z_{\rm G}\le z]\ge\eta\},
+ \qquad Z_{\rm G}\sim\mathcal N(0,V).
+\]
+Singular covariance is allowed. Constant coordinates can be omitted
+in $D_\eta$, since they require only a nonnegative offset and
+positive lengths put their optima at zero.
+
+\begin{theorem}[Joint expansion]\label{cost}
+In both models,
+\[
+ C_N(\eta)=N\ell\cdot H+\sqrt N\,D_\eta
+   -\tfrac12\log N\sum_{e\in J}\ell_e+O(1+\log K_N).
+\]
+The implied constant depends on the fixed tensor, tree, lengths
+and score, uniformly in the denominator and modulus. In the
+arithmetic problem this also holds if the local factors of $Z$
+must be zero-one. The converse bound applies to any fixed finite
+family of cuts as in Theorem~\ref{windows}.
+\end{theorem}
+\begin{proof}
+The Gaussian minimum exists. Each marginal bounds its offset below.
+The feasible region is closed by continuity of probability from above
+using coordinatewise upper envelopes, and positive lengths give bounded
+sublevel sets there. A sufficiently large common offset is strictly
+feasible. A constant coordinate requires a nonnegative offset.
+
+Let $B(z)=\Pr[Z_{\rm G}\le z]$. Uniformly for all $z$,
+\[
+ \left|\Pr\left[(S_N-NH)/\sqrt N\le z\right]-B(z)\right|
+                  \le c/\sqrt N.
+\]
+To see this restrict to the range of $V$ and whiten there. Centered
+summands lie in this range almost surely, have finite third moment and
+give identity covariance after whitening. Orthants pull back to convex
+sets, so the multivariate Berry--Esseen bound \cite[Theorem 1.1]{raic}
+applies, with the normalization by $\sqrt N$ understood. If the range
+has dimension zero the comparison is exact.
+
+We use $D_{\eta+v}=D_\eta+O(|v|)$ locally. In fact $B$ is log-concave
+by Pr\'ekopa's marginal theorem \cite[Theorem 3.3]{pre}. Use a standard
+Gaussian on a Euclidean space of dimension $\operatorname{rank}V$ and
+a fixed linear map $L$ to the support of $Z_{\rm G}$. Multiply its
+density by the indicator of the convex set $\{(x,z):Lx\le z\}$ and
+integrate out $x$. For zero rank the indicator itself is log-concave.
+Consequently $s\mapsto D_{\exp(s)}$ is convex for $s<0$, by mixing
+feasible points. This finite convex function is locally Lipschitz.
+This reasoning allows flat coordinates and exact linear dependences.
+
+For $e\in J$ the number of labels at threshold $t$ on $N$
+copies is bounded by
+\[
+  \mathbb E[2^{S_{N,e}}\mathbf1_{\{S_{N,e}\le t\}}]
+                       \le c_0\,2^t/\sqrt N.
+\]
+Indeed each unit interval has probability $O(N^{-1/2})$ by the
+one-dimensional Berry--Esseen estimate. Sum a geometric series
+over the intervals $(t-j-1,t-j]$ for $j\ge0$. This proof allows
+lattice laws. Take $c_0\ge1$ common to the nonconstant cuts.
+
+For large $N$ choose a Gaussian optimizer at probability
+$\eta+(c+1)/\sqrt N$. Put $t=NH+\sqrt N z$. On $J$ take
+$b_e=\lceil t_e-\tfrac12\log N+\log c_0\rceil$, which is eventually
+nonnegative by positive entropy and the marginal lower bounds on $z$.
+Elsewhere use $\lceil NH_e\rceil$. The first inequality of
+\eqref{sandwich} achieves the target. This gives the upper bound
+with $O(1)$ remainder.
+
+For a converse on $J\ne\varnothing$ apply the second inequality
+on just $J$ with
+$s_e=b_e+\tfrac12\log N+\log K_N$. The additive error is
+$|J|^2/\sqrt N$. Thus the Gaussian probability on those coordinates
+at $(s-NH)/\sqrt N$ is at least $\eta-(c+|J|^2)/\sqrt N$.
+Use the local Lipschitz bound in the cost. On every remaining
+edge all labels have information $NH_e$. The one-cut upper bound
+with $s_e$ increasing to $NH_e$ from below gives
+$\eta\le K_N 2^{b_e-NH_e}$. Hence each such edge loses at most
+$\log K_N-\log\eta$ bits. This last argument suffices on its own
+when $J$ is empty. The finitely many small $N$ omitted in the
+normal approximation can be absorbed using zero cost as a lower
+bound and all labels as an upper construction on a tree.
+\end{proof}
+
+For the pure states here, applying the log of a positive marginal
+spectrum to the state multiplies each supported coefficient by the
+log of its block probability. The resulting inner products reproduce
+the covariance above after centering. The general pure-state analysis
+in \cite{tree} obtains the joint Gaussian coefficient using ordered
+spectral projections. Its logarithmic correction uses an additional
+commutation condition or decomposition into independent pieces. The
+rectangle argument uses neither in the present class.
+
+\section{Examples}
+
+\subsection{Correlation and flat spectra}
+
+At the three vertices of a path put symbols $(x,r,y)$, where
+$r=(i,j)$ ranges over $\{1,2,3,4\}^2$. Require $x=\mathbf1_{i=1}$.
+Set $y=x$ in the first example, and $y=\mathbf1_{j=1}$ in the second.
+The two cuts have rectangle areas $12,4$ in both examples. At unit
+lengths the first-order costs agree. The second-order coefficients are
+\[
+  2\sigma\Phi^{-1}(\eta)
+      \quad\text{and}\quad
+  2\sigma\Phi^{-1}(\sqrt\eta),\qquad
+  \sigma=\frac{\sqrt3}{4}\log 3 .
+\]
+Here $\Phi$ is the standard normal distribution function. In the first
+case the two information variables coincide. In the second they are
+independent and the concavity of $\ln\Phi$ makes equal offsets optimal.
+Thus a fixed precision denominator and unrestricted divisible correction
+retain a dependence on the correlations between the cut labels. The
+example has the same joint information variables as the two leaf
+examples in our companion note \cite{tree}, under a different score.
+
+For a second family let $\mathcal C$ be a subgroup of a product of
+finite groups, with any coset allowed. For every bipartition it gives
+a regular union of rectangles. Indeed if $(a,b),(a',b),(a,b')$ are in
+the subgroup, so is $(a',b)(a,b)^{-1}(a,b')=(a',b')$. Intersecting
+row supports coincide. Translations within the subgroup act transitively
+on the occupied rows and on the occupied columns, so the rectangle
+shapes are equal. Translating to a coset simply permutes local labels.
+Writing $S$ for one side of the cut gives
+\[
+        r_S=\frac{|\pi_S\mathcal C|\,|\pi_{S^c}\mathcal C|}
+                    {|\mathcal C|}.
+\]
+All information coordinates are constant. The exact integral bound
+and the denominator estimate apply simultaneously. This reasoning
+does not require commutativity of the groups. We infer no uniqueness
+statement about spectral functionals for nonabelian codes.
+
+\subsection{A path that fails commutation at every root}
+
+Take four vertices $A,B,C,D$ in path order. For $x,h,y\in\{0,1\}$
+use the words
+\[
+        (x,(x,h,i),(h,y,j),y),
+        \quad 1\le i\le n_{xh},\quad 1\le j\le n_{yh},
+        \qquad
+        (n_{xh})=\begin{pmatrix}3&1\\1&1\end{pmatrix}.
+\]
+The three cuts have labels $x,h,y$, respectively. Matching the
+shared symbol is the only constraint across each edge. There are
+$20$ valid words. The probabilities of zero are $7/10,4/5,7/10$.
+All three coordinates fluctuate, so with unit lengths the
+logarithmic correction is $-(3/2)\log N$ in both models.
+
+For the normalized coherent sum of these words, the marginal on
+$AB$ is a mixture, with weights $4/5,1/5$, of the two uniform
+superpositions indexed by $h$. Each superposition contains terms
+with both values of $x$. The marginal on $A$ is diagonal with
+distinct entries $7/10,3/10$. Thus $\rho_{AB}$ fails to commute
+with $\rho_A\otimes I_B$, as one sees from an off-diagonal entry
+inside either $h$ block. The same holds on $CD$ and $D$. Whichever
+root is chosen, one full two-vertex end is a subtree. Commutation
+of the marginal outside the root with every lifted subtree marginal
+would give the corresponding commutation on that end after partial
+trace. This disproves that condition for all roots. Moreover the
+two end symbols are dependent, since $\Pr[x=y=0]=1/2\ne49/100$.
+In particular the state cannot be a product of independent adjacent
+pieces at a separating vertex, even after splitting its local system.
+The logarithmic term for general pure states remains outside this argument.
+
+\section{Coherent arrays and tree prices}
+
+A tight array with $n$ columns on a $q$-symbol alphabet consists of
+$q^2$ rows, with every pair of columns containing every ordered pair
+once. Let $q_*(n)$ denote the least possible $q\ge2$.
+For a tight array let $\mathcal C$ be its $q^2$ distinct words and
+consider both the binary support tensor $Y=\mathbf1_\mathcal C$ and
+the normalized pure state
+\[
+                    |\psi\rangle=q^{-1}\sum_{x\in\mathcal C}|x\rangle.
+\]
+Assume $n\ge4$. For a split with $j$ coordinates on one side write
+$u(j)=\min(2,j,n-j)$. Either side with at least two coordinates
+determines the seed. Consequently every flattening is a union of
+equal rectangles with disjoint row sets and disjoint column sets.
+If both sides contain at least two coordinates, it consists of $q^2$
+isolated ones. When one side is a singleton, each of its $q$ symbols
+has $q$ extensions with disjoint opposite supports. The rank is
+$q^{u(j)}$ and the nonzero squared Schmidt coefficients of the
+normalized state are all $q^{-u(j)}$. In particular any two sites
+have maximally mixed joint state \cite{go}. These conclusions use no
+linearity of the array.
+
+Place the sites at terminals of a fixed tree with positive edge lengths,
+all branching points available at tree distances. As in \cite{tree}
+charge for ideal Bell pairs by distance and allow free classical
+communication. Use one metric on the whole network, even if it includes
+extra relays. Write $j_e$ for one side's terminal count and
+$B=\sum_e\ell_e u(j_e)$, on the subtree spanned by the terminals.
+
+\begin{corollary}[Flat costs]\label{coherent}
+The exact cost of preparing $N$ copies is
+\[
+            \sum_e\ell_e\left\lceil N u(j_e)\log_2 q\right\rceil .
+\]
+At any fixed positive squared fidelity threshold up to and including one,
+the cost divided by $N$ tends to $B\log_2 q$. The same limit holds for
+integer tensor approximation on this tree at fixed positive normalized
+squared-error score, with arbitrary correction divisible by any common
+integer $M\ge2$.
+\end{corollary}
+\begin{proof}
+Across edge $e$, a rank-$r$ normalized vector has squared overlap at
+most $r/q^{Nu(j_e)}$ by the flat spectrum. The reduction in Section 1 imposes these ranks
+even with additional relays, and recursive preparation attains
+the exact cost.
+For a fixed threshold $\eta>0$, the cut lower bounds lose at most
+$-\log_2\eta$ bits per edge relative to the real-valued exact log ranks.
+
+For the integer approximation take the same cost per binary bond unit
+on this tree. The one-cut converse of
+Theorem~\ref{windows}, with $K=1$ and threshold tending to the
+constant information from below, gives the same lower bound. Keeping all residual labels realizes $Y$
+exactly by the bottom-up construction of Theorem~\ref{windows}, proving the limit.
+\end{proof}
+
+Optimizing among these arrays gives the asymptotic price $B\log_2 q_*(n)$.
+Compared with the counting lower bound $B\log_2(n-1)$, the additive
+gap per unit $B$ is at most $\log_2(7/6)$ bits and is exactly this large
+at $n=7$. These last comparisons use the counting bound, field construction
+and exact order-six obstruction in \cite{arrays}. Its separate
+analytic window decreases the upper bound asymptotically.
+These are statements about this minimal-support family. They do not
+exclude other quantum states at smaller local dimension.
+
+\section{Spatial cost of one tensor network}
+
+Place the external vertices at points of Euclidean space. For a standard
+Gaussian vector $u$, split the terminals at the threshold $s$ of
+$u\cdot x$. Write $A=A(u,s)$ for one side. Assume the disjoint rank-one rectangle
+property for the nontrivial cuts so obtained. Define
+\[
+  \mathcal W(f)=\sqrt{\pi/2}\ \mathbb E_u
+       \int_{\mathbb R} f(A(u,s))\,ds
+\]
+for cut functions zero on trivial cuts. This is a finite positive linear
+combination of cut values, since the total measure of nontrivial cuts is
+at most a constant times $\mathbb E\|u\|$ times the diameter. On each
+cut let $H(A),V(A)$ be the mean and variance of the information of
+the rectangle label, taking both zero on trivial cuts.
+
+Combine repetitions of each terminal split and keep the finite set
+$\mathcal A$ of positive-weight splits, with weights $w_A>0$ so
+that $\mathcal W(f)=\sum_{A\in\mathcal A}w_A f(A)$. For these
+cuts form the joint information vector on one sampled word.
+Write $D_\eta(w)$ for the Gaussian minimum with this covariance
+and lengths $w$. Use zero when the set is empty.
+
+\begin{corollary}[Joint spatial lower bound]\label{geometry}
+Suppose a single tensor network with bond dimensions $d_{vw}$ and
+possibly extra Euclidean vertices realizes $Z$ at score at least
+$\eta$ for $Y^{\otimes N}$. At fixed terminal locations,
+\[
+ \sum_{vw} \|v-w\|\log d_{vw}
+    \ \ge\ N\mathcal W(H)
+         +\sqrt N\,D_\eta(w)
+         -\tfrac12\log N\ \mathcal W(\mathbf1_{\{V(A)>0\}})
+         -O(1+\log K_N).
+\]
+Here $v,w$ in distances denote bond endpoint locations. The
+remainder is uniform in the number and placement of extra vertices.
+\end{corollary}
+\begin{proof}
+For each split use the actual log flattening rank of $Z$ as a real
+budget. The positive score ensures $Z$ is nonzero in the complex
+model. In the arithmetic model, $Z=0$ has score at most zero since
+a multiple of $M$ cannot be closer than one to one. The converse in
+Theorem~\ref{cost} applies simultaneously to all these budgets,
+even though the cuts can cross. At each hyperplane, expanding over
+the crossing bond labels bounds the rank by the product of crossing
+dimensions. Integrate and use
+$\sqrt{\pi/2}\,\mathbb E|u\cdot(v-w)|=\|v-w\|$ for each bond.
+\end{proof}
+
+Marginal feasibility gives
+$D_\eta(w)\ge\Phi^{-1}(\eta)\mathcal W(\sqrt V)$. The inequality
+can be strict. On three equally spaced collinear sites with unit
+spacing, the two nontrivial cuts have weight one after identifying
+complements. The independent example above improves
+$2\sigma\Phi^{-1}(\eta)$ to $2\sigma\Phi^{-1}(\sqrt\eta)$.
+For the group examples this recovers integrated log rank with no
+fluctuation term. For a binary shared index on three points that
+coefficient is half their perimeter. Indeed the range of three real
+projections is half the sum of their three pairwise absolute
+differences. The Gaussian integration and the abelian-code context
+come from \cite{atg}. Our corollary concerns one network. The
+maximizing term of a sum of networks could depend on the cut. This
+argument gives no bound on the largest individual cost in such a sum.
+
+\section{Exact rank-one tests}
+
+For a binary tensor, let $Q$ be its support. When $a=1$ and
+$b_e=0$ on every tree edge, the optimum is independent of the
+modulus. In fact
+\[
+           |Q|F(0)=\max_{P=\prod_v P_v}
+                        \big(2|P\cap Q|-|P|\big).
+\]
+Here the maximum includes the empty set and no rectangle condition
+on $Q$ is needed. Reduce the integral approximant modulo a prime
+dividing $M$. The edge ranks are still at most one by the minors
+test. A nonzero such tensor is a product over vertices. To see it,
+split off a leaf and choose a nonzero slice of its factor.
+The remaining tensor retains all remaining rank bounds, so induction
+applies. Thus its nonzero positions form a Cartesian product $P$.
+Each support mismatch forces integral squared error at least one.
+Conversely the indicator of any such $P$ is a rank-one candidate
+or zero with exactly the mismatch cost, proving the formula.
+
+The diagnostic enumerates all nonempty products for the equal
+and independent three-site examples and the four-site path. The
+additional exclusive example uses the four words
+$(\mathbf1_{i=1},i,\mathbf1_{i=2})$ for $1\le i\le4$.
+The table reports the gain $|Q|F(0)$ and the best number of words
+kept by retaining at most one label per cut. They agree in these
+examples. No general equality of the two optimization problems
+is assumed.
+% BEGIN CHECKED TABLE coherent
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Case & $|Q|$ & Masks & Products & Kept & Gain\\
+\midrule
+Equal & 16 & 16 & 589,815 & 12 & 12\\
+Independent & 16 & 16 & 589,815 & 9 & 9\\
+Exclusive & 4 & 16 & 135 & 2 & 2\\
+Four sites & 20 & 64 & 35,721 & 9 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE coherent
+The code verifies all $112$ combinations of cut-label masks and
+the two nonzero commutator entries in the four-site example, each
+of magnitude $2/25$. It checks the three splits for the subgroup
+$\{(s,t,\operatorname{parity}(s)+\operatorname{parity}(t))\}$
+of $S_3\times S_3\times\mathbb Z/2$ and a coset. The $216$
+array checks use every ordering and path cut for four columns
+at $q=3,5,7$.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{3pt}
+\bibitem{atg} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex\#L457-L518}
+{Arithmetic tensor geometry}, manuscript dated December 9, 2026,
+in the December 11 release directory.
+See the theorem on rank under a norm error and a divisible error,
+the discussion of integrated cut ranks and the later Gaussian cut formula
+for abelian codes.
+\bibitem{raic} M. Rai\v{c},
+\href{https://arxiv.org/abs/1802.06475}{A multivariate Berry--Esseen
+theorem with explicit constants}, Bernoulli 25 (2019), 2824--2853.
+\bibitem{pre} A. Saumard and J. A. Wellner,
+\href{https://doi.org/10.1214/14-SS107}{Log-concavity and strong
+log-concavity: a review}, Statist. Surv. 8 (2014), Theorem 3.3.
+\bibitem{ysm} H. Yamasaki, A. Soeda and M. Murao,
+\href{https://arxiv.org/abs/1705.00006}{Graph-associated entanglement
+cost of a multipartite state in exact and finite-block-length approximate
+constructions}, Phys. Rev. A 96, 032330 (2017).
+\bibitem{tree} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/tree.pdf}
+{Tree entanglement costs beyond the entropy rate}, research note 01 (2026).
+\bibitem{rect} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/rectangles.pdf}
+{Rank with unrestricted divisible errors}, research note 04 (2026).
+\bibitem{go} D. Goyeneche and K. \.Zyczkowski,
+\href{https://arxiv.org/abs/1404.3586}{Genuinely multipartite entangled
+states and orthogonal arrays}, Phys. Rev. A 90, 022316 (2014).
+\bibitem{arrays} W. Nilsson,
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/papers/arrays.pdf}
+{The alphabet cost of pairwise independence}, research note 05 (2026).
+\end{thebibliography}

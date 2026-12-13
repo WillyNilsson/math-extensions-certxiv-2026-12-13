@@ -1,0 +1,18 @@
+{
+  "source_commit": "25adf8e3c0c640e6478696d1ebb5261728639083",
+  "concurrent_main_preserved": "d9121c695022d603916677340701119bb0c363e2",
+  "workflow_run": 49161015537,
+  "formal_job": 151229677553,
+  "artifact_id": 16695748348,
+  "artifact_sha256": "102f66a5a25e172d758c69f32b3cef65059dd8d4f78ede792ff74350f798681e",
+  "strict_build": "success",
+  "compiled_axiom_audit": "success",
+  "default_root": "success",
+  "whole_import_fresh_kernel_replay": "success",
+  "numerical_suites": 11,
+  "declarations": 286,
+  "claims": 170,
+  "papers": 11,
+  "later_gate_failure": "Registry-only two-plan uses list and generated release metadata; repaired without changing any proof/build input.",
+  "post_repair_input_binding": "tools/evidence.py --update validated all286 declarations against the genuine downloaded input inventory."
+}

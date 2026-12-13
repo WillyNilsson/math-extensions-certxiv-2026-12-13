@@ -1,0 +1,77 @@
+name: Check research
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  formal:
+    name: Clean build, proof audit and manuscripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - name: Compile the locked project, audit axioms and replay from an empty environment
+        run: bash tools/lean-ci.sh
+      - name: Recompute numerical examples and validate tables
+        run: python3 tools/diagnostics.py
+      - name: Match the theorem index to compiled types
+        run: python3 tools/evidence.py
+      - name: Validate release hashes and assemble manuscript sources
+        run: python3 tools/papers.py --check
+      - name: Typeset fresh PDFs and inspect references and layout logs
+        run: bash tools/pdf-ci.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-evidence
+          path: |
+            build/audit.log
+            build/kernel.log
+            build/compile.log
+            build/default-check.log
+            build/toolchain.txt
+            build/lean-input.json
+            build/evidence.json
+            build/numbers.json
+            build/papers/*.tex
+            build/papers/*.pdf
+            build/papers/*.log
+            build/rebuilt-pdf.sha256
+          retention-days: 14
+          if-no-files-found: warn
+  controls:
+    name: Offline tests and numerical replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.14'
+      - run: python3 -m unittest discover -s tests -v
+      - name: Check manuscript files and bibliography keys without sending anything
+        run: python3 tools/references.py
+      - name: Reproduce published tables in isolated standard-library Python
+        run: |
+          python3 -I -S -B verify.py
+          git diff --exit-code
+      - run: python3 tools/diagnostics.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: numerical-evidence
+          path: build/numbers.json
+          retention-days: 14
+          if-no-files-found: error

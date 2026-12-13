@@ -1,0 +1,31 @@
+{
+  "abstract": "We determine the largest possible advantage of processing quantum links jointly when three recipients want a shared secret key. On any finite network of independent Bell pairs with trusted helpers, the ratio to the optimal private-bit rate is strictly below $12/11$ at positive rates. The supremum is $12/11$, even if every quantum measurement precedes public discussion. For any known pure input and any designated recipients, unrestricted key and GHZ rates coincide both at vanishing error and at zero error. Full-size conversion can fail at finite length. A six-site example gives four perfect key bits against a rate of $15/4$. For larger networks we convert a family of triangular grids into explicit binary Pauli measurements. The construction attains a sharp finite-resolution version of the three-terminal multiway-cut bound. Exactness at a prescribed resolution uses Pebody's coupling theorem. The supremum does not. We characterize the best GHZ fidelity under adaptive stabilizer operations and show that the perfect-output partition rule through six sites can fail at seven. There the loss persists for approximate outputs at least logarithmically in the block length. The rate proofs are analytic. A separate integer packing result uses finite computation. Lean checks selected components.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 independently proposed the six-site example and classical rate, suggested the helper-count, two-partition and deletion tests, derived the Haar constant and grid residue formulas and proposed the tight-instance port test. GPT-6.3 Astra contributed the uncrossing, reconstruction, small-component extension, stabilizer fidelity argument, physical port method and exact good-sign erasure proof. Codex derived finite rounding, binary interpolation, simplex certificate, measurement pullback, seven-site restriction and exact tradeoff, helper erasure at vanishing error, tetrahedral bound, logarithmic finite-error converse and formal checks. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "GPT-6.3 Astra",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "quantum networks",
+    "conference key agreement",
+    "GHZ distillation",
+    "trusted helpers",
+    "Steiner trees"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "Three recipients want a shared secret key with help from trusted sites. Processing independent quantum links jointly can improve their rate by almost 9.1 percent over the best strategy that processes the links separately. No finite graph reaches a factor of 12/11, yet explicit qubit protocols approach it. We also show how to convert key protocols on pure inputs to shared entanglement at the same asymptotic rate even if zero error is required and why a finite loss can be necessary. The full operational theorems are written proofs. Lean checks the parts listed in the paper.",
+  "primary_category": "quant-ph",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "When Bell pairs beat private bits"
+}

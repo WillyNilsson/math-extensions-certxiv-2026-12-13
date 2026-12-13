@@ -1,0 +1,16 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.aux
+*.out
+*.log
+*.toc
+*.xdv
+__pycache__/
+.venv/
+.env
+.env.*
+*.pem
+build/
+private/

@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "seconds": 51.187,
+  "address_space_limit_MiB": 512,
+  "timeout_seconds": 180,
+  "max_child_rss_KiB": 30932,
+  "network_isolation": "not independently enforced locally; inspected checks use local inputs and no network",
+  "python": "3.12.16"
+}

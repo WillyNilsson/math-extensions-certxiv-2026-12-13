@@ -1,0 +1,81 @@
+{
+  "all_other_release_inputs_unchanged": true,
+  "changed_release_inputs": {
+    "notes/laws.tex": {
+      "after": "354b330bd2924e47d326592b42cd7f7478a37387b052154a85332645b3e60332",
+      "before": "e1b4002feba38f2730394a4596d9fda2b219d1d253d36abd2a4b9879e23f63c8"
+    },
+    "papers/laws.pdf": {
+      "after": "2af8033157e9bb1505d5107e9d0ab5eabbab427e560b6ceacbddc2dd543f70dc",
+      "before": "4b07c9889601981fa7537c0eb74ad426c2bce158d27630929098c3d7be78483b"
+    },
+    "papers/laws.tex": {
+      "after": "0dbfb3af47c5ce29b84ffd2a7d7adeb068496ce69ac6fa6cfc9986d66f534953",
+      "before": "2d0cc9a2ea0ba8e8bf0c76731fbb1c6565d22814345d74ec87b4590e7b861d15"
+    },
+    "papers/manifest.json": {
+      "after": "14ee9543d1bbb67f43a87d5dbd065c6035b68672500839abc54ef1d38b2379d0",
+      "before": "498b456d6c8ca944c5746e70545ca704f4ed191c9c0d3718ff6f3a04f2e969dc"
+    }
+  },
+  "checks": {
+    "references": {
+      "command": [
+        "python3",
+        "tools/references.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "arrays 12 entries\ncoherent 8 entries\ndispersion 4 entries\nentropy 6 entries\nfields 4 entries\nlaws 6 entries\nports 10 entries\nrectangles 2 entries\nrelay 13 entries\ntree 4 entries\nLocal check only. No manuscript was sent.\n"
+    },
+    "release_manifest": {
+      "command": [
+        "python3",
+        "tools/papers.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Assembled arrays 0c8ceb65c97b\nAssembled coherent faec773f47aa\nAssembled dispersion 6738a4ec0003\nAssembled entropy 7690772b8325\nAssembled fields bf0fc4616f16\nAssembled laws 0dbfb3af47c5\nAssembled ports 3fc2b3f552fd\nAssembled rectangles fb55c3680b5e\nAssembled relay db449d7fb63e\nAssembled tree 4a941653f3ed\nRelease hashes match.\n"
+    }
+  },
+  "date": "2026-12-13",
+  "editorial_changes": [
+    "State Under (P) explicitly before the Gram proposition algebraic-members assertion.",
+    "Name the sharp lower envelope and attainment criterion in the written-proof scope list."
+  ],
+  "head_at_editorial_release": "9a5e70d028b6a4aea7b598c69ba850d733071764",
+  "new_lean_or_numerical_replay": false,
+  "public_submission_or_push": false,
+  "release_method": "Existing tools.papers assemble/inspect and tools.submission.track functions, replacing only the Laws record in the canonical manifest; full unmodified --check succeeded.",
+  "reviewed_source_revision": "07bab8640c21eb9e7e89cc9c2d134754cdb4c585",
+  "typesetting": {
+    "command": [
+      "tectonic",
+      "--untrusted",
+      "--keep-logs",
+      "--outdir",
+      "build/papers",
+      "build/papers/laws.tex"
+    ],
+    "engine": "tectonic 0.17.0",
+    "exit_code": 0,
+    "inspected_pages": [
+      7,
+      8,
+      9
+    ],
+    "log_sha256": "358ecd52678744ed2db1d2af2988df71e9ceba13574c67247c5e4bd732e4729b",
+    "pages": 10,
+    "pdf_bytes": 119221,
+    "visual_result": "Both changed passages and the following evidence appendix are legible, with no clipping or layout defect."
+  },
+  "unchanged_mathematical_inputs": {
+    "Extensions/Endpoints.lean": "3ff9e67a290707176d98a143e2482e907425a857a98f25e3a539329411a47eda",
+    "Extensions/Laws.lean": "a0505d7cedc3154b13b977a165297e885ecde02892c35c0d8e04ab2d42647b28",
+    "Extensions/Prescribe.lean": "f152f41618e8c0fa4f964cd303169f18352005b7479230b3f6239a37436a4198",
+    "diagnostics/laws.py": "04c0e006d274470dd21eaf690e50030e2369f60ce802c944b34615a637f13666",
+    "papers/laws.json": "50cd046429fcb3071b8b3d4356f288f6fc44a491b3477d9d49d806794321eec3",
+    "research/registry.json": "96500db834be072cabdac54ec3d958f1059354b3c735030a564666ce802bde03"
+  }
+}

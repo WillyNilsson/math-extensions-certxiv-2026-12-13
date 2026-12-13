@@ -1,0 +1,12 @@
+# From the Chebyshev estimate to a finite sampler
+
+The [ordinary project](../../Extensions/Alphabets.lean) uses Lean 4.33.1. It spells out Schoenfeld's estimate as a proposition, with exactly the hypotheses shown on the [independent verification page](https://math.mit.edu/~drew/shortgrh/). The separate application [CertifiedAlphabet.lean](CertifiedAlphabet.lean) connects the proofs on the upstream Lean 4.35.0 toolchain. The root build does not import half-built dependencies, assume the Riemann hypothesis as an axiom or compile placeholder challenges.
+
+The [manual workflow](https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/workflows/prime-bridge.yml) runs only on the public repository's standard Linux runner. Check the conclusion and commit of the particular run. A local implication passing does not certify the upstream composition. The workflow
+
+1. Checks out [the compact GRH proof](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) based on Levent Alpöge's work with Claude and shortened at Anthropic, and [the Schoenfeld equivalence](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627) by Andrew Sutherland.
+2. Verifies both source revisions and the shared transitive Git dependency pins. Only the standard Mathlib cache is restored. The local copies of [Alphabets](../../Extensions/Alphabets.lean) and [Arrays](../../Extensions/Arrays.lean) come from the same commit, in an isolated build directory.
+3. Builds the application. External proofs discharge the analytic hypothesis, producing the prime-power interval and the actual existence of functions with pairwise bijective projections.
+4. Inspects the axioms of the six named results, with the three standard Lean axioms allowed, and replays the application modules against their compiled imports. This is separate from the root workflow's fresh replay, and from Sutherland's independent paranoid checks of the external results.
+
+To reproduce in a fresh Linux checkout, place clean checkouts of the two sources above at the indicated commits under `build/grh-lean` and `build/schoenfeld-rh-lean`. Run `bash bridges/primes/run.sh` from the root. This is a substantial source build. The compact GRH project alone estimates one to two hours on twelve cores with 24 GB of memory. Check your resources before starting. Neither upstream tree is vendored into this repository.

@@ -1,0 +1,30 @@
+{
+  "abstract": "Let the ones in a zero-one matrix form rectangles disjoint in both rows and columns. Approximate it by $Z+MG$, where $G$ is any integer matrix, $M\\ge2$ an integer and $Z$ has real rank at most $R$. For integral $Z$ the minimum squared Frobenius error is the total area outside the $R$ largest rectangles. Lean checks the optimum for arbitrary block orderings, and the same formula for entry changes over any field. Allowing a denominator can lower the error even when it is coprime to $M$. We give a bound for unequal rectangles and optimize its scalar coefficient. For every rank budget $R\\ge1$ we prove that $M\\ge a^R(1+1/\\sqrt{R+1})^{R+1}$ restores the integral optimum, independently of the number and sizes of the rectangles. The constant is sharp, even on identity matrices with coprime parameters. At each critical scale the attainable limits for an arbitrary real target are described by a rank constraint and a common grid for its minors. We obtain the limiting errors for identities at all ranks along every sequence at these scales using Eskin and Oh's theorem on Hecke points. At the full determinant scale we also give explicit sequences attaining the lower envelope. The denominator and asymptotic results are written proofs with machine-checked scalar and counting steps.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 suggested refining the scalar coefficient and determinant test, studying field rigidity, averaging principal submatrices and testing twice the denominator. Codex derived the dimension-free cutoff, the order-two rate, the weighted and sparse results and the limiting matrix sets via Hecke points. It formalized the exact integer and field optima, the minor divisibilities and the cutoff implication. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "matrix rank",
+    "modular approximation",
+    "Smith normal form",
+    "Hecke points",
+    "Lean 4"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "How much does the cost of approximating a block matrix drop when a multiple of an integer is free? We give the exact cutoff that restores the ordinary rank cost for all block sizes. It depends only on the allowed rank and denominator. Lean checks the integral optimum, the field version and steps in the proof of the cutoff. The general limit theorem uses equidistribution of Hecke points.",
+  "primary_category": "math.CO",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Rank with unrestricted divisible errors"
+}

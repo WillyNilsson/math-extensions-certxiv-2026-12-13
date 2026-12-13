@@ -1,0 +1,30 @@
+{
+  "abstract": "When do the entropy and information variance of a rational coin satisfy a polynomial equation over the algebraic numbers? For a reduced probability $0<p=u/(u+v)\\le1/2$, dependence occurs exactly when $u=1$ and either $v$ or $v+1$ is a power of two. We deduce this classification from independence of the prime logarithms. We also derive independence of capacity and dispersion for every Z-channel whose success probability is the reciprocal of an integer at least three. Lean checks the coin dichotomy and channel independence under a premise covering both $\\pi$ and prime logarithms. It proves uniqueness of the maximizing input law starting from the stochastic matrix. A separate source build supplies the logarithm theorem to the coin and optimized channel results. The transcendence degrees and a joint rank formula are written arguments. A broader classification for algebraic parameters uses stronger hypotheses. We distinguish several consequences of Gelfond--Schneider and Baker that are independent of the recent inputs.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 corrected the first independent example and proposed the classical reductions including Baker’s theorem, reciprocal channels, the input comparison and the mixed rank-three test. Codex derived the mixed polynomial relations and formalized the coin, channel and stochastic-matrix proofs. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "algebraic independence",
+    "entropy",
+    "varentropy",
+    "Z-channels",
+    "Lean 4"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "A biased coin has an average information content and a measure of how much that information fluctuates. We classify exactly when these quantities obey a polynomial relation for positive rational probabilities. A second result concerns the capacity of a one-sided noisy channel and the variance at its unique optimal input. The public source build supplies the logarithm theorem to both proofs.",
+  "primary_category": "math.NT",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Algebraic relations in binary information theory"
+}

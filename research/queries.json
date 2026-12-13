@@ -1,0 +1,66 @@
+[
+  {
+    "id": "multipartite",
+    "query": "GHZ distillation"
+  },
+  {
+    "id": "packing",
+    "query": "Steiner tree packing"
+  },
+  {
+    "id": "tensor",
+    "query": "tensor geometry"
+  },
+  {
+    "id": "entropy",
+    "query": "algebraic independence of logarithms"
+  },
+  {
+    "id": "primes",
+    "query": "prime gaps"
+  },
+  {
+    "id": "arrays",
+    "query": "orthogonal arrays"
+  },
+  {
+    "id": "information",
+    "query": "information variance"
+  },
+  {
+    "id": "dispersion",
+    "query": "channel dispersion"
+  },
+  {
+    "id": "hypergraphs",
+    "query": "Steiner hypertrees"
+  },
+  {
+    "id": "rank",
+    "query": "matrix rigidity"
+  },
+  {
+    "id": "trees",
+    "query": "tree tensor networks"
+  },
+  {
+    "id": "joint",
+    "query": "strong converse exponent"
+  },
+  {
+    "id": "hecke",
+    "query": "Hecke points"
+  },
+  {
+    "id": "laws",
+    "query": "capacity-achieving input distributions"
+  },
+  {
+    "id": "fields",
+    "query": "channel capacity algebraic numbers"
+  },
+  {
+    "id": "moments",
+    "query": "sharp exponential moment bounds"
+  }
+]

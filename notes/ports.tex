@@ -1,0 +1,1114 @@
+\begin{abstract}
+A resource lists the vertices it can join. Spending it selects one
+pair of those vertices. We prove that disjoint trees through all
+terminals can be packed up to the ordinary partition bound if there
+are at most two optional vertices. For two, we construct four
+integer type counts from three partition optima. Every integer
+point of the projection onto the demand and the two appearance
+counts is attainable. A three-optional-vertex example already
+separates the partition bound from fractional packing. With one
+optional vertex we give the full interval of counts both allowing
+and forbidding a leaf, and compute the endpoints with quadratically
+many minimum cuts. For $r$ optional vertices a mixed-integer
+formulation uses at most $2^r$ integer variables. Lean checks the ordinary partition criterion in both cases,
+including construction of disjoint choices and pruning to trees.
+It also proves that the finite root-orientation formulation has exactly
+the same feasible integer demands and appearance counts as actual
+resource-disjoint tree selections.
+\end{abstract}
+
+\section{Selecting pairs}
+
+Consider a finite set $T$ of $n\ge2$ required vertices, a disjoint set $R$
+of optional vertices, and an indexed family of resources. Each resource
+$e$ has a set of ports $U_e\subseteq T\cup R$ of size at least two. A
+resource can be left unused or spent on a single unordered pair of its
+ports. Distinct indices are distinct resources even when port sets coincide.
+A tree spans $T$ and a chosen subset of $R$. Trees in a packing cannot
+share resources. They may share vertices.
+
+This is the shrinking model for Steiner hypertrees \cite{hs}. For example,
+one resource with ports $a,b,c$ cannot span all three by itself. Using
+it for $ab$ exhausts it. A common random variable shared by three parties,
+or a GHZ state already shared by them, is a different resource. We count
+an optional vertex of degree one as used, except in the subsection
+on excluding leaves. Theorem~\ref{twover} proves the two-vertex
+partition criterion. We first develop the one-vertex formula, the
+mixed packing test and a fact about simultaneous partition scores.
+
+\begin{theorem}[One optional vertex]\label{ports}
+Suppose $R=\{h\}$. For a partition $\mathcal P$ of $T$, define
+\begin{itemize}
+\item $x(\mathcal P)$ as the number of resources avoiding $h$ that meet
+at least two blocks,
+\item $Y$ as the number of resources containing $h$, and
+\item $y(B)$ as the number of those $Y$ resources whose terminal ports
+are all in $B$. For $\mathcal H\subseteq\mathcal P$, write
+$y[\mathcal H]=\sum_{B\in\mathcal H}y(B)$.
+\end{itemize}
+For an integer $k\ge0$ put
+$d(\mathcal P)=k(|\mathcal P|-1)-x(\mathcal P)$.
+There are $k$ disjoint trees exactly when
+\begin{equation}\label{ordinary}
+        d(\mathcal P)+y(B)\le Y
+        \qquad(\mathcal P\text{ a partition},\ B\in\mathcal P).
+\end{equation}
+In that case their possible helper counts are all integers from $L$ to $U$,
+where
+\begin{align*}
+ U&=\min\{k,Y-\max_{\mathcal P}d(\mathcal P)\},\\
+ L&=\max\left\{0,\ \max_{\mathcal P,\ \mathcal H\subseteq\mathcal P,\,
+                    |\mathcal H|\ge2}
+     \left\lceil\frac{d(\mathcal P)-Y+y[\mathcal H]}{|\mathcal H|-1}\right\rceil\right\}.
+\end{align*}
+\end{theorem}
+
+Equivalently, \eqref{ordinary} is the crossing inequality on
+$T\cup\{h\}$ obtained by placing $h$ inside $B$. Each block of the
+enlarged partition contains a terminal. The test is simultaneous
+over partitions. A resource that can cross many cuts can still be spent
+only once.
+
+For ordinary edges, $y$ is additive on disjoint sets. Here $y$ may
+increase strictly upon merging blocks. A resource with ports $h,a,b$
+contributes once to $y(\{a,b\})$ and nothing to either singleton.
+Consequently $y[\mathcal H]$ must be a sum over blocks, even when
+their union is easy to compute.
+
+\section{The packing test for prescribed vertex sets}
+
+For each of $k$ trees prescribe its vertex set $V_i=T\cup R_i$,
+$R_i\subseteq R$. Given any subfamily $F$ of the resource indices $E$,
+let $c_i(F)$ be the number of connected components on $V_i$ after drawing
+the entire clique on $U_e\cap V_i$ for each $e\in F$. Count isolated
+vertices. Cliques are used only to compute ranks.
+
+\begin{lemma}[Independent representatives]\label{representatives}
+The prescribed trees exist if and only if
+\begin{equation}\label{rado}
+         |E\setminus F|\ \ge\ \sum_{i=1}^k(c_i(F)-1)
+                           \qquad(F\subseteq E).
+\end{equation}
+In particular the test is valid when some vertex sets repeat.
+The candidate-level selection is formalized. Its application to
+cliques on arbitrary prescribed subsets is a written argument.
+\end{lemma}
+\begin{proof}
+Any tree on $V_i$ uses at least $c_i(F)-1$ resources outside $F$.
+We give two proofs of sufficiency. The first is a deletion
+argument, which we implemented in Lean. View each possible use as
+a labeled candidate consisting of a resource, a tree index and a pair.
+Let $L$ be the set of candidates, $L(F)$ the candidates belonging to
+indices in $F$, and $D(X)$ the sum of the numbers of connected
+components in all slots using the edges in $X$. The targets are exactly
+connectedness in each slot, since unused edges can be deleted.
+The function $D$ is nonincreasing and supermodular. Inserting a
+candidate reduces $D$ by one if the endpoints were in different
+components and by zero otherwise. This decrement can only decrease
+as the candidate set grows. Summing over the edges of a difference
+of sets gives supermodularity. The tests read
+$D(L(F))\le k+|E\setminus F|$.
+
+Suppose two candidates $a,b$ have the same owner $e$. If deleting
+either one breaks the tests, let $F,G$ witness these failures.
+Both contain $e$. Write $X=L(F)\setminus\{a\}$ and
+$Y'=L(G)\setminus\{b\}$. Their union is $L(F\cup G)$, and
+their intersection contains $L((F\cap G)\setminus\{e\})$. Therefore
+\begin{align*}
+ 2k+|E\setminus F|+|E\setminus G|+2
+  &\le D(X)+D(Y')\\
+  &\le D(X\cup Y')+D(X\cap Y')\\
+  &\le 2k+|E\setminus F|+|E\setminus G|+1 .
+\end{align*}
+The first inequality uses integrality. The last uses the two original
+tests on the indicated owner sets. This contradiction lets us delete
+one candidate while preserving every test. Repeat to obtain at most
+one choice per owner. The test at $F=E$ forces every slot to be
+connected. Prune redundant edges independently in each slot.
+
+\emph{Alternative proof by independent representatives.} Let $N=\sum_i(|V_i|-1)$ and $m=|E|$.
+The empty test gives $m\ge N$. In the direct sum of real coordinate
+spaces indexed by the $V_i$, assign to $e$ the list of differences
+of unit vectors at each permitted pair in each summand. Incidence
+vectors of a forest are independent, as one sees by removing leaves.
+A cycle gives a signed dependence. The span of the lists for $F$ has
+dimension $\sum_i(|V_i|-c_i(F))$, using a spanning forest per summand.
+
+Adjoin $m-N$ fresh independent coordinates and offer all their unit
+vectors to every list. The span of every nonempty subfamily now has
+dimension at least its cardinality, precisely by \eqref{rado}. Rado's
+theorem \cite{rado} gives an independent choice from every list. At most
+$m-N$ choices are auxiliary. The incidence span has dimension at most
+$N$, so exactly $N$ incidence vectors are used. Each summand must have
+$|V_i|-1$ independent vectors and hence a spanning tree.
+
+For completeness the vector form of Rado's step follows by induction
+on the number of lists. Zero or one list is immediate. If a nonempty
+proper subfamily is tight, choose its representatives inductively.
+They span that subfamily. Pass to the quotient by its span and apply
+induction to the other lists. The dimension bounds in the quotient
+follow by adjoining the tight subfamily before applying the original
+bounds. Otherwise choose a nonzero vector from one list and quotient
+by its line. Each remaining nonempty subfamily had at least one unit of
+slack and loses at most one dimension. In either case lift the quotient
+representatives to their original lists.
+\end{proof}
+
+\subsection{Binary multiplicities and several optional vertices}
+
+We use the orientation formulation of a spanning tree
+\cite{martin} together with Lemma~\ref{representatives}.
+
+\begin{theorem}[Optional-vertex parameter, written proof]\label{algorithm}
+Let $r=|R|$ and allow the target $k$ and each nonnegative integer
+resource multiplicity $b_e$ to be given in binary. The packing
+decision problem is fixed-parameter tractable in $r$. A formulation
+of size $2^r$ times a polynomial in the input length needs at most
+$2^r$ integer variables.
+\end{theorem}
+\begin{proof}
+For each possible vertex set $W=T\cup R'$ with $R'\subseteq R$
+use a nonnegative integer $m_W$ counting trees of that type, with
+$\sum_W m_W=k$. All other variables are continuous and nonnegative.
+For every permitted pair $uv\subseteq U_e\cap W$ allocate an amount
+$x_{We,uv}$ subject to
+\[
+ \sum_{W,uv} x_{We,uv}\le b_e,\qquad
+ \sum_{e,uv} x_{We,uv}=m_W(|W|-1).
+\]
+Here and below the first constraint fixes $e$ and the second fixes $W$.
+For each possible root $z\in W$, separately split each $x_{We,uv}$
+between arcs $uv$ and $vu$, requiring incoming amount zero at $z$ and
+$m_W$ at every other vertex. These equations are necessary by orienting
+the actual trees away from each root in turn.
+
+To prove sufficiency fix $W$. Every nonempty $A\subseteq W$ contains
+a possible root. The total assigned to pairs internal to $A$ is
+therefore at most $m_W(|A|-1)$ by summing the incoming amounts for
+that root. Now expand the multiplicities conceptually into unit copies,
+and take an arbitrary set $F$ of these copies. Let $J$ be the indices
+represented at least once in $F$. Every pair from an index in $J$ is
+internal to a component of the clique graph of $F$ on $W$. Summing
+the last bound over those components shows that at least
+$m_W(c_W(F)-1)$ must be allocated from indices outside $J$.
+Their total capacities are no larger than the number of copies
+outside $F$. Summing over $W$ gives \eqref{rado} for the integer
+profile $(m_W)$. Lemma~\ref{representatives} now supplies actual trees.
+
+Only the counts must be integral. Listing the candidate pairs and
+their root-specific splits takes $O(2^r |E| (|T|+r)^3)$ variables
+in addition to the counts, where $E$ now lists resource types.
+All coefficients have polynomial bit length. Apply the fixed
+integer-dimension mixed-integer programming theorem
+\cite{lenstra,mip}. This proves the claimed running time for decision.
+Explicitly printing all trees can require exponential output length.
+\end{proof}
+
+The arbitrary-helper reduction, including its translation from a general
+system of cliques to the candidate-level tests and its mixed-integer running
+time, is a written proof. The same proof
+permits any listed collection of admissible vertex sets
+with the number of sets as parameter. Linear restrictions on the integer
+counts, such as limits on total appearances at specified vertices, can
+be added unchanged. The parameter here differs from the fixed-terminal
+problem in \cite[Problem 3]{hs} and from the graph width and fracture
+parameters studied in \cite{stacs}.
+
+\begin{lemma}[One helper with prescribed count]\label{counts}
+When $R=\{h\}$, exactly $p$ of $k$ trees can use $h$ if and only if
+$0\le p\le k$ are integers and the following holds for every terminal
+partition $\mathcal P$ and \emph{every} $\mathcal H\subseteq\mathcal P$,
+including the empty and singleton markings.
+\begin{equation}\label{full}
+ d(\mathcal P)+y[\mathcal H]\le Y+(|\mathcal H|-1)p .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a=|\mathcal P|$ and $s=|\mathcal H|$. A tree avoiding $h$ must
+cross between terminal blocks at least $a-1$ times. For a tree using
+$h$, merge $h$ with all the marked blocks and count at least $a-s$
+crossings, keeping $h$ alone if there are no marks. Every counted
+resource either avoids $h$ and spans multiple blocks or contains $h$
+and does not have all its other ports in one marked block. Thus
+$(k-p)(a-1)+p(a-s)\le x(\mathcal P)+Y-y[\mathcal H]$.
+
+Conversely, for $F\subseteq E$, form the components $\mathcal P$
+on $T$ from the cliques in Lemma~\ref{representatives}, including the
+terminal pairs offered by resources with $h$. Mark each component touched
+by any resource in $F$ containing $h$. In the graph on $T\cup\{h\}$
+there are $a+1-s$ components. Every resource counted by
+$x(\mathcal P)+Y-y[\mathcal H]$ must lie outside $F$. Thus
+\eqref{full} implies \eqref{rado}.
+\end{proof}
+
+\section{A stability theorem for partition scores}
+
+For a function $f$ on subsets of a finite nonempty set $S$, write
+$f[\mathcal P]=\sum_{A\in\mathcal P}f(A)$. Suppose $f$ is
+\emph{intersecting supermodular}: for overlapping sets $A,B$,
+\[
+ f(A)+f(B)\le f(A\cup B)+f(A\cap B).
+\]
+Call a function $b$ superadditive on disjoint sets when
+$b(A)+b(B)\le b(A\cup B)$ for disjoint $A,B$.
+
+\begin{theorem}[Simultaneous bonuses]\label{bonus}
+Suppose $f$ is intersecting supermodular and $b$ is superadditive
+on disjoint sets. Put $M=\max_{\mathcal P}f[\mathcal P]$.
+Fix a maximizing partition $\mathcal R$.
+For each nonempty subfamily $\mathcal A\subseteq\mathcal R$
+let $B=\bigcup\mathcal A$. If
+\begin{equation}\label{localized}
+             f(B)+b(B)\le f[\mathcal A]
+\end{equation}
+for every such subfamily, then $f[\mathcal P]+b[\mathcal P]\le M$
+for every partition. In particular it suffices to have
+$f[\mathcal P]+b(A)\le M$ for every partition and each of its blocks.
+\end{theorem}
+\begin{proof}
+Among the optimizers for
+$f+b$ choose $\mathcal Q$ with fewest blocks. We first show that each
+$A\in\mathcal R$ lies in one block of $\mathcal Q$.
+
+Let $\mathcal H$ list the blocks of $\mathcal Q$ meeting $A$ and set
+$U=\bigcup\mathcal H$. Splitting just $A$ in $\mathcal R$ cannot improve
+the optimum, so $\sum_{B\in\mathcal H}f(A\cap B)\le f(A)$.
+Starting at $A$, adjoin the members of $\mathcal H$ successively.
+Each new intersection is exactly $A\cap B$, since the members are disjoint.
+Intersecting supermodularity gives
+\[
+ f(A)+f[\mathcal H]\le f(U)+\sum_{B\in\mathcal H}f(A\cap B).
+\]
+It follows that merging $\mathcal H$ cannot reduce $f$ or the bonus.
+Minimality forces $|\mathcal H|=1$.
+
+Now, for $B\in\mathcal Q$, merge in $\mathcal R$ just the blocks contained
+in $B$. They cover $B$. Condition~\eqref{localized}, or the
+single-bonus test on this new partition, gives
+\[
+           f(B)+b(B)\le \sum_{A\in\mathcal R:\ A\subseteq B}f(A).
+\]
+Summing over $B$ gives the result by optimality of $\mathcal Q$.
+\end{proof}
+
+\begin{corollary}[Subset test]\label{shortcut}
+Let $f$ be intersecting supermodular and $w$ nonnegative and
+superadditive on disjoint sets. Fix one optimizer $\mathcal R$ of
+$f$ with score $M$. The following two conditions are equivalent.
+\begin{enumerate}
+\item Every partition $\mathcal P$ and each of its blocks $B$
+satisfy $f[\mathcal P]+w(B)\le c$.
+\item For every nonempty $\mathcal A\subseteq\mathcal R$ and
+$B=\bigcup\mathcal A$ we have
+$M-f[\mathcal A]+f(B)+w(B)\le c$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first implies the second by merging just $\mathcal A$.
+For the reverse put $t=c-M\ge0$, using a singleton subfamily.
+Optimality gives $f(B)\le f[\mathcal A]$. Combine this with the
+second condition to obtain \eqref{localized} for
+$b(B)=(w(B)-t)_+$. This is superadditive on disjoint sets since $w$
+is nonnegative and merging two positive bonuses pays the threshold
+only once. Theorem~\ref{bonus} now gives
+$f[\mathcal P]+w(B)\le f[\mathcal P]+b[\mathcal P]+t\le c$.
+\end{proof}
+
+\begin{theorem}[Optimal parameter]\label{parameter}
+Assume the supermodular inequality for $f$ holds for all pairs, including
+disjoint ones, with $f(\varnothing)\le k$ and $k\ge0$. Let $w\ge0$ be
+superadditive on disjoint sets. If
+\[
+             f[\mathcal P]+w(A)\le c
+          \quad\text{for all }\mathcal P,\ A\in\mathcal P,
+\]
+the largest $p\in[0,k]$ satisfying
+\[
+ f[\mathcal P]+w[\mathcal H]\le c+(|\mathcal H|-1)p
+       \quad(\mathcal H\subseteq\mathcal P,\ \mathcal P\text{ arbitrary})
+\]
+is $\min(k,c-M)$ with $M=\max f[\mathcal P]$.
+\end{theorem}
+\begin{proof}
+The empty marking forces $p\le c-M$ and $t=c-M\ge0$ by the
+single-block tests and nonnegativity. Put $b(A)=(w(A)-t)_+$.
+This is superadditive on disjoint sets. For example, if both terms
+are positive, joining them subtracts $t$ just once. If only one term
+is positive use monotonicity of $w$ under adjoining a disjoint set.
+The single-bonus hypothesis follows from $f[\mathcal P]\le M$ and
+$f[\mathcal P]+w(A)\le c$. Theorem~\ref{bonus} now gives
+\[
+   f[\mathcal P] + w[\mathcal H] - |\mathcal H|t
+      \le f[\mathcal P]+b[\mathcal P]\le M ,
+\]
+which is the required test at $p=t$. If $k<t$, merge the nonempty
+family $\mathcal H$ and apply the single-block test. Each binary merge
+decreases $f[\mathcal P]$ by at most $f(\varnothing)\le k$ and the
+joined $w$ dominates the sum. This proves the test at $k$, including
+the empty marking by $k<t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ports}]
+Let $X$ count resources avoiding $h$. Set $f(A)=k$ plus the number
+of those resources whose ports all lie in $A$, $w(A)=y(A)$ and
+$c=k+X+Y$. The indicator that a fixed nonempty support lies in $A$
+is supermodular. If both sets contain the support then so does the
+intersection, and if at least one contains it then so does their union.
+The indicator vanishes at the empty set. These facts give all the
+hypotheses on $f,w$, with
+\[
+ f[\mathcal P]=k|\mathcal P|+X-x(\mathcal P),\qquad
+ f[\mathcal P]+w(B)-c=d(\mathcal P)+y(B)-Y .
+\]
+Thus Theorem~\ref{parameter} applied to \eqref{ordinary} gives exactly
+$U$ feasible in \eqref{full}. It is an integer. The empty marking supplies
+the upper endpoint, singleton markings are \eqref{ordinary}, and the
+remaining markings and $p\ge0$ give precisely the lower endpoint $L$.
+Therefore every integer in $[L,U]$ satisfies the complete test, and
+no other integer does. Lemma~\ref{counts} finishes both directions.
+By Corollary~\ref{shortcut} it suffices to test \eqref{ordinary}
+on the partitions obtained by merging one subfamily of a single
+maximizer of $d$, with the merged block distinguished. This works
+even when $k<Y-\max d$. The optimizer is for the given demand $k$.
+Section~\ref{cuts} shows how to optimize over these mergers.
+\end{proof}
+
+\subsection{One table for all demands}
+
+\begin{corollary}[Joint demand and helper use]\label{polygon}
+For $1\le a\le n$ and $0\le s\le a$ put
+\[
+ c_{a,s}=\min_{\substack{|\mathcal P|=a,\ \mathcal H\subseteq\mathcal P\\
+                         |\mathcal H|=s}}
+  \left(x(\mathcal P)+Y-y[\mathcal H]\right).
+\]
+All attainable pairs $(k,p)$ are exactly the integer points of
+\[
+   0\le p\le k,\qquad
+   (a-1)k-(s-1)p\le c_{a,s}\quad(1\le a\le n,\ 0\le s\le a).
+\]
+In particular every integer point on a segment joining two attainable
+pairs is attainable. If each resource is replaced by $m$ copies, the
+polygon is dilated by $m$ before taking its integer points.
+\end{corollary}
+\begin{proof}
+Group \eqref{full} by the two cardinalities. The smallest right-hand
+side in each group suffices, and each right-hand side scales with the
+multiplicities. Convexity now gives the segment property.
+\end{proof}
+This grouping suggested by Claude Fable gives a table of $n(n+3)/2$ integers
+independent of the demand. Its compact size says nothing about the time
+needed to find every entry. The analogous statement for complete type
+counts in the multi-helper case follows from \eqref{rado}. We now prove the interval property for projecting onto either
+one of two optional vertices. The projection question for three or
+more remains separate.
+
+\subsection{When a leaf is not counted}
+
+We can instead require $h$ to have degree at least two in every
+tree containing it. Deleting a helper leaf preserves the terminal
+tree, so this also describes the convention of counting only
+nonleaf occurrences.
+
+\begin{theorem}[A stricter use convention]\label{proper}
+For any feasible demand $k$ with one optional vertex, the possible
+nonleaf counts are all integers from $L$ through
+\[
+       \min\left(U,\lfloor Y/2\rfloor,
+                    Y-\max_{t\in T}y(\{t\})\right).
+\]
+\end{theorem}
+\begin{proof}
+Every counted tree needs at least two helper resources and must
+use at least one whose terminal port is different from any specified
+$t$. Pruning leaves puts the count in $[L,U]$. Also a packing at
+$L$ has no helper leaf, since pruning it would contradict minimality.
+These necessary conditions and the unchanged lower endpoint were
+suggested in the ordinary graph case by Claude Fable.
+
+For sufficiency fix $p$ in the stated range. Among packings with
+exactly $p$ trees containing $h$ maximize the total degree of $h$,
+then minimize the number of times it is a leaf. Call an edge incident with $h$ a spoke. In every
+tree containing $h$, each used resource that offers $h$ supplies
+a spoke. Otherwise root at $h$ and join the child of the chosen
+edge directly to $h$ with that same resource, increasing the degree.
+
+Suppose a tree $A$ has just one spoke, to $t$. If another tree
+$B$ has at least three, remove $h$ from $B$ and choose a component
+not containing $t$, with old spoke $hu$. Along the $t$--$u$ path
+of $A$ take a terminal edge crossing into that component. Exchange
+this edge for $hu$ between the trees. Both remain trees, $A$ now
+has two spokes and $B$ retains at least two. The total degree is
+unchanged but a leaf has disappeared, contradicting the tie break.
+
+Every resource offering $h$ used in a tree $B$ avoiding $h$
+can also be exploited. Say it supplies $uv$. Removing $uv$ in
+$B$ defines two components. Take an edge on the $u$--$v$ path
+in $A$ crossing those components. Transfer this edge to $B$.
+Its removal splits $A$ with $u,v$ on opposite sides, so use the
+freed resource to join $h$ to whichever endpoint is on the other
+side from $h$. This increases the total degree.
+
+Thus all used helper resources are spokes, and there are at most
+$2p-1$ of them. At least one helper resource is unused. Every
+unused one must have just $t$ as terminal port, since a spoke to
+any other terminal would let $A$ delete a terminal edge on the
+resulting cycle. Every tree containing $h$ must already have an
+$ht$ spoke, since otherwise it could add one and delete a terminal
+edge on the cycle. All $p$ such spokes must use resources forced
+to $t$. Indeed a flexible one could be replaced by an unused forced
+resource, freeing the flexible resource for a new spoke in $A$.
+Consequently at most $p-1$ helper resources are not forced to $t$,
+contrary to $p\le Y-y(\{t\})$. This excludes a leaf and proves
+sufficiency.
+\end{proof}
+
+No choice of an orientation of a resource is fixed in advance.
+The transfer of the $uv$ resource is the additional step needed
+when a resource offering $h$ can also be spent without it.
+
+\subsection{Two optional vertices need no integer search}\label{two}
+
+With two optional vertices, fixing the demand and one appearance
+count suffices to make the continuous test exact. This resolves the
+two-vertex case of the projection question suggested by Fable's
+analysis of two-tree profiles.
+
+\begin{theorem}[Two-vertex rounding]\label{rounding}
+Let the two optional vertices be $h_1,h_2$. Count their appearances
+separately, with a tree using both counted once for each.
+For fixed integers $k,p$ with $0\le p\le k$, the continuous
+relaxation of the formulation above, imposing $p$ appearances of
+$h_1$, is feasible exactly when an integral packing exists. The
+same is true if the number $q$ of appearances of $h_2$ is also
+fixed to an integer. In fact the attainable integer triples
+$(k,p,q)$ are precisely the integer points of the projected
+relaxation. For fixed $k$, the attainable counts for either vertex
+form an integer interval, possibly empty.
+\end{theorem}
+\begin{proof}
+Write $v$ for the number of trees using $h_2$ alone. The real type
+masses in the order $\varnothing,1,2,12$ are
+\[
+           k-p-v,\qquad p-q+v,\qquad v,\qquad q-v .
+\]
+Thus $0\le v\le k-p$ and $v\le q\le v+p$.
+For any subinventory $F$ of the expanded resources, abbreviate the
+four component counts in Lemma~\ref{representatives} by
+$c_0,c_1,c_2,c_{12}$. The root-orientation argument applies without
+integral type masses. Its necessary inequalities are
+\begin{equation}\label{countrow}
+   k(c_0-1)+p(c_1-c_0)+a v+b(q-v)\le |E\setminus F|,
+   \qquad a=c_2-c_0,\quad b=c_{12}-c_1 .
+\end{equation}
+
+Adding $h_2$ changes the count by one minus the number of old
+components it touches. Including $h_1$ first merges some old
+components or adds a new one. Every previously touched component
+still lies in a touched component. At most one newly touched
+component can be created, the one containing $h_1$. Indeed the
+terminal neighbors of $h_2$ are unchanged when drawing cliques.
+It follows that
+\[
+       b\ge a-1,\qquad
+       (a,b)\in\{(1,1),(1,0)\}\quad\text{or}\quad a,b\le0 .
+\]
+
+Set $v'=\lceil v\rceil$, $q'=\lceil q\rceil$. The box constraints
+still hold since $k,p$ are integral. Consider any row
+\eqref{countrow}, whose right side after subtracting the first two
+terms is an integer.
+\begin{itemize}
+\item For $(1,1)$ or $(1,0)$ we simply round up $q$ or $v$ under an
+integer upper bound.
+\item If $a\le b\le0$, the expression $bq+(a-b)v$ cannot increase.
+\item Otherwise $a\le0$ and $b=a-1$. The expression
+$(a-1)q+v$ increases by strictly less than one. Its new value is
+integral, so the inequality still holds.
+\end{itemize}
+This single rounding works simultaneously for every $F$. The
+four counts are now nonnegative integers. Lemma~\ref{representatives}
+gives actual trees. A specified integer $q$ stays fixed. Conversely,
+orient each actual tree away from each of its possible roots, using
+one unit of incoming flow at every nonroot vertex and zero at the root.
+Sum these unit allocations over slots of the same helper type. Because
+the selected pairs have distinct resource indices across all slots,
+the aggregate allocation satisfies every shared capacity of one.
+Thus the same finite orientation formulation is feasible. Projection onto a single
+count at fixed $k$ gives an interval by convexity, and the same
+rounding fills every integer point of it.
+\end{proof}
+
+All decisions at a given demand are therefore linear programs.
+For example optimize the first count in both directions in the
+relaxation, and check whether the resulting interval contains an
+integer. The upper bound from total multiplicity divided by $n-1$
+and binary search give the maximum demand in polynomial time.
+This is a bit-complexity statement. It does not assert integrality
+of the full allocation polytope, nor a rounding for three or more
+optional vertices.
+
+\section{Ordinary partitions suffice for two optional vertices}\label{ordinarytwo}
+
+We now determine the maximum demand without a linear program.
+The test uses the same class of partitions as in
+Theorem~\ref{ports}. The extra issue is whether one can choose
+four nonnegative integer type counts that work for every
+subinventory at once.
+
+\begin{theorem}[Two optional vertices]\label{twover}
+Let $h_1,h_2$ be the only optional vertices. For an integer $k\ge0$
+there are $k$ disjoint trees through all terminals if and only if,
+for every partition of $T\cup\{h_1,h_2\}$ in which each part contains
+a terminal, at least $k(r-1)$ resources meet several parts,
+where $r$ is the number of parts. The conclusion allows a resource
+to offer both optional vertices and arbitrarily many terminals.
+\end{theorem}
+
+Necessity follows by counting crossings of each tree. We prove
+sufficiency and give explicit counts. Write $c$ for the number of
+resources with port set exactly $\{h_1,h_2\}$. Every remaining
+resource has a nonempty terminal support. For $X\subseteq T$,
+let $x(X),a(X),b(X),z(X)$ count these remaining resources with
+terminal support contained in $X$ and optional set respectively
+$\varnothing,\{h_1\},\{h_2\},\{h_1,h_2\}$. Define
+\[
+ f(X)=k+x(X),\quad g(X)=a(X)+b(X)+z(X),\quad C=k+|E|-c.
+\]
+We write $f[\mathcal P]$ for the sum of $f$ over the blocks, and
+likewise for other functions and subfamilies. The function $f$ is
+supermodular, $f(\varnothing)=k$, and $a,b,g$ are nonnegative,
+monotone and superadditive on disjoint sets.
+
+Assigning the two helpers to the same or different blocks of a
+terminal partition $\mathcal P$, respectively, gives precisely
+\begin{align}
+  f[\mathcal P]+g(X)&\le C
+                              &&(X\in\mathcal P),\label{samepair}\\
+  f[\mathcal P]+a(X)+b(Y)&\le C+c
+                     &&(X,Y\in\mathcal P,\ X\ne Y).\label{diffpair}
+\end{align}
+Let $M(S)$ be the maximum of $f[\mathcal P]$ on partitions of
+$S\subseteq T$, including $M(\varnothing)=0$. Write $M=M(T)$ and set
+\begin{equation}\label{twopeaks}
+\begin{aligned}
+ D&=C-M,\\
+ A&=\max_{\mathcal P,\ X\in\mathcal P}\big(f[\mathcal P]+a(X)\big)-M,\\
+ B&=\max_{\mathcal P,\ X\in\mathcal P}\big(f[\mathcal P]+b(X)\big)-M .
+\end{aligned}
+\end{equation}
+The latter two maxima use partitions of $T$. Clearly
+$0\le A,B\le D$ by \eqref{samepair}.
+
+\begin{lemma}[Compatibility and restriction]\label{compatible}
+Under \eqref{samepair} and \eqref{diffpair},
+\[
+         A+B\le D+c .
+\]
+For every nonempty $X\subseteq T$,
+\begin{equation}\label{peel}
+ f(X)+a(X)\le M(X)+A,\quad
+ f(X)+b(X)\le M(X)+B,\quad
+ f(X)+g(X)\le M(X)+D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an optimizer $\mathcal R$ of $M$. By Corollary~\ref{shortcut}
+applied at every threshold, some nonempty subfamilies
+$\mathcal U,\mathcal V$ of this same $\mathcal R$, with unions
+$U,V$, attain
+\[
+ A=f(U)+a(U)-f[\mathcal U],\qquad
+ B=f(V)+b(V)-f[\mathcal V].
+\]
+If the families are disjoint, do both mergers in $\mathcal R$ and
+apply \eqref{diffpair}. Otherwise supermodularity gives
+$f(U)+f(V)\le f(U\cup V)+f(U\cap V)$. Moreover
+$f(U\cap V)\le f[\mathcal U\cap\mathcal V]$ by optimality.
+Merge $\mathcal U\cup\mathcal V$ and use
+$a(U)+b(V)\le g(U\cup V)$ and \eqref{samepair}. In this case even
+$A+B\le D$.
+
+For \eqref{peel}, take the subfamily $\mathcal H$ of $\mathcal R$
+meeting $X$ and let $U$ be its union. Add these blocks to $X$
+one at a time by supermodularity. Their intersections with the
+growing union are exactly their intersections with $X$. Hence
+\[
+ f(X)+f[\mathcal H]\le f(U)+\sum_{Z\in\mathcal H}f(X\cap Z)
+                         \le f(U)+M(X).
+\]
+Merging $\mathcal H$ in $\mathcal R$ bounds
+$f(U)+a(U)-f[\mathcal H]$ by $A$, and similarly for the other
+two bonuses. Use monotonicity.
+\end{proof}
+
+\subsection{One profile works for all subinventories}
+
+Set
+\begin{equation}\label{witness}
+ w=\min(k,D),\quad q=\min(k,B),\quad
+ p=\max\{\min(k,A),w-q\},\quad u=p+q-w .
+\end{equation}
+The counts in the order $\varnothing,1,2,12$ are
+\[
+                  k-w,\qquad w-q,\qquad w-p,\qquad u .
+\]
+Thus $p,q$ count appearances and $w$ counts trees using at least
+one helper. All four entries are nonnegative integers of sum $k$,
+since $\min(k,A),\min(k,B)\le w$. We shall use
+\begin{equation}\label{splitroom}
+ \max(A,p)+\max(B,q)\le D+c .
+\end{equation}
+Indeed, if $p\le A$ use Lemma~\ref{compatible}. Otherwise
+$p=w-q>A$ and $q<k$, so $q=B$ and the sum is $w$.
+
+\begin{proof}[Proof of Theorem~\ref{twover}]
+Fix any $F\subseteq E$. Draw its terminal cliques and call the
+component partition $\mathcal P$, with $r$ blocks. Mark each block
+touched by a resource of $F$ containing $h_1$ or $h_2$ by the
+respective helper. Let $\mathcal I,\mathcal J,\mathcal L$ denote
+the pairwise disjoint lists marked only first, only second, and
+both, of sizes $i,j,l$. Let $\delta$ be one if the helpers become
+connected when both are included, zero otherwise. This happens
+exactly when $l>0$ or $F$ contains a pure helper pair.
+
+The four component counts are
+\[
+ r,\quad r+1-i-l,\quad r+1-j-l,\quad r+2-i-j-l-\delta .
+\]
+Indeed a helper joins all blocks it touches, and in the two-helper
+case the two resulting components coincide precisely for $\delta=1$.
+Every nonempty terminal support in $F$ lies in one block. Therefore
+\[
+ |F|\le x[\mathcal P]+a[\mathcal I]+b[\mathcal J]+g[\mathcal L]+c\delta.
+\]
+Substitution into \eqref{rado} shows that it suffices to prove
+\begin{equation}\label{master}
+\begin{aligned}
+ Z={}& f[\mathcal P]+a[\mathcal I]-ip+b[\mathcal J]-jq
+                               +g[\mathcal L]-lw\\
+ \le{}&\begin{cases}
+           C+c-p-q,&\delta=0,\\
+           C-w,&\delta=1 .
+        \end{cases}
+\end{aligned}
+\end{equation}
+Only an upper bound on the number of resources inside the chosen
+blocks was used. The supports of different resources may overlap
+arbitrarily.
+
+We use two observations. First, replacing the blocks in any
+disjoint regions by partitions attaining the corresponding $M(S)$
+gives a partition, so the resulting sum never exceeds $M$.
+Second, merging $d\ge1$ disjoint blocks costs at most $(d-1)k$
+in $f$ by supermodularity. Their summed resource counts for any
+one bonus are bounded by that bonus on their union.
+
+\emph{Disconnected helpers, $\delta=0$.}
+Here $\mathcal L$ is empty. The contribution on the union of
+$\mathcal I$ is bounded by the maximum on that union plus
+$(A-p)_+$. For $p\ge A$ this follows blockwise from \eqref{peel}.
+If $p<A$ then $p=k$. When $i>0$ merge the $i$ blocks with union
+$X$, obtaining
+\[
+ f[\mathcal I]+a[\mathcal I]-ik
+       \le f(X)+a(X)-k\le M(X)+A-k .
+\]
+An empty family costs zero. The same proof applies to $\mathcal J$
+with $q,B$. Thus
+\[
+           Z\le M+(A-p)_++(B-q)_+\le C+c-p-q
+\]
+by \eqref{splitroom}.
+
+\emph{Connected helpers, $\delta=1$.}
+If $D\le k$ then $w=D$, $p\ge A$ and $q\ge B$. Apply
+\eqref{peel} separately to every marked block, giving $Z\le M=C-w$.
+If $D>k$ then $w=k$. For all singly marked blocks whose charge
+meets its threshold ($p\ge A$ or $q\ge B$ respectively), use
+\eqref{peel} to replace their contributions by optimal partitions
+of those blocks. Every remaining marked block pays $k$ and earns
+at most $g$ on that block. If none remain then $Z\le M<C-k$.
+Otherwise merge them into one block $X$. Superadditivity of $g$
+and the merging cost show that $Z$ is at most the resulting
+partition score plus $g(X)-k$, hence at most $C-k$ by
+\eqref{samepair}. This proves \eqref{master} in all cases.
+The counts in \eqref{witness} are independent of $F$, so
+Lemma~\ref{representatives} completes the proof.
+\end{proof}
+
+In particular the partition condition determines the maximum
+demand with two helpers even for general port sets. The optimal
+value for real nonnegative capacities and fractional tree packings
+is the minimum crossing capacity divided by the number of blocks
+minus one. For rational capacities, scale so the capacities and this
+minimum become integers, use the integer theorem and scale back.
+For real capacities approximate from below by rationals and use
+continuity of the minimum of the finitely many linear forms.
+One and zero optional vertices are included by adding isolated
+vertices.
+
+\subsection{The boundary at three optional vertices}
+
+A three-helper obstruction with the same parameters as the example
+in Section III-B of Nitinawarat and Narayan \cite{nn} is easy to
+describe. Take a center $o$ and three other terminals $1,2,3$.
+For each pair $ij$ of the latter put one helper adjacent just to
+$o,i,j$, with all edges single. Every tree needs at least two
+helpers, since one misses a terminal. Thus each costs at least
+five of the nine edges. Yet the ordinary partition value is two.
+For two blocks at least two stars cross. For three blocks one
+merges a pair of terminals, reducing the four-block crossing
+minimum of six by at most two. This follows by assigning each
+helper to the block containing most of its neighbors.
+
+The fractional packing optimum is exactly $9/5$. Choose two of
+the three stars uniformly. They share the center and one other
+terminal. Delete one edge to the center with probability $1/3$
+and one edge to the other common terminal otherwise, choosing
+uniformly between the two available edges in each case.
+The result is a tree. The expected number of center edges is $5/3$,
+so by symmetry each of the nine edges is included with probability
+$5/9$. Scaling the distribution by $9/5$ gives the packing.
+Thus the ordinary test cannot be extended to three helpers even
+after allowing fractional trees. This example concerns tree
+packing. A general information protocol can have additional options.
+
+\section{Computing the interval with minimum cuts}\label{cuts}
+
+The helper-free case has a long history. Frank, Kir\'aly and Kriesell
+\cite{fkk} proved the partition criterion for disjoint hypertrees.
+Ba\"iou and Barahona \cite[Theorem 7 of the preprint]{bb} give a flow
+algorithm for separating the unmarked partition inequalities. We give
+the additional construction needed to prescribe how many trees use a
+helper. Throughout, $m$ is the number of listed resource types. Their
+multiplicities may be given in binary.
+
+\begin{theorem}[Number of directed minimum cuts, written proof]\label{cutbound}
+For $n\ge2$ terminals and one helper, the following bounds suffice.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Task & Cuts\\
+\midrule
+Test a specified $(k,p)$ & $n-1$\\
+Return $[L,U]$ or reject $k$ & $(n+2)(n-1)$\\
+Find the largest $k$ & $n(2n-1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each network has $O(n+m)$ nodes and $O(n+m+\sum_e |U_e|)$ arcs.
+The algorithms are strongly polynomial and return counts. Listing
+all the trees can take much longer.
+\end{theorem}
+\begin{proof}
+\emph{One partition objective.}
+Keep $f,w,c$ from the proof of Theorem~\ref{ports}. For $0\le p\le k$
+maximize the left side minus the right side of \eqref{full}.
+With $\mathcal P$ fixed, mark precisely the blocks with $w(B)>p$.
+The maximum violation, possibly negative, is therefore
+\[
+  p-c+\max_{\mathcal P} g_p[\mathcal P],\qquad
+  g_p(B)=f(B)+(w(B)-p)_+ .
+\]
+Here $w$ is monotone and intersecting supermodular by its
+support-count definition. The score is intersecting supermodular.
+For the clipped term, when both inputs are
+positive use supermodularity of $w$ and clip the intersection from below.
+When only one is positive use monotonicity at the union.
+
+\emph{Inserting a terminal.}
+Let $g$ denote $g_p$ or $f$. Suppose $\mathcal R$ is any optimal
+partition of the terminals already inserted. Add a new terminal $v$.
+Some optimum can be formed by joining $v$ to a subfamily
+$\mathcal A\subseteq\mathcal R$ and leaving the other blocks intact.
+To see this, take a fewest-block optimum on the enlarged set. The
+first paragraph of the proof of Theorem~\ref{bonus}, with zero bonus,
+still works for every old block. That paragraph only requires coverage
+of that block and its own splitting inequality. Hence each old block is
+contained in one new block. Away from the block of $v$ we can undo all
+mergers without loss by optimality on the old set.
+
+Thus it suffices to maximize
+\[
+   g\Big(\{v\}\cup\bigcup\mathcal A\Big)-g[\mathcal A].
+\]
+This is maximum-weight closure \cite{picard}. Give each old block a
+node of cost $g(B)$. For every ordinary resource whose support is already
+present after insertion, offer its multiplicity as profit conditional on
+selecting all old blocks it touches. For $g_p$ add one node of cost $p$
+and offer each present helper resource in the same way, requiring this
+extra node as well. Maximizing over the extra node contributes exactly
+the clipped bonus of the new block. The term $k$ of that block is
+constant. The procedure includes the choice $\mathcal A=\varnothing$.
+
+Connect the source to profit nodes and cost nodes to the sink with
+the indicated capacities. Direct dependency arcs from profits to
+prerequisites, each with capacity exceeding the sum of all finite
+weights. A minimum cut respects dependencies, and its capacity is
+total available profit minus the chosen net profit. Start with one
+terminal, then solve one cut per insertion. This proves the first bound.
+
+\emph{Both endpoints.}
+First maximize $f$ to compute $U$. Reject if $U<0$ or the prescribed
+test at $U$ fails. Otherwise start at $p=0$. Stop at the first
+feasible $p$. At a failed test take a maximizing partition and mark
+exactly the blocks with $w(B)>p$, omitting ties. The resulting violation is a line $a-tp$ with
+$t=|\mathcal H|-1$. Since $U$ is feasible and $p<U$, we have
+$1\le t\le n-1$. Jump directly to $\lceil a/t\rceil$. All skipped
+integers fail this same test. If another line is positive there, its
+penalty is strictly smaller than $t$, since it was at most the old
+line at $p$ and now exceeds it. Thus at most $n-1$ jumps and one final
+test suffice. Adding the first two optimizations gives the second bound.
+
+A refinement suggested by Fable counts the available helper
+resources. Suppose there are $J\ge1$ failed lower-endpoint tests,
+indexed from $i=0$. Their arguments $p_i$ are strictly increasing
+integers, so $p_i\ge i$. The positive integer penalties decrease
+strictly, hence $t_i\ge J-i$. Each marked block consumes at least
+$p_i+1$ distinct helper resources. Therefore
+\[
+           Y\ge(t_i+1)(p_i+1)\ge(J-i+1)(i+1),\qquad
+           Y\ge\left\lfloor(J+2)^2/4\right\rfloor .
+\]
+The last step maximizes over $0\le i<J$. In particular $J<2\sqrt Y$
+when any jumps are needed. The bound is vacuous for zero jumps.
+
+\emph{Maximum demand.}
+For a given $k$, find the largest violation of \eqref{ordinary}.
+After maximizing $f$, let $\mathcal R$ be the resulting partition.
+The subset test holds for every threshold $c$, so the largest violation
+is achieved by merging some nonempty $\mathcal A\subseteq\mathcal R$
+and distinguishing its union. Let $N(\mathcal A)$ count resources
+supported inside that union on their terminal ports which either have
+the helper port or meet multiple blocks of $\mathcal R$. The violation is
+\[
+ d(\mathcal R)-Y+k+N(\mathcal A)-k|\mathcal A|.
+\]
+Charge $k$ per selected block and offer each eligible resource as a
+profit requiring all its blocks. Force one block to the source side
+by a large arc and try every choice of forced block. This takes at
+most $n$ more cuts. This closure formulation of the subset test was
+suggested by Claude Fable.
+
+Start at the total multiplicity divided by $n-1$, rounded down.
+This upper bound counts the resources needed per tree. A violated
+maximizing line $sk-b$ has $1\le s\le n-1$ and $b\ge0$. Drop to
+$\lfloor b/s\rfloor$. Again no feasible value is skipped and a new
+violated maximizing line must have strictly smaller slope. There are
+at most $n$ evaluations in all. Network sizes follow by inspection.
+Capacities and intermediate numbers have polynomial bit length.
+Using shortest augmenting paths bounds the arithmetic work independently
+of capacity magnitudes.
+\end{proof}
+
+The insertion statement, clipped score, elimination of the markings
+and scalar penalty comparison have Lean proofs. The flow reductions
+and the operation counts are written arguments.
+
+\section{A check on the model}
+
+Take $T=\{a,b,c\}$ and resources with port sets $\{h,a,b\}$,
+$\{h,b,c\}$ and $\{h,a,c\}$. A terminal-only tree uses two resources.
+A spanning star uses all three. Two terminal-only trees would need
+at least four. Thus the maximum is one and both helper counts occur.
+If a resource containing $h$ were forced to use $h$, the first
+construction would no longer be allowed.
+
+Our test enumerates labeled trees from Pr\"ufer words. For each tree
+it recursively finds every assignment of distinct resources to the
+tree's edges. Subtracting these resource sets from available inventories
+gives all possible packings by induction. We compared the entire feasible
+$(k,p)$ set with Theorem~\ref{ports}. One family tests all subsets of the
+eleven port sets on four vertices of size at least two. The other tests
+all subsets of the ten triples and the full set on five vertices.
+Each has one optional vertex.
+
+% BEGIN CHECKED TABLE ports
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$|T|$ & Inventories & Admitting a tree & Positive $(\text{inventory},k,p)$\\
+\midrule
+3 & 2,048 & 1,991 & 8,952\\
+4 & 2,048 & 1,961 & 5,670\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE ports
+All counts agree. The existence of a single parameter as in
+Theorem~\ref{parameter} uses the one-helper structure.
+
+An independent test allows zero, one or two copies of each pair
+and triple on three terminals and a helper. It works with bit sets,
+enumerates candidate edges, tests connectivity directly and checks
+all markings. Across $59{,}049$ inventories, $58{,}789$ admit a tree
+and $671{,}864$ positive triples occur. It also checks the reduced
+subset test, including $155{,}459$ feasible demands at which the cap
+is strictly active. We compare maximum violations for all
+$344{,}602$ choices of optimizing partition, including $44{,}436$
+cases with ties across different block counts.
+
+A separate minimum-cut implementation tests $312$ inventories on two to
+seven terminals, with totals up to $135$ bits long. We compare maximum
+demands, $1{,}399$ interval decisions and $4{,}370$ specified counts with
+direct partition enumeration. All agree, including the violations from
+each tied optimizer. The comparisons use $50{,}091$ directed cuts in all.
+
+For two terminals and two optional vertices we test all $2{,}048$
+subsets of the eleven possible port sets. A direct search over the
+four vertex-set types agrees with $177{,}147$ subinventory tests
+and gives $43{,}773$ positive profiles. We check all possible roots
+on the selected single-tree witnesses. There were no gaps in the
+projected count for the first optional vertex in $6{,}176$ positive
+inventory--demand cases. Eliminating $v$ over the
+reals in \eqref{countrow} tested $52{,}736$ inventory, demand and
+first-count combinations. Among $17{,}780$ nonempty results, $217$
+had a fractional endpoint. Every integer pair passed exactly when
+attained. The largest second count was integral as predicted.
+The test uses the rank formula and explicit orientations. It does
+not call a mixed-integer solver.
+
+Forbidding a leaf yielded $8{,}651$ and $5{,}635$ positive triples
+in the two single-copy families and $642{,}949$ in the repeated
+family. In the flow tests $106$ lower-endpoint jumps occurred, at
+most two in one run. Each satisfied the helper-resource bound.
+
+For the ordinary test with two helpers we compared the explicit
+four counts in \eqref{witness} with actual Pr\"ufer-tree packings.
+For two terminals we used all eleven possible resource types. For
+three terminals we used the triples, the four-element sets and
+the pair of helpers. For four terminals we used all ordinary edges
+on the six vertices. All subinventories were tested, including the
+empty one.
+% BEGIN TWO HELPERS
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Terminals & Types & Inventories & Admitting a tree & Positive demands\\
+\midrule
+2 & 11 & 2,048 & 2,016 & 6,176\\
+3 & 16 & 65,536 & 65,312 & 199,900\\
+4 & 15 & 32,768 & 28,236 & 40,926\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END TWO HELPERS
+Every predicted profile was attainable and no larger demand was
+possible. On 50 further inventories with multiplicities and two to
+six terminals, we checked the profile against $1{,}081{,}344$
+component inequalities. In addition we tested two demands per
+inventory with multiplicities scaled by $2^{127}+1$.
+
+\subsection{Reading the Lean statements}
+
+An \texttt{Inventory} gives each indexed resource a nonempty terminal
+support and a bit for the optional port. A choice records the resource,
+slot and ordered endpoints of one allowed pair. Requiring injectivity
+of the resource projection prevents double use, including opposite
+orientations. Connectedness is expressed by equality of colors in every
+coloring constant on edges. The theorem \texttt{connected\_cuts} proves
+equivalence to crossing every separating cut. A tree is connected
+and loses connectedness upon deletion of any of its edges.
+In \texttt{tree\_packing} the score formulation of \eqref{ordinary}
+is equivalent to existence of such disjoint trees. The statements
+\texttt{tree\_count}, \texttt{tree\_interval} and
+\texttt{below\_max} give the count test, integrality and lower
+inequalities. The ceiling formula displays those integer inequalities
+in conventional notation. The equivalence of a minimal connected
+graph with the usual graph-theoretic definition of a tree is used as
+a definition here. The code permits a nonempty terminal set and a
+single terminal port even if the resource has no second port. Such
+a resource then offers no pair. The declarations
+\texttt{ordinary\_iff\_merges}, \texttt{joint\_criterion} and
+\texttt{no\_holes} give the inventory-level subset test, the linear
+inequalities and closure under integral points on rational segments.
+The table minimization and the mixed-integer running time argument are
+written deductions.
+
+For two optional vertices \texttt{Duo.Stock} specifies a finite
+terminal set, two distinct helpers outside it and indexed resources
+with a terminal support and two availability bits. Only a resource
+offering both helpers can have no terminal ports. The terminal
+set may be a singleton, and a resource offering a single port
+is harmless. The predicate \texttt{Ordinary} assigns the helpers
+to two terminal blocks that may coincide and removes exactly the
+resources internal to the resulting blocks.
+\texttt{Twin.whole\_profile} supplies integer counts from the two
+partition scores. \texttt{Duo.Stock.obtain\_pack} applies those
+scores to the actual cliques.
+\texttt{Duo.Stock.tree\_packing} proves Theorem~\ref{twover} in both
+directions, with minimal connectedness as the tree definition and
+no witness supplied by the caller.
+
+The declarations in \texttt{Extensions.TwoHelpers} prove simultaneous
+rounding and projection statements for component rows.
+\texttt{Duo.Stock.component\_count\_formula} and
+\texttt{component\_row\_coefficients} now identify those rows with the
+actual four clique graphs and prove their increment conditions, including
+resources whose only ports are the two helpers.
+\texttt{concrete\_component\_projection} characterizes actual integer
+tree profiles by these concrete component inequalities.
+
+The structures in \texttt{Extensions.RootFlow} specify nonnegative
+allocations on finite candidate pairs and a separate split into incoming
+endpoint flows for every root. The root splits share the same allocation.
+Their internal-set and component bounds are proved from these flow equations.
+\texttt{Duo.Stock.RootAllocation} adds the actual indexed pairs of the four
+helper types and a total capacity of one for each resource.
+\texttt{orientation\_to\_packing} constructs the disjoint trees at integer
+demand and appearance counts, and \texttt{orientation\_to\_one\_count}
+permits the second count to be real before rounding.
+The converse is also formal. \texttt{Choice.Graph.rootFlow\_of\_minimal}
+constructs a $0/1$ endpoint flow from each actual minimal connected
+selection, and \texttt{card\_of\_minimal} proves its edge count.
+\texttt{Duo.Stock.rootAllocation\_of\_slots} sums these flows and derives
+all resource capacities from injectivity of the selected resource indices.
+For natural numbers $k,p,q$, \texttt{orientation\_iff\_packing} is the
+equivalence between the finite orientation feasibility predicate and
+\texttt{ProfilePacking} $k\ p\ q$. The latter explicitly supplies four
+natural type counts and actual disjoint minimal connected selections.
+\texttt{orientation\_one\_count\_iff} allows a real second count on the
+orientation side and supplies an integer second count on the packing side.
+The full allocation polytope is not asserted to be integral. The exchange
+argument for the nonleaf variant, the cut-operation bounds and the general
+optional-vertex running-time analysis remain written.
+
+\begin{thebibliography}{10}
+\bibitem{nn} S. Nitinawarat and P. Narayan,
+\href{https://arxiv.org/abs/1008.1079}{Perfect omniscience, perfect secrecy,
+and Steiner tree packing}, IEEE Trans. Inform. Theory 56 (2010), 6490--6500,
+especially Section III-C.
+\bibitem{hs} F. H\"orsch and Z. Szigeti,
+\href{https://arxiv.org/abs/2211.02525}{Steiner connectivity problems in
+hypergraphs}, preprint (2022). See the shrinking definition and Problem 3.
+\bibitem{rado} R. Rado,
+\href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence
+relations}, Quart. J. Math. 13 (1942), 83--89.
+\bibitem{martin} R. K. Martin,
+\href{https://doi.org/10.1016/0167-6377(91)90028-N}
+{Using separation algorithms to generate mixed integer model reformulations},
+Operations Research Letters 10 (1991), 119--128.
+\bibitem{lenstra} H. W. Lenstra, Jr.,
+\href{https://doi.org/10.1287/moor.8.4.538}
+{Integer programming with a fixed number of variables},
+Mathematics of Operations Research 8 (1983), 538--548.
+\bibitem{mip} R. Bredereck, P. Faliszewski, R. Niedermeier,
+P. Skowron and N. Talmon,
+\href{https://arxiv.org/abs/1709.02850}
+{Mixed integer programming with convex/concave constraints:
+fixed-parameter tractability and applications to multicovering and voting},
+Theorem 1.
+\bibitem{stacs} N. Hastrich and K. Simonov,
+\href{https://doi.org/10.4230/LIPIcs.STACS.2026.51}
+{Structural parameterization of Steiner tree packing}, STACS (2026).
+\bibitem{fkk} A. Frank, T. Kir\'aly and M. Kriesell,
+\href{https://doi.org/10.1016/S0166-218X(02)00463-8}{On decomposing a hypergraph into $k$ connected sub-hypergraphs},
+Discrete Applied Mathematics 131 (2003), 373--383.
+\bibitem{bb} M. Ba\"iou and F. Barahona,
+\href{https://arxiv.org/abs/2111.05699}{On some algorithmic aspects of hypergraphic matroids},
+Discrete Mathematics 346 (2023), 113222.
+\bibitem{picard} J.-C. Picard,
+\href{https://doi.org/10.1287/mnsc.22.11.1268}{Maximal closure of a graph and applications to combinatorial problems},
+Management Science 22 (1976), 1268--1272.
+\end{thebibliography}

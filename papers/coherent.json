@@ -1,0 +1,30 @@
+{
+  "abstract": "A tensor on a tree can have the same Schmidt coefficients at each cut as another tensor and a different cost of approximate preparation. We treat tensors whose flattenings are disjoint unions of rank-one rectangles in a common product basis. For independent copies at fixed accuracy we obtain the joint Gaussian correction and a negative half-logarithm per fluctuating cut, with a bounded remainder. The result holds both for pure-state fidelity and for integer tensor approximation with a free divisible error on binary supports. The proof uses a single loss on the complement of the support to control overlapping exceptional events. It works for some states whose subtree marginals fail a commutation condition at every root. A joint version of the cut bound applies to single networks in Euclidean space.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 recommended separating the simultaneous cuts and coherent-array applications from two earlier notes. Codex combined these questions and developed the common-loss argument, the third-order formula, the noncommuting example and the joint spatial bound. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "tensor networks",
+    "quantum information",
+    "arithmetic tensor geometry",
+    "multivariate normal approximation",
+    "Lean 4"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "Two networks can have identical data at each individual cut and different costs when every cut must work at once. For a class of tensors built from rank-one rectangles, we find the joint Gaussian correction and a logarithmic saving per fluctuating cut. The estimate applies both to quantum preparation and to approximation allowing a divisible error. Lean checks finite components of the argument.",
+  "primary_category": "math.PR",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-2",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Simultaneous tensor cuts through logarithmic order"
+}

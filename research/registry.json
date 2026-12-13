@@ -1,0 +1,2183 @@
+{
+  "schema": 1,
+  "papers": {
+    "tree": {
+      "issue": 1,
+      "title": "Tree entanglement costs beyond the entropy rate",
+      "short": "Tree entanglement costs",
+      "subtitle": "Simultaneous tree ranks, Gaussian fluctuations and a logarithmic correction",
+      "area": "Quantum information",
+      "checks": [
+        "tree"
+      ],
+      "claims": [
+        "slices",
+        "ordered",
+        "comparison",
+        "symmetry",
+        "tree-rank",
+        "tree-window",
+        "tree-rate",
+        "tree-third",
+        "tree-product",
+        "tree-labels",
+        "tree-anti"
+      ],
+      "claude_contribution": "proposed the equal-label binomial argument, a fixed-supply counterexample, re-rooting and one-shot tests, the edge-product rule and the negative-correlation test law. It requested a flat-edge support justification. Codex derived the commuting expansion, articulation product and partial-layer certificates.",
+      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "entanglement cost",
+          "quantum information",
+          "tree tensor networks",
+          "second-order asymptotics",
+          "information variance"
+        ],
+        "plain_summary": "Two quantum targets may need the same resources at first order and still have different costs at a fixed accuracy. The distinction comes from correlations among the information requirements of different cuts of the network. Code reproduces finite examples, and the quantum limit arguments are written proofs."
+      }
+    },
+    "relay": {
+      "issue": 2,
+      "title": "Tree packings and GHZ fidelity with up to two helpers",
+      "short": "GHZ fidelity with up to two helpers",
+      "subtitle": "Exact yields, fidelity exponents and the Gaussian critical window",
+      "area": "Combinatorics and information theory",
+      "checks": [
+        "relay"
+      ],
+      "claims": [
+        "mixed",
+        "port-parameter",
+        "integer-interval",
+        "joint-profile",
+        "port-packing",
+        "one-helper",
+        "key",
+        "ghz",
+        "ghz-exponent",
+        "ghz-window",
+        "ghz-moderate",
+        "ghz-loss",
+        "price",
+        "duo",
+        "two-edge",
+        "nonleaf",
+        "coding-example"
+      ],
+      "claude_contribution": "suggested the necessary leaf restrictions, marking examples, Gaussian atom bounds, a curvature check and a distinction between shortfall and infidelity. Codex proved the nonleaf characterization, extended the operational arguments to two helpers using its packing theorem and derived the exponents and two-sided moderate deviations.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "GHZ distillation",
+          "Steiner tree packing",
+          "finite blocklength",
+          "strong converse",
+          "public flags"
+        ],
+        "plain_summary": "With up to two helpers, the same partition value determines exactly how many perfect private key bits or shared GHZ bits can be obtained from a network of ideal links. We derive the optimal fidelity exponent and limiting fluctuations for repeated use of pure links with public flags. The operational deductions are written proofs. The companion proves the packing criterion in Lean."
+      }
+    },
+    "ports": {
+      "issue": 3,
+      "title": "Packing trees when each resource offers a choice of pairs",
+      "short": "Trees with selectable pairs",
+      "subtitle": "The ordinary partition test with two optional vertices",
+      "area": "Combinatorial optimization",
+      "checks": [
+        "ports",
+        "relay"
+      ],
+      "claims": [
+        "refinement",
+        "insertion",
+        "clipped",
+        "bonus",
+        "local-bonus",
+        "parameter",
+        "support",
+        "port-parameter",
+        "deletion",
+        "components",
+        "super-count",
+        "prescribed",
+        "marked",
+        "integer-interval",
+        "port-packing",
+        "joint-profile",
+        "cuts",
+        "fixed-optional",
+        "rado",
+        "partition-tools",
+        "two-profile",
+        "duo",
+        "two-round",
+        "two-components",
+        "two-orientation",
+        "two-plan",
+        "nonleaf",
+        "three-gap"
+      ],
+      "claude_contribution": "proposed the one-helper merger and flow tests, joint table, jump estimate, leaf restrictions and a two-tree special case of the projection question. Codex derived the full two-helper criterion, its algorithm and rounding proof, the nonleaf exchange and the three-helper calculation. It implemented the Lean proofs and exhaustive checks.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
+      "submission": {
+        "primary_category": "math.CO",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "Steiner trees",
+          "hypergraphs",
+          "partition inequalities",
+          "representative selection",
+          "Lean 4"
+        ],
+        "plain_summary": "Each resource can connect one pair of its listed vertices. If all but at most two vertices are required, counting the resources that cross each partition into groups containing required vertices gives the exact maximum number of disjoint trees. Lean checks the equivalence for one and two optional vertices. With three optional vertices even fractional packing can fall short."
+      }
+    },
+    "rectangles": {
+      "issue": 4,
+      "title": "Rank with unrestricted divisible errors",
+      "short": "Rank with divisible errors",
+      "subtitle": "Sharp thresholds, arithmetic lifts and limits for real target matrices",
+      "area": "Matrix approximation and number theory",
+      "checks": [
+        "rectangles"
+      ],
+      "claims": [
+        "triangular",
+        "integral-optimum",
+        "top",
+        "rigidity",
+        "weighted",
+        "logarithmic",
+        "contact",
+        "divisibility",
+        "rank-cutoff",
+        "fractional-bound",
+        "finite-modulus",
+        "smith-lift",
+        "sharp-modulus",
+        "matrix-envelope",
+        "chains",
+        "limits",
+        "levels",
+        "order-two"
+      ],
+      "claude_contribution": "suggested refining the scalar coefficient and determinant test, studying field rigidity, averaging principal submatrices and testing twice the denominator. Codex derived the dimension-free cutoff, the order-two rate, the weighted and sparse results and the limiting matrix sets via Hecke points. It formalized the exact integer and field optima, the minor divisibilities and the cutoff implication.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
+      "submission": {
+        "primary_category": "math.CO",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "matrix rank",
+          "modular approximation",
+          "Smith normal form",
+          "Hecke points",
+          "Lean 4"
+        ],
+        "plain_summary": "How much does the cost of approximating a block matrix drop when a multiple of an integer is free? We give the exact cutoff that restores the ordinary rank cost for all block sizes. It depends only on the allowed rank and denominator. Lean checks the integral optimum, the field version and steps in the proof of the cutoff. The general limit theorem uses equidistribution of Hecke points."
+      }
+    },
+    "arrays": {
+      "issue": 5,
+      "title": "The alphabet cost of pairwise independence",
+      "short": "Pairwise independence",
+      "subtitle": "Two uniform seed symbols, sharp overhead and exact alphabet sizes",
+      "area": "Number theory and experimental design",
+      "checks": [
+        "arrays"
+      ],
+      "claims": [
+        "jump",
+        "prime-window",
+        "small-order",
+        "prime-factor",
+        "second-factor",
+        "periodic",
+        "elementary",
+        "array-build",
+        "array-count",
+        "completion",
+        "design",
+        "order-six",
+        "two-orders",
+        "array-existence",
+        "array-sharp",
+        "completion-applications",
+        "array-density",
+        "array-gap",
+        "array-worst"
+      ],
+      "claude_contribution": "suggested the 23/20 factor, deletion and order-four tests, completion and density questions, the two-order gap and a non-Desarguesian test. Codex derived the infinite families, the density proof and the five-order reduction. It formalized one-column completion, the character-sum obstruction and the elementary field guarantees from period-210 floor sums.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681",
+      "submission": {
+        "primary_category": "math.CO",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "pairwise independence",
+          "orthogonal arrays",
+          "prime powers",
+          "finite fields",
+          "Lean 4"
+        ],
+        "plain_summary": "How many possible values do we need to generate many pairwise independent samples from two random symbols? Lean checks the sharp universal bound by elementary estimates and proves exact minima for 7, 22 and 70 samples. A written argument explains why the smallest size allowed by counting fails for a set of sizes with lower density at least one half."
+      }
+    },
+    "entropy": {
+      "issue": 6,
+      "title": "Algebraic relations in binary information theory",
+      "short": "Algebraic relations in binary information theory",
+      "subtitle": "A classification of rational coins and a family of one-sided channels",
+      "area": "Information theory and transcendence",
+      "checks": [
+        "entropy"
+      ],
+      "claims": [
+        "normalize",
+        "transform",
+        "sixth",
+        "prime-logs",
+        "valuations",
+        "coins",
+        "reciprocal",
+        "z-optimum",
+        "matrix-z",
+        "baker",
+        "joint-log",
+        "binary-laws",
+        "zchannel",
+        "zfamily"
+      ],
+      "claude_contribution": "corrected the first independent example and proposed the classical reductions including Baker’s theorem, reciprocal channels, the input comparison and the mixed rank-three test. Codex derived the mixed polynomial relations and formalized the coin, channel and stochastic-matrix proofs.",
+      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "submission": {
+        "primary_category": "math.NT",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "algebraic independence",
+          "entropy",
+          "varentropy",
+          "Z-channels",
+          "Lean 4"
+        ],
+        "plain_summary": "A biased coin has an average information content and a measure of how much that information fluctuates. We classify exactly when these quantities obey a polynomial relation for positive rational probabilities. A second result concerns the capacity of a one-sided noisy channel and the variance at its unique optimal input. The public source build supplies the logarithm theorem to both proofs."
+      }
+    },
+    "dispersion": {
+      "issue": 7,
+      "title": "Extremal information variance at fixed capacity",
+      "short": "Extremal information variance",
+      "subtitle": "Sharp asymptotics for classical channels, quantum ensembles and joint laws",
+      "area": "Classical and quantum information",
+      "checks": [
+        "dispersion"
+      ],
+      "claims": [
+        "kl-square",
+        "kl-dimension",
+        "input-tilt",
+        "clip",
+        "optimal-fraction",
+        "kl-bucket",
+        "classical-dispersion",
+        "net-correction",
+        "finite-remainder",
+        "dispersion-gap",
+        "quantum-dispersion",
+        "joint-dispersion"
+      ],
+      "claude_contribution": "derived the lower coefficient 4(1-a*), proposed dilution, a finite correction bound and a split-signal test. Codex derived the uniform converse, the above-transition expansion and a localized finite remainder with the sharp coefficient.",
+      "reviewed_commit": "97467f32854d3d02dabe38e0ba8945ef99315a26",
+      "submission": {
+        "primary_category": "math.PR",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "information variance",
+          "quantum ensembles",
+          "channel dispersion",
+          "asymptotics",
+          "finite alphabets"
+        ],
+        "plain_summary": "How much can information fluctuate if the average is fixed? We compare classical channels, pure and mixed quantum outputs, and unrestricted joint distributions. Code recomputes the examples and Lean checks finite component inequalities. The sharp asymptotic comparisons are written proofs."
+      }
+    },
+    "laws": {
+      "issue": 8,
+      "title": "Prescribing information variance at channel capacity",
+      "short": "Prescribed information variance",
+      "area": "Information theory and arithmetic",
+      "subtitle": "Rational channels, optimal likelihood laws and exact variance intervals",
+      "checks": [
+        "laws"
+      ],
+      "claims": [
+        "center",
+        "common-alphabet",
+        "likelihood",
+        "moments",
+        "interval",
+        "positive",
+        "fiber",
+        "interval-iff",
+        "all-polytopes",
+        "positive-floor",
+        "input-tilt",
+        "width",
+        "normalize",
+        "comparison-laws"
+      ],
+      "submission": {
+        "primary_category": "math.PR",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "discrete memoryless channels",
+          "information density",
+          "channel dispersion",
+          "rational matrices",
+          "Lean 4"
+        ],
+        "plain_summary": "A communication channel can have many ways of achieving its maximum average rate, yet the fluctuations can differ. We characterize all possible intervals of fluctuations in a class of rational channels. Lean checks the equivalence in both directions, including channels with only positive entries."
+      },
+      "claude_contribution": "proposed the elementary positivity bound, an independent vertex computation and the separation of soundness from termination. Codex derived the sharp two-point infimum, its rational attainment condition and the full interval proof in Lean.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
+    },
+    "fields": {
+      "issue": 9,
+      "title": "Prescribing the capacity and optimal output field of a rational channel",
+      "short": "Capacity and optimal output fields",
+      "area": "Information theory and number fields",
+      "subtitle": "Positive transition matrices with specified algebraic output probabilities",
+      "checks": [
+        "fields"
+      ],
+      "claims": [
+        "center",
+        "golden",
+        "laurent",
+        "real-fields",
+        "variance-field"
+      ],
+      "submission": {
+        "primary_category": "math.NT",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "discrete memoryless channels",
+          "channel capacity",
+          "number fields",
+          "algebraic probabilities",
+          "Laurent polynomials",
+          "Lean 4"
+        ],
+        "plain_summary": "A channel can have rational transition probabilities even when the output achieving maximum information is irrational. We characterize the possible capacities, prescribe the number field of the optimal output and set individual output probabilities in advance. Lean checks the motivating nine-input channel. The general construction is a written proof."
+      },
+      "claude_contribution": "posed the rational-output question while reviewing the earlier variance paper. Codex constructed the counterexample, generalized it to a prescription theorem and proved the explicit nine-input example in Lean.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
+    },
+    "coherent": {
+      "issue": 10,
+      "title": "Simultaneous tensor cuts through logarithmic order",
+      "short": "Simultaneous tensor cuts",
+      "area": "Tensor networks and quantum information",
+      "subtitle": "A common error estimate for arithmetic approximation and pure-state preparation",
+      "checks": [
+        "coherent"
+      ],
+      "claims": [
+        "joint-tail",
+        "shared-loss",
+        "logarithmic",
+        "divisibility",
+        "rank-one-support",
+        "information-windows",
+        "noncommuting",
+        "spatial-price",
+        "coherent"
+      ],
+      "submission": {
+        "primary_category": "math.PR",
+        "requested_tcb": "TCB-2",
+        "keywords": [
+          "tensor networks",
+          "quantum information",
+          "arithmetic tensor geometry",
+          "multivariate normal approximation",
+          "Lean 4"
+        ],
+        "plain_summary": "Two networks can have identical data at each individual cut and different costs when every cut must work at once. For a class of tensors built from rank-one rectangles, we find the joint Gaussian correction and a logarithmic saving per fluctuating cut. The estimate applies both to quantum preparation and to approximation allowing a divisible error. Lean checks finite components of the argument."
+      },
+      "claude_contribution": "recommended separating the simultaneous cuts and coherent-array applications from two earlier notes. Codex combined these questions and developed the common-loss argument, the third-order formula, the noncommuting example and the joint spatial bound.",
+      "reviewed_commit": "140d2bbdcd6ed364b6e24dac92031f036273a681"
+    },
+    "advantage": {
+      "issue": 11,
+      "title": "When Bell pairs beat private bits",
+      "short": "When Bell pairs beat private bits",
+      "subtitle": "The sharp 12/11 limit for conference keys with three recipients",
+      "area": "Quantum information",
+      "checks": [
+        "advantage"
+      ],
+      "claims": [
+        "bell-triangle",
+        "plane",
+        "mesh",
+        "lift",
+        "shorten",
+        "cross-rank",
+        "filter-moments",
+        "clip-helper",
+        "port-effect",
+        "price-ratio",
+        "public-path",
+        "ray-descent",
+        "separate-effects",
+        "four-bit",
+        "pure-helpers",
+        "tetra",
+        "triple-lp",
+        "finite-rounding",
+        "gridcode",
+        "gridoptimal",
+        "sharp-three",
+        "helper-bound",
+        "stab-converse",
+        "perfect-key",
+        "crossed",
+        "logarithmic-loss",
+        "merged",
+        "components-three",
+        "coherent-secret",
+        "six-sites",
+        "whole-six",
+        "internal-price",
+        "pure-network"
+      ],
+      "claude_contribution": "independently proposed the six-site example and classical rate, suggested the helper-count, two-partition and deletion tests, derived the Haar constant and grid residue formulas and proposed the tight-instance port test.",
+      "reviewed_commit": "f89457df7a9a647e84e9cdb4eb7225277d6f99e2",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "quantum networks",
+          "conference key agreement",
+          "GHZ distillation",
+          "trusted helpers",
+          "Steiner trees"
+        ],
+        "plain_summary": "Three recipients want a shared secret key with help from trusted sites. Processing independent quantum links jointly can improve their rate by almost 9.1 percent over the best strategy that processes the links separately. No finite graph reaches a factor of 12/11, yet explicit qubit protocols approach it. We also show how to convert key protocols on pure inputs to shared entanglement at the same asymptotic rate even if zero error is required and why a finite loss can be necessary. The full operational theorems are written proofs. Lean checks the parts listed in the paper."
+      },
+      "astra_contribution": "contributed the uncrossing, reconstruction, small-component extension, stabilizer fidelity argument, physical port method and exact good-sign erasure proof. Codex derived finite rounding, binary interpolation, simplex certificate, measurement pullback, seven-site restriction and exact tradeoff, helper erasure at vanishing error, tetrahedral bound, logarithmic finite-error converse and formal checks.",
+      "astra_reviewed_commit": "f89457df7a9a647e84e9cdb4eb7225277d6f99e2"
+    },
+    "assistance": {
+      "issue": 12,
+      "title": "Reliability of entanglement distillation with many helpers",
+      "short": "Entanglement distillation with many helpers",
+      "subtitle": "Error exponents and the joint fluctuations of minimum cuts",
+      "area": "Quantum information",
+      "checks": [
+        "assistance"
+      ],
+      "claims": [
+        "assist-local",
+        "assist-project",
+        "assist-finite",
+        "assist-direct",
+        "assist-joint",
+        "assist-window",
+        "assist-w",
+        "assist-dual",
+        "assist-smooth"
+      ],
+      "astra_contribution": "proposed the sign-frame argument in an earlier reading of the conference-key paper. Codex extended it to matrix tails and derived the direct exponent, covariance argument, spectral comparison and W example. The earlier reading did not cover this manuscript.",
+      "astra_reviewed_commit": "f89457df7a9a647e84e9cdb4eb7225277d6f99e2",
+      "submission": {
+        "primary_category": "quant-ph",
+        "requested_tcb": "TCB-0",
+        "keywords": [
+          "entanglement of assistance",
+          "error exponents",
+          "quantum information",
+          "entanglement distillation",
+          "second-order asymptotics"
+        ],
+        "plain_summary": "Two parties want Bell pairs from a pure state shared with several helpers. We derive how fast failure can vanish and show how ties between the minimum cuts change the probability of success. With two separate helpers and two W states the limiting probability at the entropy threshold is about 8 percent, although each individual cut permits 50 percent. The proofs are analytic. Lean checks component inequalities."
+      }
+    }
+  },
+  "claims": {
+    "packing": {
+      "title": "Weak duality and exact slack for finite weighted inequalities",
+      "kind": "lean",
+      "formal": [
+        "Extensions.slack_identity",
+        "Extensions.certificate_bound",
+        "Extensions.loss_budget"
+      ],
+      "scope": "Arbitrary finite signed load matrices, nonnegative primal and dual weights, and a common linear error parameter."
+    },
+    "slices": {
+      "title": "Choose minimizing slices with a joint cost guarantee",
+      "kind": "lean",
+      "formal": [
+        "Extensions.select_slices"
+      ],
+      "scope": "Finite slice lengths and separation coefficients under the explicit nonexpansion inequality. The metric embedding is an input."
+    },
+    "ordered": {
+      "title": "Accumulate losses along an ordered sequence",
+      "kind": "lean",
+      "formal": [
+        "Extensions.ordered_loss"
+      ],
+      "scope": "A telescoping inequality for scalar scores under the given single-step estimates. It assumes no commutation."
+    },
+    "comparison": {
+      "title": "Transfer score upper bounds in both directions",
+      "kind": "lean",
+      "formal": [
+        "Extensions.common_optimum"
+      ],
+      "scope": "An abstract equivalence given the two score comparisons. Their quantum realizations require separate proofs."
+    },
+    "symmetry": {
+      "title": "Largest symmetric priced selection",
+      "kind": "lean",
+      "scope": "With nonnegative rewards for containing fixed supports and arbitrary vertex costs, the largest maximizing set exists and is fixed by all symmetries of the objective.",
+      "formal": [
+        "Extensions.Partition.symmetric_closure"
+      ]
+    },
+    "tree-rank": {
+      "title": "One-shot tree reduction",
+      "kind": "written",
+      "uses": [
+        "slices",
+        "comparison"
+      ],
+      "scope": "Fixed finite pure target and one metric on the whole network. The tree extension, rank argument and teleportation construction are written."
+    },
+    "tree-window": {
+      "title": "Ordered projection bounds",
+      "kind": "written",
+      "uses": [
+        "ordered",
+        "tree-rank"
+      ],
+      "scope": "The projection order, Schmidt estimates and quantum realization are written. Only the abstract loss step is checked."
+    },
+    "tree-rate": {
+      "title": "Joint second-order cost for independent copies",
+      "kind": "written",
+      "uses": [
+        "tree-window"
+      ],
+      "scope": "Fixed dimension and fixed tree, including singular covariance. The ordered spectral limit and optimization are analytic arguments."
+    },
+    "tree-labels": {
+      "title": "Equal spectra can give different second-order costs",
+      "kind": "written",
+      "uses": [
+        "tree-rate"
+      ],
+      "scope": "Orthogonal center labels with two Bernoulli leaves. Exact integer thresholds test the finite example."
+    },
+    "mixed": {
+      "title": "Packing with a prescribed helper count",
+      "kind": "written",
+      "scope": "Mixed forest criterion from the graphic rank formula and the matroid union theorem."
+    },
+    "one-helper": {
+      "title": "The feasible counts of helper trees form an integer interval",
+      "kind": "partial",
+      "uses": [
+        "mixed",
+        "port-packing"
+      ],
+      "scope": "The connected-pair theorem applies to ordinary graph edges by regarding their endpoints as their only ports. That identification and the separate argument via matroid union are written."
+    },
+    "key": {
+      "title": "Optimal finite keys by packing with up to two trusted helpers",
+      "kind": "written",
+      "uses": [
+        "two-edge"
+      ],
+      "scope": "Independent uniform private edge bits, authenticated public discussion, no secrecy from the helpers. The finite perfect-key and asymptotic statements are written."
+    },
+    "ghz": {
+      "title": "Deterministic GHZ yield and two fidelity bounds",
+      "kind": "written",
+      "uses": [
+        "two-edge"
+      ],
+      "scope": "Bell-pair inputs, at most two helpers and a complete instrument. Fidelity bounds differ by less than a factor of two. This deduction from tree packing and the grouped overlap bound is written."
+    },
+    "price": {
+      "title": "Cheapest-tree price and fidelity exponent",
+      "kind": "written",
+      "uses": [
+        "ghz"
+      ],
+      "scope": "Nonnegative linear costs and up to two fixed optional vertices. Success-weighted overlap uses a complete instrument."
+    },
+    "refinement": {
+      "title": "Refinement of optimal partitions",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.optimal_refinement"
+      ],
+      "scope": "A fewest-block optimizer with superadditive bonuses coarsens any optimizer of the original intersecting-supermodular score."
+    },
+    "insertion": {
+      "title": "Optimization after a terminal arrives",
+      "kind": "lean",
+      "scope": "On a larger ground set an optimal partition with the fewest blocks preserves the old optimum up to mergers. After one insertion some optimum only merges blocks into the new terminal.",
+      "formal": [
+        "Extensions.Partition.nested_refinement",
+        "Extensions.Partition.insert_optimum"
+      ]
+    },
+    "clipped": {
+      "title": "One score for all markings",
+      "kind": "lean",
+      "scope": "An optimizer of the clipped partition score decides all markings. The clipping preserves intersecting supermodularity for monotone bonuses, and clearing a violated maximizing line forces smaller penalties.",
+      "formal": [
+        "Extensions.Partition.prescribed_score",
+        "Extensions.Partition.clipped_score",
+        "Extensions.Partition.penalty_drop"
+      ]
+    },
+    "bonus": {
+      "title": "Simultaneous bonuses",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.simultaneous_bonus"
+      ],
+      "scope": "If adding a bonus to one block never beats the original optimum, applying all bonuses together cannot beat it."
+    },
+    "local-bonus": {
+      "title": "Only mergers of a single optimizer are needed",
+      "kind": "lean",
+      "scope": "The localized bonus lemma and the equivalence of subset tests and all single-block tests. The resulting parameter theorem covers either active constraint.",
+      "formal": [
+        "Extensions.Partition.local_bonus",
+        "Extensions.Partition.single_iff_merges",
+        "Extensions.Partition.reduced_parameter"
+      ]
+    },
+    "parameter": {
+      "title": "Largest feasible parameter for all markings",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.largest_parameter"
+      ],
+      "scope": "The maximum is the minimum of the cap and the slack of an optimizing partition, under the displayed supermodularity and resource hypotheses."
+    },
+    "support": {
+      "title": "Supermodularity of internal resource weight",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.internal_supermodular"
+      ],
+      "scope": "Each nonnegative weight counts when the given block contains its entire finite support."
+    },
+    "port-parameter": {
+      "title": "Exact upper endpoint for finite supports",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.port_parameter"
+      ],
+      "scope": "Given the one-block tests, Lean derives the greatest parameter in the full family of real inequalities for nonnegative weights."
+    },
+    "deletion": {
+      "title": "A finite independent representative criterion",
+      "kind": "lean",
+      "scope": "For a nonincreasing integer supermodular deficit the deletion argument gives a feasible subfamily using each owner at most once.",
+      "formal": [
+        "Extensions.Choice.one_deletion",
+        "Extensions.Choice.choose"
+      ]
+    },
+    "components": {
+      "title": "Graph components as colors constant on edges",
+      "kind": "lean",
+      "scope": "The equivalence classes partition the prescribed vertices. Connectivity means every cut separating two vertices is crossed by some active edge.",
+      "formal": [
+        "Extensions.Choice.Graph.mem_block",
+        "Extensions.Choice.Graph.own",
+        "Extensions.Choice.Graph.eq_block",
+        "Extensions.Choice.Graph.constant_block",
+        "Extensions.Choice.Graph.classes_parts",
+        "Extensions.Choice.Graph.colors_le",
+        "Extensions.Choice.Graph.connected_iff",
+        "Extensions.Choice.Graph.connected_cuts"
+      ]
+    },
+    "super-count": {
+      "title": "Diminishing returns of adding one edge",
+      "kind": "lean",
+      "scope": "Antitonicity, the one-edge change bound and supermodularity of component count for graphs with labeled candidate edges.",
+      "formal": [
+        "Extensions.Choice.Graph.count_anti",
+        "Extensions.Choice.Graph.count_insert",
+        "Extensions.Choice.Graph.diminishing",
+        "Extensions.Choice.Graph.count_super"
+      ]
+    },
+    "prescribed": {
+      "title": "Prescribed connected spanning slots",
+      "kind": "lean",
+      "scope": "Exactly the component tests characterize choices that use distinct owners and connect every slot. A candidate is active in at most one slot.",
+      "formal": [
+        "Extensions.Choice.select_connected",
+        "Extensions.Choice.packing_iff"
+      ]
+    },
+    "marked": {
+      "title": "One optional vertex with prescribed slots",
+      "kind": "lean",
+      "scope": "All marked partition tests, including no marks, are equivalent to a collision-free choice connecting the given vertex sets. Their counting form is equivalent to the real-valued score inequalities.",
+      "formal": [
+        "Extensions.Choice.Inventory.pack_of_bound",
+        "Extensions.Choice.Inventory.bound_of_pack",
+        "Extensions.Choice.Inventory.pack_iff",
+        "Extensions.Choice.Inventory.bound_iff"
+      ]
+    },
+    "integer-interval": {
+      "title": "Integral helper counts and endpoint conditions",
+      "kind": "lean",
+      "scope": "An optimizer yields an integral maximum. Every intermediate count occurs. At or below any attained count the only remaining restrictions come from markings of size at least two.",
+      "formal": [
+        "Extensions.Choice.Inventory.largest_pack",
+        "Extensions.Choice.Inventory.ordinary_iff",
+        "Extensions.Choice.Inventory.realized_iff",
+        "Extensions.Choice.Inventory.between",
+        "Extensions.Choice.Inventory.packing_interval",
+        "Extensions.Choice.Inventory.below_max"
+      ]
+    },
+    "rado": {
+      "title": "Alternative vector proof of the prescribed-set criterion",
+      "kind": "written",
+      "scope": "A separate induction on incidence vectors using quotient spaces. The Lean proof uses the deletion argument instead."
+    },
+    "port-packing": {
+      "title": "Spanning tree packings with a choice of pairs and one helper",
+      "kind": "lean",
+      "scope": "An inclusion-minimal connected family defines each tree. The ordinary partition test is equivalent to existence of disjoint resource choices, and the integer helper counts form the stated interval.",
+      "formal": [
+        "Extensions.Choice.Inventory.prune",
+        "Extensions.Choice.Inventory.tree_packing",
+        "Extensions.Choice.Inventory.tree_count",
+        "Extensions.Choice.Inventory.tree_interval"
+      ]
+    },
+    "joint-profile": {
+      "title": "Subset reduction and joint integer feasibility",
+      "kind": "lean",
+      "scope": "For a fixed inventory, merges of one optimum suffice. Inequalities characterize all demand and helper-count pairs. Integer points between attainable pairs are attained.",
+      "formal": [
+        "Extensions.Choice.Inventory.ordinary_iff_merges",
+        "Extensions.Choice.Inventory.joint_criterion",
+        "Extensions.Choice.Inventory.no_holes"
+      ]
+    },
+    "fixed-optional": {
+      "title": "Fixed-parameter decision for binary multiplicities",
+      "kind": "written",
+      "scope": "An orientation formulation and the prescribed-slot criterion reduce the decision problem to mixed-integer feasibility with one integer count per admissible vertex set."
+    },
+    "triangular": {
+      "title": "A triangular minor paid for by errors",
+      "kind": "lean",
+      "scope": "A least-error row selection, a determinant over a residue ring and a real rank lower bound from arbitrary integral losses.",
+      "formal": [
+        "Extensions.Rectangle.select_triangle",
+        "Extensions.Rectangle.lift_rank",
+        "Extensions.Rectangle.residue_lower"
+      ]
+    },
+    "integral-optimum": {
+      "title": "Exact integral rank and squared-error tradeoff",
+      "kind": "lean",
+      "scope": "Disjoint rectangles, indexed in order of row count. The equivalence holds for all integral budgets and all moduli at least two, including composite moduli.",
+      "formal": [
+        "Extensions.Rectangle.rank_blocks",
+        "Extensions.Rectangle.truncation_cost",
+        "Extensions.Rectangle.integer_lower",
+        "Extensions.Rectangle.integer_optimum"
+      ]
+    },
+    "top": {
+      "title": "Optimality of every largest-area selection",
+      "kind": "lean",
+      "scope": "A largest-area selection always exists, includes ties in any order, and minimizes the squared error over all integral competitors with arbitrary divisible corrections. No prescribed ordering of the input rectangles is needed.",
+      "formal": [
+        "Extensions.Rectangle.top_exists",
+        "Extensions.Rectangle.top_max",
+        "Extensions.Rectangle.largest_integer"
+      ]
+    },
+    "rigidity": {
+      "title": "Field rigidity of disjoint rectangles",
+      "kind": "lean",
+      "scope": "Over any field, the minimum number of entries changed at rank at most R is the area omitted by keeping a selection of the largest blocks.",
+      "formal": [
+        "Extensions.Rectangle.largest_hamming"
+      ]
+    },
+    "weighted": {
+      "title": "Summation of overlapping tests",
+      "kind": "lean",
+      "scope": "The weighted sum of principal-test lower bounds is paid for by the total matrix cost if each coordinate satisfies its own budget.",
+      "formal": [
+        "Extensions.Rectangle.weighted_tests"
+      ]
+    },
+    "logarithmic": {
+      "title": "A logarithmic inequality for the spectral estimate",
+      "kind": "lean",
+      "scope": "Checks the scalar inequality and its sum under the spectral and product bounds. The passage from matrices to eigenvalues is written.",
+      "formal": [
+        "Extensions.Pruning.logarithmic_gain",
+        "Extensions.Pruning.spectral_certificate"
+      ]
+    },
+    "contact": {
+      "title": "An optimized scalar bound and its intercept",
+      "kind": "lean",
+      "scope": "A closed formula from the AI critique and a tangent with a quadratic remainder. Existence of a contact point and the summed inequality assume no matrix facts beyond the two explicit scalar hypotheses for the sum.",
+      "formal": [
+        "Extensions.Pruning.fable_gain",
+        "Extensions.Pruning.contact_gain",
+        "Extensions.Pruning.contact_exists",
+        "Extensions.Pruning.contact_certificate"
+      ]
+    },
+    "joint-tail": {
+      "title": "Finite simultaneous tail accounting",
+      "kind": "lean",
+      "scope": "A bounded common gain on a finite sample space can be summed against overlapping tail events.",
+      "formal": [
+        "Extensions.Pruning.joint_tail"
+      ]
+    },
+    "fractional-bound": {
+      "title": "Bounded denominators and unequal rectangle sizes",
+      "kind": "partial",
+      "scope": "Uses a characteristic coefficient, diagonal similarity and weighted random restriction in addition to the Lean inequalities.",
+      "uses": [
+        "logarithmic",
+        "contact",
+        "divisibility"
+      ]
+    },
+    "information-windows": {
+      "title": "Simultaneous score windows and third-order costs",
+      "kind": "partial",
+      "scope": "The common loss estimate is formal. Sampling and label truncation, the joint normal approximation and the logarithmic correction for arithmetic and complex tensors are written.",
+      "uses": [
+        "logarithmic",
+        "divisibility",
+        "joint-tail",
+        "shared-loss"
+      ]
+    },
+    "spatial-price": {
+      "title": "Integrated cut cost for a single Euclidean network",
+      "kind": "written",
+      "scope": "The joint converse on all positive-measure terminal splits improves the integrated marginal bound for one network. It does not claim a largest-summand bound.",
+      "uses": [
+        "information-windows"
+      ]
+    },
+    "jump": {
+      "title": "Prime power from a Chebyshev jump",
+      "kind": "lean",
+      "scope": "A strict increase in the sum of von Mangoldt weights forces a prime power in the specified half-open interval.",
+      "formal": [
+        "Extensions.Alphabets.jump"
+      ]
+    },
+    "prime-window": {
+      "title": "A decreasing window under the Schoenfeld estimate",
+      "kind": "lean",
+      "scope": "The estimate is a displayed hypothesis in the portable project. The explicit ratio decreases from x = 256 onward.",
+      "formal": [
+        "Extensions.Alphabets.relative_error",
+        "Extensions.Alphabets.rho_anti",
+        "Extensions.Alphabets.large_alphabet",
+        "Extensions.Alphabets.calibrated"
+      ]
+    },
+    "small-order": {
+      "title": "Small prime-power cover and obstruction at six",
+      "kind": "lean",
+      "scope": "The finite interval and the prime-power obstruction are unconditional. They do not address every nonlinear array.",
+      "formal": [
+        "Extensions.Alphabets.small_alphabet",
+        "Extensions.Alphabets.six_tight"
+      ]
+    },
+    "prime-factor": {
+      "title": "Uniform prime-power factor under the explicit estimate",
+      "kind": "lean",
+      "scope": "Given the Schoenfeld estimate the selected size is between x and seven sixths of x for every integer x at least two.",
+      "formal": [
+        "Extensions.Alphabets.alphabet_bound"
+      ]
+    },
+    "second-factor": {
+      "title": "Second extremal ratio for the field construction",
+      "kind": "lean",
+      "scope": "The interval cover below 1024 and the gap at 20 are finite results. The global strict bound away from 6 and 20, and the sampler guarantee excluding n = 7, use the displayed Schoenfeld estimate.",
+      "formal": [
+        "Extensions.Alphabets.short_cover",
+        "Extensions.Alphabets.below_second",
+        "Extensions.Alphabets.twenty_tight",
+        "Extensions.Alphabets.second_generator"
+      ]
+    },
+    "periodic": {
+      "title": "An elementary enclosure of the second Chebyshev function",
+      "kind": "lean",
+      "scope": "Two floor inequalities and six rounds of an explicit recurrence give an unconditional two-sided log-error estimate and a strict prime-power window for integers at least 2^28.",
+      "formal": [
+        "Extensions.Elementary.floor_bounds",
+        "Extensions.Elementary.psi_interval",
+        "Extensions.Elementary.elementary_window"
+      ]
+    },
+    "elementary": {
+      "title": "Both constant-factor generators without an analytic hypothesis",
+      "kind": "lean",
+      "scope": "The finite certificates and floor estimates prove a strict 23/20 window away from six and twenty. For every n ≥ 3 the same construction gives a tight sampler within factor 7/6, and within 23/20 when n ≠ 7.",
+      "formal": [
+        "Extensions.Elementary.short_interval",
+        "Extensions.Elementary.generator"
+      ]
+    },
+    "array-build": {
+      "title": "Pairwise bijections over a finite field",
+      "kind": "lean",
+      "scope": "Affine coordinates over a field with q elements yield a tight array with up to q+1 columns.",
+      "formal": [
+        "Extensions.Arrays.of_field",
+        "Extensions.Arrays.of_prime_power"
+      ]
+    },
+    "array-count": {
+      "title": "Counting bound without linearity",
+      "kind": "lean",
+      "scope": "At most q+1 columns for q squared seeds if every two-coordinate projection is bijective, q at least two.",
+      "formal": [
+        "Extensions.Arrays.column_bound"
+      ]
+    },
+    "completion": {
+      "title": "Completing a tight array with one missing column",
+      "kind": "lean",
+      "scope": "For an arbitrary alphabet of size q at least two, every index-one array with q columns admits a new column. No field or external arithmetic input is needed.",
+      "formal": [
+        "Extensions.Arrays.unique_partner",
+        "Extensions.Arrays.together_trans",
+        "Extensions.Arrays.append_column",
+        "Extensions.Arrays.completion"
+      ]
+    },
+    "design": {
+      "title": "A finite character obstruction",
+      "kind": "lean",
+      "scope": "Quadratic character-sum calculation and contradiction from the two integer Gram identities when the order is 1 or 2 modulo 4 and a prime 3 modulo 4 divides it exactly once.",
+      "formal": [
+        "Extensions.Design.gauss_square",
+        "Extensions.Design.obstruction"
+      ]
+    },
+    "order-six": {
+      "title": "The universal factor is attained",
+      "kind": "lean",
+      "scope": "The pairwise bijections imply both Gram identities. The obstruction applies to arbitrary arrays with a prime of the specified multiplicity, and the minimum at seven columns is seven.",
+      "formal": [
+        "Extensions.Six.excludes",
+        "Extensions.Six.six_impossible",
+        "Extensions.Six.seven_exact"
+      ]
+    },
+    "two-orders": {
+      "title": "Minimum alphabet at 22 and 70 columns",
+      "kind": "lean",
+      "scope": "Combining exclusion with one-column completion forces minimum alphabets 23 and 71, respectively.",
+      "formal": [
+        "Extensions.Six.two_orders",
+        "Extensions.Six.twenty_two",
+        "Extensions.Six.seventy"
+      ]
+    },
+    "array-existence": {
+      "title": "Alphabet bound and generator from an explicit analytic input",
+      "kind": "lean",
+      "scope": "The portable implication takes Schoenfeld as a hypothesis. The separate Lean 4.35 build supplies it from pinned upstream sources.",
+      "formal": [
+        "Extensions.Arrays.exists_generator"
+      ]
+    },
+    "array-sharp": {
+      "title": "Sharp overhead for arbitrary tight arrays",
+      "kind": "partial",
+      "scope": "The periodic proof supplies both factors, and the obstruction supplies sharpness for arbitrary arrays. The separate progression with minimum n and the Dusart comparison are written deductions.",
+      "uses": [
+        "elementary",
+        "array-count",
+        "order-six",
+        "small-order",
+        "second-factor"
+      ]
+    },
+    "coherent": {
+      "title": "Uniform cut spectra and tree prices of coherent arrays",
+      "kind": "partial",
+      "scope": "The exact spectra and coherent costs are written. The comparison with the counting lower bound uses the separate sharp alphabet theorem in the arrays paper.",
+      "uses": [
+        "array-sharp",
+        "elementary",
+        "order-six",
+        "tree-rank",
+        "information-windows"
+      ]
+    },
+    "finite-modulus": {
+      "title": "A sufficient modulus for the integral optimum at a fixed denominator",
+      "kind": "written",
+      "scope": "The determinant test uses only the largest R+1 areas. The two-by-two example also has a complete residue enumeration.",
+      "uses": [
+        "divisibility"
+      ]
+    },
+    "normalize": {
+      "title": "Algebraically independent coordinates after division by one of them",
+      "kind": "lean",
+      "scope": "Clear powers of a common denominator and drop its coordinate. Polynomial relations in derived observables then reduce to polynomial substitution.",
+      "formal": [
+        "Extensions.Entropy.normalize",
+        "Extensions.Entropy.relation_test"
+      ]
+    },
+    "transform": {
+      "title": "Triangular change of variables and coordinate powers",
+      "kind": "lean",
+      "scope": "An explicit polynomial inverse gives the affine step. Positive integral powers preserve independence.",
+      "formal": [
+        "Extensions.Entropy.reparametrize",
+        "Extensions.Entropy.power_coordinate",
+        "Extensions.Entropy.affine_power"
+      ]
+    },
+    "sixth": {
+      "title": "Entropy and information variance of a Bernoulli law with parameter one sixth",
+      "kind": "lean",
+      "scope": "Exact real formulas in bits, followed by algebraic independence assuming independence of the logarithms of two, three and five.",
+      "formal": [
+        "Extensions.Entropy.one_sixth",
+        "Extensions.Entropy.entropy_variance_independent"
+      ]
+    },
+    "prime-logs": {
+      "title": "The two Bernoulli observables from the prime-logarithm family",
+      "kind": "lean",
+      "scope": "This portable theorem takes the imported statement as a hypothesis. The additional source build is tracked separately.",
+      "formal": [
+        "Extensions.Entropy.of_prime_logs"
+      ]
+    },
+    "valuations": {
+      "title": "Prime exponents and two ratios in bits",
+      "kind": "lean",
+      "scope": "Nonzero determinant on two odd prime columns gives independence for the two log ratios and then the information pair, assuming prime-logarithm independence.",
+      "formal": [
+        "Extensions.Entropy.rank_two",
+        "Extensions.Entropy.coin_of_minor"
+      ]
+    },
+    "coins": {
+      "title": "Full rational-coin dichotomy",
+      "kind": "lean",
+      "scope": "For reduced u and v with 0 < u at most v, the pair at u/(u+v) is independent exactly outside the exceptional families. This implication uses the prime-logarithm input. The two exceptional relations need no external input.",
+      "formal": [
+        "Extensions.Entropy.ordinary_coin",
+        "Extensions.Entropy.power_relations",
+        "Extensions.Entropy.coin_classification"
+      ]
+    },
+    "reciprocal": {
+      "title": "Reciprocal-integer Z-channels",
+      "kind": "lean",
+      "scope": "For k at least two the input weight is interior and the three-cell moments have the stated values. Their independence uses the prime-logarithm input.",
+      "formal": [
+        "Extensions.Entropy.zWeight_valid",
+        "Extensions.Entropy.zFormula",
+        "Extensions.Entropy.reciprocal_z"
+      ]
+    },
+    "z-optimum": {
+      "title": "Unique input optimizer and capacity of a one-sided channel",
+      "kind": "lean",
+      "scope": "For a reciprocal success probability, the capacity is the supremum of the actual three-cell information mean. The explicit input uniquely attains it. Independence of the capacity and the variance uses the prime-logarithm premise.",
+      "formal": [
+        "Extensions.Entropy.z_dominates",
+        "Extensions.Entropy.z_balanced",
+        "Extensions.Entropy.z_maximizer",
+        "Extensions.Entropy.z_capacity_eq",
+        "Extensions.Entropy.optimal_z"
+      ]
+    },
+    "matrix-z": {
+      "title": "Optimizing over the entire input probability simplex",
+      "kind": "lean",
+      "scope": "The stochastic matrix gives the three-cell formulas for mutual information and joint variance. For reciprocal success probabilities the optimizing input distribution is unique, and after base conversion the pair is algebraically independent under the stated prime-family assumption.",
+      "formal": [
+        "Extensions.Binary.input_prob",
+        "Extensions.Binary.channel_prob",
+        "Extensions.Binary.input_unique",
+        "Extensions.Binary.cells",
+        "Extensions.Binary.optimized",
+        "Extensions.Binary.capacity_variance"
+      ]
+    },
+    "binary-laws": {
+      "title": "Degree of each exceptional family and the binary symmetric channel application",
+      "kind": "written",
+      "scope": "The degree-one cases use Gelfond-Schneider. The channel argument identifies capacity and dispersion by an affine transformation of the coin observables.",
+      "uses": [
+        "coins"
+      ]
+    },
+    "zchannel": {
+      "title": "Complete case split for algebraic Z-channel parameters",
+      "kind": "conditional",
+      "scope": "The general rational case uses logarithm independence for algebraic arguments. The irrational algebraic case uses the stated Schanuel bound. The input optimization is written."
+    },
+    "zfamily": {
+      "title": "Joint independence of the prime-indexed Z-channel triples",
+      "kind": "conditional",
+      "uses": [
+        "zchannel"
+      ],
+      "scope": "An application of the full Schanuel bound, outside the prime-logarithm-only build."
+    },
+    "kl-square": {
+      "title": "A scalar bound for information moments",
+      "kind": "lean",
+      "scope": "Nonnegativity of the relative entropy integrand and two bounds on the squared logarithm weighted by its likelihood ratio, including zero.",
+      "formal": [
+        "Extensions.Dispersion.phi_nonneg",
+        "Extensions.Dispersion.likelihood_square",
+        "Extensions.Dispersion.scalar_tangent"
+      ]
+    },
+    "kl-dimension": {
+      "title": "A finite bound for a balanced channel",
+      "kind": "lean",
+      "scope": "For stochastic rows at common divergence C from their positive output law with d letters, the variance is at most C times (2 + log(1 + d) - C).",
+      "formal": [
+        "Extensions.Dispersion.tilted_moment",
+        "Extensions.Dispersion.channel_bound"
+      ]
+    },
+    "input-tilt": {
+      "title": "The smaller alphabet in the second moment bound",
+      "kind": "lean",
+      "scope": "For balanced rows the tilted first moment and variance bounds use the smaller alphabet.",
+      "formal": [
+        "Extensions.Dispersion.input_moment",
+        "Extensions.Dispersion.smaller_alphabet"
+      ]
+    },
+    "optimal-fraction": {
+      "title": "The optimal signal fraction",
+      "kind": "lean",
+      "scope": "Existence of a critical point in the stated interval and its global optimality over the open unit interval.",
+      "formal": [
+        "Extensions.Dispersion.optimal_signal",
+        "Extensions.Dispersion.critical_exists"
+      ]
+    },
+    "kl-bucket": {
+      "title": "Optimization over the retained moment",
+      "kind": "lean",
+      "scope": "A scalar entropy inequality bounds the moment term, including vanishing mass.",
+      "formal": [
+        "Extensions.Dispersion.bucket_bound"
+      ]
+    },
+    "classical-dispersion": {
+      "title": "The sharp classical correction and the capacity fraction curve",
+      "kind": "written",
+      "scope": "The argument uses a likelihood threshold, mean-preserving replacement and a matching symmetric signal with erasures.",
+      "uses": [
+        "kl-square",
+        "optimal-fraction",
+        "kl-bucket"
+      ]
+    },
+    "dispersion-gap": {
+      "title": "Spread between optimal inputs and exactly zero variance",
+      "kind": "written",
+      "scope": "The spread has the same fixed-capacity asymptotics. A zero value at an optimal input requires the exponential of capacity to be rational and is achievable for every such capacity.",
+      "uses": [
+        "classical-dispersion",
+        "net-correction"
+      ]
+    },
+    "quantum-dispersion": {
+      "title": "Fixed-capacity extrema for pure and mixed quantum outputs",
+      "kind": "written",
+      "scope": "Written proof for the relative entropy variance of capacity-achieving finite ensembles. Includes spectral truncation, a projection estimate and matching constructions.",
+      "uses": [
+        "kl-square",
+        "optimal-fraction",
+        "kl-bucket"
+      ]
+    },
+    "joint-dispersion": {
+      "title": "Extremal variance for unrestricted classical joint laws",
+      "kind": "written",
+      "scope": "The mutual information is prescribed. Both marginal likelihood costs are included.",
+      "uses": [
+        "optimal-fraction",
+        "kl-bucket",
+        "kl-square"
+      ]
+    },
+    "smith-lift": {
+      "title": "Rank of a congruence class and the first attainable loss",
+      "kind": "written",
+      "scope": "An application of Smith normal form gives an exact finite search for integer targets. For identity matrices the lower loss is attained precisely under the stated divisibility and rank conditions."
+    },
+    "sharp-modulus": {
+      "title": "Sharp modulus threshold for all rectangle sizes",
+      "kind": "partial",
+      "scope": "A cutoff depending only on the rank budget and denominator suffices for arbitrary disjoint blocks and is sharp for every identity order above the rank. Divisibility and the last scalar implication are formal. The spectral conversion, sampling and attaining sequence are written.",
+      "uses": [
+        "rank-cutoff",
+        "divisibility",
+        "fractional-bound"
+      ]
+    },
+    "tree-third": {
+      "title": "The bounded third-order remainder under commuting marginals",
+      "kind": "written",
+      "scope": "It suffices that the marginal outside some root commutes with each subtree marginal. The single-shot commuting bound, re-rooting and sharp asymptotic formula are written.",
+      "uses": [
+        "tree-rank",
+        "tree-rate"
+      ]
+    },
+    "ghz-exponent": {
+      "title": "An exact exponent with public flags",
+      "kind": "written",
+      "uses": [
+        "ghz"
+      ],
+      "scope": "A coherent type bound for independent uses, conditionally independent pure links, and a minimax expression for exponential decay of optimal average squared fidelity."
+    },
+    "ghz-window": {
+      "title": "The critical window and moderate deviations",
+      "kind": "written",
+      "uses": [
+        "ghz-exponent"
+      ],
+      "scope": "Active Gaussian minimum, sharp endpoint bounds at atoms and the local expansion of the strong-converse exponent. A zero minimum variance gives a finite upper bound."
+    },
+    "ghz-loss": {
+      "title": "The infidelity exponent for flagged Bell supplies",
+      "kind": "written",
+      "uses": [
+        "ghz"
+      ],
+      "scope": "Publicly known finite integer capacities and a rounded-down target rate. Allows dependence among links within each use."
+    },
+    "joint-log": {
+      "title": "Joint valuation rank for coins and reciprocal channels",
+      "kind": "conditional",
+      "scope": "Written proof using independence of prime logarithms. A common parameter gives an explicit relation and an infinite family with degree three per parameter. A separate mixed example gives an explicit polynomial relation for the coin 1/31 and the channel 1/3."
+    },
+    "net-correction": {
+      "title": "The exact next coefficient at fixed classical capacity",
+      "kind": "written",
+      "scope": "A column entropy argument and a row loss bound recover the sharp inverse-logarithmic term uniformly at every positive capacity up to the transition. A second expansion treats all higher fixed fractions less than one.",
+      "uses": [
+        "classical-dispersion",
+        "kl-square",
+        "optimal-fraction"
+      ]
+    },
+    "matrix-envelope": {
+      "title": "Sharp arithmetic lower envelope for identity targets at every nontrivial rank",
+      "kind": "written",
+      "scope": "An integer determinant multiplier gives the finite bound. Banded matrices and rational shears attain it along coprime sequences approaching every positive scale. This is an existence result for sequences.",
+      "uses": [
+        "smith-lift"
+      ]
+    },
+    "completion-applications": {
+      "title": "An infinite family with minimum alphabet n+1",
+      "kind": "partial",
+      "scope": "Exclusion, one-column completion and exact minima at 22 and 70 are formal. The progression, two-column completion and order-20 equivalence are written.",
+      "uses": [
+        "two-orders",
+        "completion",
+        "array-count"
+      ]
+    },
+    "cuts": {
+      "title": "Directed cuts for prescribed counts and extremal demands",
+      "kind": "written",
+      "scope": "An explicit closure network uses at most n−1 minimum cuts for a prescribed pair. A strictly decreasing penalty gives quadratic cut counts for the interval and the largest demand."
+    },
+    "ghz-moderate": {
+      "kind": "written",
+      "title": "Moderate deviations on both sides of capacity",
+      "scope": "For every vanishing gap with diverging square-root-scaled gap, the upper tail uses the minimum variance over the active hull and the lower tail the maximum over single active partitions. Includes singular covariances and zero variances.",
+      "uses": [
+        "ghz-window"
+      ]
+    },
+    "tree-product": {
+      "title": "An exact product at articulation vertices",
+      "kind": "written",
+      "uses": [
+        "tree-third",
+        "tree-rank"
+      ],
+      "scope": "Product targets with separate registers on edge-disjoint connected pieces factor at every fixed budget. The logarithmic term follows when each piece has an admissible rooting."
+    },
+    "tree-anti": {
+      "title": "Two partial layers for negatively correlated labels",
+      "kind": "written",
+      "uses": [
+        "tree-labels",
+        "symmetry"
+      ],
+      "scope": "An exchange criterion reduces a rectangle problem to choosing two layers in the disjointness graph. A spectral bound gives exact half-fidelity costs by rational computation for 256, 1024 and 4096 copies."
+    },
+    "array-density": {
+      "title": "Lower densities of failures of the counting bound",
+      "kind": "written",
+      "scope": "An elementary sieve gives lower densities of at least one half for a gap of one or more symbols and one quarter for a gap of two or more.",
+      "uses": [
+        "array-sharp",
+        "completion"
+      ]
+    },
+    "baker": {
+      "kind": "written",
+      "title": "Classical independence statements without the recent inputs",
+      "scope": "For nonfair rational coins the entropy squared divided by variance is transcendental. The variance criterion and affine independence results use Gelfond–Schneider and Baker."
+    },
+    "chains": {
+      "title": "Sparse errors with exact finite prices",
+      "kind": "written",
+      "scope": "An integer determinant and minor bound gives exact losses for chains of unit errors, including the 3 by 3 instance with rank two, denominator four and modulus eight.",
+      "uses": [
+        "smith-lift"
+      ]
+    },
+    "limits": {
+      "title": "All limiting matrices at every rank transition",
+      "kind": "written",
+      "scope": "Using Eskin and Oh’s equidistribution theorem. For fixed dimensions, every sequence at a critical scale has a limit set described by rank and a grid on the maximal minors. Between critical scales only the rank bound remains. Includes all real targets and noncoprime sequences.",
+      "uses": [
+        "smith-lift"
+      ]
+    },
+    "levels": {
+      "title": "Successive identity losses and weighted bounds",
+      "kind": "partial",
+      "scope": "The limiting cost is the sum of an ordinary rank loss and the critical arithmetic envelope. A weighted finite lower bound retaining all possible eigenvalue counts converges to the same value for identity targets.",
+      "uses": [
+        "matrix-envelope",
+        "limits",
+        "weighted"
+      ]
+    },
+    "finite-remainder": {
+      "title": "Explicit remainder with the sharp leading correction",
+      "kind": "written",
+      "scope": "An explicit bound at L+κ ≥ 19 gives the coefficient 4(1−a*) and an upper remainder at most 10/(L+κ−8)² using the shifted denominator. It applies for all positive capacities.",
+      "uses": [
+        "net-correction",
+        "input-tilt",
+        "clip"
+      ]
+    },
+    "center": {
+      "title": "Mutual information against a reference output",
+      "kind": "lean",
+      "scope": "The change of output identity, strict relative entropy and the capacity and maximizing condition when all rows have equal divergence.",
+      "formal": [
+        "Extensions.Laws.out_prob",
+        "Extensions.Laws.center",
+        "Extensions.Laws.strict_kl",
+        "Extensions.Laws.balanced_capacity"
+      ]
+    },
+    "common-alphabet": {
+      "title": "Finite realization of rational likelihood laws",
+      "kind": "lean",
+      "scope": "The reciprocal condition gives integral frequencies for all rows on a single alphabet. Each row represents the required ratio law against a uniform reference.",
+      "formal": [
+        "Extensions.Laws.Law.counts",
+        "Extensions.Laws.Law.one_alphabet",
+        "Extensions.Laws.Law.Carries.prob"
+      ]
+    },
+    "likelihood": {
+      "title": "Prescribing optimal likelihood laws",
+      "kind": "lean",
+      "scope": "A channel of cyclic shifts has the given capacity in nats. Every mixture of the stated ratio laws has an optimizing input and every optimizer gives such a mixture.",
+      "formal": [
+        "Extensions.Laws.Law.prior_prob",
+        "Extensions.Laws.Law.uniform_output",
+        "Extensions.Laws.Law.mixed_prior",
+        "Extensions.Laws.Law.mixed_prob",
+        "Extensions.Laws.Law.mixture",
+        "Extensions.Laws.Law.all_laws",
+        "Extensions.Laws.Law.realization"
+      ]
+    },
+    "moments": {
+      "title": "Centered moments with rational frequencies",
+      "kind": "lean",
+      "scope": "A family of paired atoms realizes prescribed sums of weighted log squares with a common capacity and the necessary reciprocal budget.",
+      "formal": [
+        "Extensions.Prescribe.law_moments",
+        "Extensions.Prescribe.prescribe"
+      ]
+    },
+    "interval": {
+      "title": "Exact interval at prescribed rational exponential capacity",
+      "kind": "lean",
+      "scope": "A single finite rational channel has exactly the prescribed interval of optimal information variances in nats squared. Zero transition entries are allowed.",
+      "formal": [
+        "Extensions.Prescribe.prescribe_channel",
+        "Extensions.Prescribe.prescribe_interval"
+      ]
+    },
+    "positive": {
+      "title": "Strictly positive interval construction",
+      "kind": "lean",
+      "scope": "Positive lower endpoints can be realized without a single zero transition probability. Conversely, positive entries and positive capacity rule out zero variance even over the reals.",
+      "formal": [
+        "Extensions.Prescribe.full_row",
+        "Extensions.Prescribe.positive_interval",
+        "Extensions.Prescribe.zero_impossible"
+      ]
+    },
+    "fiber": {
+      "title": "Replacing extreme inputs by rational ones",
+      "kind": "lean",
+      "scope": "A rational linear projection preserves signs on finitely many positive coordinates. Inside a rational output fiber, extrapolation preserves the variance at an extreme optimizer.",
+      "formal": [
+        "Extensions.Endpoints.positive_projection",
+        "Extensions.Endpoints.rational_input",
+        "Extensions.Endpoints.information_le",
+        "Extensions.Endpoints.stationary",
+        "Extensions.Endpoints.necessary"
+      ]
+    },
+    "interval-iff": {
+      "title": "Complete variance interval classification",
+      "kind": "lean",
+      "scope": "For each rational B greater than one and ordered pair of real endpoints, existence of a rational matrix at capacity ln B with common positive rational output and exactly that interval is equivalent to membership of both endpoints in the log-square cone. Requiring a positive matrix adds exactly a positive lower endpoint.",
+      "formal": [
+        "Extensions.Endpoints.classification"
+      ]
+    },
+    "all-polytopes": {
+      "title": "Converse on rational channels with rational optimal output",
+      "kind": "partial",
+      "scope": "The construction and mixture formula are formal. The description of the entire likelihood polytope via active vertices is written separately from the formal variance theorem.",
+      "uses": [
+        "likelihood",
+        "interval"
+      ]
+    },
+    "width": {
+      "title": "Dimension needed for a wide interval of variances",
+      "kind": "partial",
+      "scope": "The explicit bin construction and the two-sided order estimate are written. The converse uses the formal bound in terms of the smaller alphabet.",
+      "uses": [
+        "input-tilt",
+        "center"
+      ]
+    },
+    "comparison-laws": {
+      "title": "Exact arithmetic of optimal variances",
+      "kind": "conditional",
+      "scope": "The Gram representation and algebraicity of the optimal output for rational matrices are written. Uniqueness and the proposed decision procedure use the two external logarithm statements specified in the text."
+    },
+    "golden": {
+      "title": "A rational channel with an irrational optimal output",
+      "kind": "lean",
+      "scope": "The explicit nine-input rational matrix has capacity ln 3, a unique optimizer, an irrational output entry and exact joint variance 2 √5 times the square of the natural log of the golden ratio.",
+      "formal": [
+        "Extensions.Fields.golden_channel",
+        "Extensions.Fields.golden_variance"
+      ]
+    },
+    "laurent": {
+      "title": "Positive rational Laurent interpolation",
+      "kind": "written",
+      "scope": "In any number field embedded in the reals a generator realizes each positive target and arbitrary Euler derivative, with strictly positive rational coefficients on a support of size twice the degree."
+    },
+    "real-fields": {
+      "title": "Classifying capacities and prescribing optimal fields",
+      "kind": "written",
+      "scope": "For B greater than one the field K of the output can be prescribed exactly if and only if a positive integer power of B lies in K. The construction permits strict positivity, a unique full-support optimizer and an arbitrary list of positive K-valued output entries of sum less than one.",
+      "uses": [
+        "laurent",
+        "center"
+      ]
+    },
+    "variance-field": {
+      "title": "Detecting irrational outputs by extremal variance",
+      "kind": "conditional",
+      "scope": "Under the specified logarithm independence statement and at rational exponentiated capacity, extremal variance membership in the rational log-square cone detects rational outputs. Distinct quadratic fields give independent variances at fixed capacity.",
+      "uses": [
+        "real-fields"
+      ]
+    },
+    "clip": {
+      "title": "Clipped logarithm bound",
+      "kind": "lean",
+      "scope": "A scalar logarithm inequality on the unit interval used in the explicit finite remainder.",
+      "formal": [
+        "Extensions.Dispersion.clipped_log"
+      ]
+    },
+    "positive-floor": {
+      "title": "Sharp variance floor for bounded likelihood losses",
+      "kind": "written",
+      "scope": "Inverting the two-point exponential moment bound gives the sharp infimum at rational exponentiated capacity among positive rational channels with rational optimal output, together with the arithmetic condition for attainment.",
+      "uses": [
+        "all-polytopes"
+      ]
+    },
+    "divisibility": {
+      "title": "Divisibility of minors and characteristic coefficients",
+      "kind": "lean",
+      "scope": "An integer matrix of real rank at most R plus any integral multiple of N has every minor of order s and the corresponding characteristic coefficient divisible by N to the power s minus R, truncated at zero.",
+      "formal": [
+        "Extensions.Minors.minor",
+        "Extensions.Minors.coefficient"
+      ]
+    },
+    "rank-cutoff": {
+      "title": "Spectral step of the uniform threshold",
+      "kind": "lean",
+      "scope": "The product bound in logarithmic form and the triangularization inequality imply the stated gain bound at the explicit threshold for every number of nonzero eigenvalues.",
+      "formal": [
+        "Extensions.Windows.threshold"
+      ]
+    },
+    "order-two": {
+      "title": "Uniform rate for identity matrices of order two",
+      "kind": "written",
+      "scope": "A unit entry and a difference of squares give an error within 50/a of the arithmetic envelope for every denominator and modulus.",
+      "uses": [
+        "matrix-envelope",
+        "smith-lift"
+      ]
+    },
+    "array-worst": {
+      "title": "Five plane orders control the second worst overhead",
+      "kind": "written",
+      "scope": "The four-case formula uses the computer-assisted order ten nonexistence result, Bruck’s deficiency-three theorem, Dusart’s prime estimate and an explicit finite sieve. No plane existence claim at the remaining orders is made.",
+      "uses": [
+        "array-gap",
+        "array-sharp",
+        "completion-applications"
+      ]
+    },
+    "array-gap": {
+      "title": "Skipping two orders on a set of density one quarter",
+      "kind": "written",
+      "scope": "One- and two-column completion exclude the two intermediate alphabets in a positive-density family. The final alternative uses a prime power if available.",
+      "uses": [
+        "array-density",
+        "completion-applications"
+      ]
+    },
+    "shared-loss": {
+      "title": "Cancellation of a common off-support loss",
+      "kind": "lean",
+      "scope": "The finite intersection bound cancels a single loss when the tail estimates have total error allowance at most that loss.",
+      "formal": [
+        "Extensions.Windows.shared_loss"
+      ]
+    },
+    "rank-one-support": {
+      "title": "The exact integral rank-one score",
+      "kind": "written",
+      "scope": "A modular reduction and leaf induction identify the score with the best mismatch cost of a Cartesian product at all integral moduli."
+    },
+    "noncommuting": {
+      "title": "A four-site noncommuting example",
+      "kind": "written",
+      "scope": "A 20-word path fails the root commutation condition at every root. Its three nonflat cuts give the logarithmic correction in the rectangle class.",
+      "uses": [
+        "information-windows"
+      ]
+    },
+    "partition-tools": {
+      "title": "Refining and combining partitions",
+      "scope": "Nonempty block intersections form a partition without collisions. These finite lemmas also control scores when splitting and merging blocks and selecting an optimizer.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Partition.subgood",
+        "Extensions.Partition.replace_parts",
+        "Extensions.Partition.union_gain",
+        "Extensions.Partition.in_region",
+        "Extensions.Partition.single_region",
+        "Extensions.Partition.inside",
+        "Extensions.Partition.subregion",
+        "Extensions.Partition.cap_merge",
+        "Extensions.Partition.good_disjoint",
+        "Extensions.Partition.split_parts",
+        "Extensions.Partition.single_good",
+        "Extensions.Partition.exists_best",
+        "Extensions.Partition.optimum_sub",
+        "Extensions.Partition.merge_resource"
+      ]
+    },
+    "two-profile": {
+      "title": "One integer profile for all marked tests",
+      "scope": "A single optimal terminal partition supplies the two peaks. Under the two ordinary tests their sum is bounded, their scores restrict to subdomains, and the explicit integer type counts pass the connected and disconnected tests simultaneously.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Twin.certificate",
+        "Extensions.Twin.whole_profile",
+        "Extensions.Twin.compatible",
+        "Extensions.Twin.restrict_bonus",
+        "Extensions.Twin.peak_exists"
+      ]
+    },
+    "two-round": {
+      "title": "Rounding the component inequalities",
+      "scope": "Rounds the second-helper count and second-only count with demand and first count fixed. The real and integer projections agree on integer points. This formal result assumes the two inequalities on the component increments.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.TwoHelpers.interval",
+        "Extensions.TwoHelpers.fixed",
+        "Extensions.TwoHelpers.projected",
+        "Extensions.TwoHelpers.round"
+      ]
+    },
+    "duo": {
+      "title": "Two optional vertices, from port lists to disjoint trees",
+      "scope": "The ordinary partition tests are equivalent to existence of four nonnegative type counts of total k and disjoint trees. Each resource offers at most one pair across all slots, including resources with only the two optional ports. Trees are minimal connected selections.",
+      "kind": "lean",
+      "formal": [
+        "Extensions.Duo.Stock.tree_packing",
+        "Extensions.Duo.Stock.obtain_pack",
+        "Extensions.Duo.Stock.ordinary_of_pack"
+      ]
+    },
+    "two-plan": {
+      "title": "The projected relaxation for two helpers",
+      "kind": "lean",
+      "scope": "For every natural demand and pair of appearance counts, explicit root-orientation feasibility is equivalent to an actual resource-disjoint minimal connected tree profile with four natural type counts. With only the demand and first count fixed to naturals, a real feasible second count is equivalent to an integer second count realized by such a packing. The converse constructs 0/1 root flows from minimal connected selections and derives shared capacities from resource injectivity. This concerns the finite indexed unit-resource model; it does not assert integrality of the full allocation polytope or the nonleaf refinement.",
+      "formal": [
+        "Extensions.Choice.Graph.count_empty",
+        "Extensions.Choice.Graph.nodes_le_count_add_card",
+        "Extensions.Choice.Graph.connected_card_lower",
+        "Extensions.Choice.Graph.card_of_minimal",
+        "Extensions.Choice.Graph.rootFlow_of_minimal",
+        "Extensions.Duo.Stock.rootAllocation_of_slots",
+        "Extensions.Duo.Stock.Trees.rootAllocation",
+        "Extensions.Duo.Stock.orientation_iff_packing",
+        "Extensions.Duo.Stock.orientation_one_count_iff"
+      ]
+    },
+    "nonleaf": {
+      "title": "Exact counts with helper leaves excluded",
+      "kind": "written",
+      "scope": "The lower endpoint is unchanged and the two extra upper tests are sufficient by a spoke exchange argument for arbitrary port sets.",
+      "uses": [
+        "port-packing"
+      ]
+    },
+    "three-gap": {
+      "title": "Three helpers can separate partition and fractional packing values",
+      "kind": "written",
+      "scope": "A four-terminal example has ordinary value two and fractional tree value nine fifths, as in the earlier secret-key literature."
+    },
+    "two-edge": {
+      "title": "Partitions give the exact integral yield with up to two helpers",
+      "kind": "partial",
+      "scope": "The translation from an ordinary multigraph to its two-port inventory is written. The packing equivalence for arbitrary resource lists is checked in Lean.",
+      "uses": [
+        "duo"
+      ]
+    },
+    "coding-example": {
+      "title": "Two GHZ bits and two key bits with three helpers",
+      "kind": "written",
+      "scope": "The combination network attains the cut value by coding in both models, although its fractional packing falls short.",
+      "uses": [
+        "three-gap"
+      ]
+    },
+    "bell-triangle": {
+      "title": "Bell triangle and four-bit decoding",
+      "kind": "lean",
+      "scope": "Exact real coefficients with a common normalization removed, all three label maps, phase correction and ciphertext bijection. The delivered registers and ideal teleportation are assumed.",
+      "formal": [
+        "Extensions.Circuit.interference",
+        "Extensions.Circuit.measured",
+        "Extensions.Circuit.recover",
+        "Extensions.Circuit.four_ghz",
+        "Extensions.Circuit.ciphertext"
+      ]
+    },
+    "plane": {
+      "title": "Orthogonal lift of a relation plane",
+      "kind": "lean",
+      "scope": "For an alternating form over a field with a symplectic two-vector kernel basis and one section, Lean constructs a common section whose pulled-back form differs from every other section by one explicit wedge. The flag realization is a written proof.",
+      "formal": [
+        "Extensions.Face.common_center",
+        "Extensions.Face.difference",
+        "Extensions.Face.orthogonal",
+        "Extensions.Face.same_lift",
+        "Extensions.Face.retract_apply",
+        "Extensions.Face.right_inverse",
+        "Extensions.Face.kill_plane"
+      ]
+    },
+    "mesh": {
+      "title": "Rounding and inventory identities",
+      "kind": "lean",
+      "scope": "Integer parameter bounds, center moment, three per-level probabilities, strict comparison, flow bounds and the arithmetic linking total grid load to the attained ratio. This does not formalize the geometric partition sampler.",
+      "formal": [
+        "Extensions.Mesh.parameters",
+        "Extensions.Mesh.center_mean",
+        "Extensions.Mesh.tail_bounds",
+        "Extensions.Mesh.step_weights",
+        "Extensions.Mesh.strict",
+        "Extensions.Mesh.marginal_bounds",
+        "Extensions.Mesh.exact_load",
+        "Extensions.Mesh.sharp_identity"
+      ]
+    },
+    "lift": {
+      "title": "Preservation under local Pauli updates",
+      "kind": "lean",
+      "scope": "For a supplied branch of signless stabilizer updates and inverse Clifford maps, there is a linear map back into the initial subspace preserving all local pairings. Physical ancillas, signs and projectors are treated in the text.",
+      "formal": [
+        "Extensions.Lift.project",
+        "Extensions.Lift.local_zero",
+        "Extensions.Lift.pairing",
+        "Extensions.Lift.pullback"
+      ]
+    },
+    "shorten": {
+      "title": "Shortening a GHZ check space",
+      "kind": "lean",
+      "scope": "For a list of linear constraints, one loses at most one dimension of the common-label register per equation while preserving every slot pairing. This works over any field.",
+      "formal": [
+        "Extensions.Shorten.compress"
+      ]
+    },
+    "cross-rank": {
+      "title": "Restriction loss and overlapping corrections",
+      "kind": "lean",
+      "scope": "Lean checks self-duality from isotropy and dimension, the partial radical via a projection, vanishing on a single surjective port, rank loss, a joint dimension charge and the resource arithmetic. The construction of the physical spaces and their full application to each cut are written.",
+      "formal": [
+        "Extensions.Crossing.selfdual",
+        "Extensions.Crossing.radical",
+        "Extensions.Crossing.single_port",
+        "Extensions.Crossing.rank_loss",
+        "Extensions.Crossing.combined",
+        "Extensions.Crossing.obstruction",
+        "Extensions.Crossing.split_use",
+        "Extensions.Crossing.mixed"
+      ]
+    },
+    "port-effect": {
+      "title": "Two bounds on a coherent sum",
+      "kind": "lean",
+      "scope": "Schmidt-weight inequality, complex amplitudes and summation over mixtures. The physical partitions and operator reduction are written arguments.",
+      "formal": [
+        "Extensions.Advantage.schmidt",
+        "Extensions.Advantage.coherent_response",
+        "Extensions.Advantage.mixture"
+      ]
+    },
+    "price-ratio": {
+      "title": "Matching coordinates and rigidity",
+      "kind": "lean",
+      "scope": "The forward and inverse identities are proved over commutative rings. The ratio inequality and equality case follow from the listed real slacks. Allocation of direct edges on two integer lists is checked separately.",
+      "formal": [
+        "Extensions.Gap.reconstruction",
+        "Extensions.Gap.uniqueness",
+        "Extensions.Gap.ratio",
+        "Extensions.Gap.rigid",
+        "Extensions.Gap.direct_edges"
+      ]
+    },
+    "public-path": {
+      "title": "Overlap and transcript sums",
+      "kind": "lean",
+      "scope": "Finite inequalities given local weights and the pointwise bound, including the two-occurrence discussion tree.",
+      "formal": [
+        "Extensions.Advantage.message",
+        "Extensions.Advantage.sum_power",
+        "Extensions.Advantage.causal_sum",
+        "Extensions.Advantage.partition",
+        "Extensions.Advantage.six_sets",
+        "Extensions.Advantage.low_rank_mass"
+      ]
+    },
+    "ray-descent": {
+      "title": "Integer decomposition from a face certificate",
+      "kind": "lean",
+      "scope": "General implication for nonnegative height matrices with closure and a finite certificate. The six-site enumeration is separate.",
+      "formal": [
+        "Extensions.Descent.integer_decomposition"
+      ]
+    },
+    "separate-effects": {
+      "kind": "written",
+      "title": "Separate-link strong converse on arbitrary networks",
+      "scope": "For separable final effects over incident links, a weighted product inequality gives the classical key rate. A direct linear construction gives achievability."
+    },
+    "four-bit": {
+      "kind": "partial",
+      "title": "Four key or GHZ bits against a classical rate of fifteen quarters",
+      "scope": "The measurement-first construction and entropy converse are mathematical arguments. Ideal links, trusted helpers and secrecy from an external listener are essential.",
+      "uses": [
+        "bell-triangle",
+        "separate-effects",
+        "public-path"
+      ]
+    },
+    "six-sites": {
+      "kind": "partial",
+      "title": "Analytic capacities and the sharp ratio through six sites",
+      "scope": "The rate proof uses the weighted key formula, simplex analysis, explicit matching coordinates, the two-helper companion and the physical conversion arguments. No ray enumeration is needed for rates.",
+      "uses": [
+        "public-path",
+        "bell-triangle",
+        "port-effect",
+        "duo",
+        "four-bit",
+        "price-ratio",
+        "triple-lp",
+        "coherent-secret"
+      ]
+    },
+    "internal-price": {
+      "kind": "partial",
+      "title": "Optimal measurement and internal entanglement costs",
+      "scope": "The general two-partition inequality, optimal key budgets at a minimizing split and the symmetric three-cluster GHZ rate also use written proofs. Whole key yields without a deficit use the integer calculation.",
+      "uses": [
+        "port-effect",
+        "six-sites",
+        "public-path",
+        "whole-six"
+      ]
+    },
+    "pure-network": {
+      "kind": "written",
+      "title": "Pure-link extension and measurement timing",
+      "scope": "All joint and separate key rates through six sites extend by type projection and typical compression. The key construction measures before discussion. No exact integer formula for nonflat links is claimed.",
+      "uses": [
+        "separate-effects",
+        "six-sites"
+      ]
+    },
+    "triple-lp": {
+      "kind": "written",
+      "title": "Three-terminal capacity with arbitrarily many helpers",
+      "scope": "Uncrossing identifies the classical rate with the minimum of the two-block cut and half the simplex relaxation. This identity is independent of the quantum construction. The separate-link argument and helper erasure give the two quantum comparisons.",
+      "uses": [
+        "separate-effects",
+        "pure-helpers"
+      ]
+    },
+    "coherent-secret": {
+      "kind": "written",
+      "title": "Coherent conversion of linear omniscience",
+      "scope": "On arbitrary Bell graphs the classically achieved linear secret-key rate can be converted to GHZ entanglement by coherent linear maps, classical messages and phase correction.",
+      "uses": [
+        "separate-effects"
+      ]
+    },
+    "whole-six": {
+      "kind": "partial",
+      "title": "Computer-assisted integer packing through six sites",
+      "scope": "The remaining whole-bit claim uses exact finite computation for the three-terminal three-helper case. The finite data have not been formally connected to the Lean descent hypotheses.",
+      "uses": [
+        "ray-descent",
+        "price-ratio",
+        "six-sites"
+      ]
+    },
+    "finite-rounding": {
+      "kind": "partial",
+      "title": "Strict upper bound at every finite denominator",
+      "scope": "The denominator-dependent upper bound uses a discrete ball and corner sampler. The arithmetic is formal. The sampler geometry, fractional weights and their application to capacities are written arguments.",
+      "uses": [
+        "triple-lp",
+        "mesh",
+        "public-path"
+      ]
+    },
+    "gridcode": {
+      "kind": "partial",
+      "title": "Binary Pauli protocols attaining the grid rates",
+      "scope": "The proof constructs a simultaneous symplectic pairing of all relation planes and realizes the terminal signs. The plane lemma and arithmetic are formal. The flag construction, physical reductions, wire assignment and simulator are outside Lean.",
+      "uses": [
+        "plane",
+        "mesh"
+      ]
+    },
+    "gridoptimal": {
+      "kind": "written",
+      "title": "An exact certificate for the continuous simplex optimum",
+      "scope": "Pebody's constant-sum theorem supplies the interior masses. The boundary flow proof and its connection to the continuous optimum are written arguments. A separate exact rational program checks denominators 2 through 14."
+    },
+    "sharp-three": {
+      "kind": "partial",
+      "title": "The sharp three-terminal advantage is twelve elevenths in the limit",
+      "scope": "Each lattice denominator has a matching example. The comparison for each positive-rate finite graph is strict. The all-graph supremum follows independently of the continuous simplex witness. Partial Lean support covers component statements only.",
+      "uses": [
+        "finite-rounding",
+        "gridcode",
+        "gridoptimal",
+        "plane",
+        "mesh",
+        "separate-effects"
+      ]
+    },
+    "merged": {
+      "kind": "written",
+      "title": "Pair distillation followed by separate processing",
+      "scope": "Rearranging links first into an independent ideal network by joint quantum operations cannot raise the final separate-link capacity. This does not cover retaining arbitrary side records.",
+      "uses": [
+        "public-path",
+        "separate-effects"
+      ]
+    },
+    "components-three": {
+      "kind": "partial",
+      "title": "Optimal rate with many small helper components",
+      "scope": "The reduction treats any number of helper components of size at most three for three recipients. It uses the reconstruction without combining the terminal-pair paths until after pooling.",
+      "uses": [
+        "coherent-secret",
+        "triple-lp",
+        "price-ratio",
+        "four-bit"
+      ]
+    },
+    "stab-converse": {
+      "kind": "partial",
+      "title": "Pure stabilizer conversion and optimal GHZ fidelity",
+      "scope": "A linear map preserving local commutation forms is necessary and sufficient for exact conversion under local stabilizer operations. A hyperplane argument gives the optimal finite GHZ fidelity and the cost of deleting one edge unit. The branch and shortening parts have Lean proofs.",
+      "uses": [
+        "lift",
+        "shorten",
+        "gridcode"
+      ]
+    },
+    "perfect-key": {
+      "kind": "written",
+      "title": "Heralded perfect common keys and diagonal restriction",
+      "scope": "Pure inputs, public discussion only, exact keys independent of the public record on a nonzero success event. The polynomial argument gives no quantitative success or approximate conversion."
+    },
+    "crossed": {
+      "kind": "partial",
+      "title": "Seven-site obstruction and exact stabilizer tradeoff",
+      "scope": "For b outer copies with internal capacity w the optimal whole stabilizer GHZ count is the floor of min(4b, 3b+w/2, (21b+w)/6). Perfect 4b bits for either task, even with public heralding, require w at least 3b. The unrestricted vanishing-error rates remain open here.",
+      "uses": [
+        "stab-converse",
+        "cross-rank",
+        "perfect-key"
+      ]
+    },
+    "helper-bound": {
+      "kind": "written",
+      "title": "At most six helpers cannot beat sixteen fifteenths",
+      "scope": "For three recipients a grouped zero-one determinant bound on coordinate ties gives a common denominator of at most four.",
+      "uses": [
+        "finite-rounding",
+        "four-bit"
+      ]
+    },
+    "two-components": {
+      "title": "Actual components and integer profiles for two helpers",
+      "kind": "lean",
+      "scope": "The four clique-component counts of each actual subinventory determine the rounding rows, including pure helper-pair resources. The stock proves both increment conditions. Actual resource-disjoint minimal connected tree profiles are equivalent to the integer points of these concrete component rows.",
+      "formal": [
+        "Extensions.Duo.Stock.component_count_formula",
+        "Extensions.Duo.Stock.component_row_coefficients",
+        "Extensions.Duo.Stock.component_row_test",
+        "Extensions.Duo.Stock.packing_of_component_point",
+        "Extensions.Duo.Stock.concrete_integer_projection",
+        "Extensions.Duo.Stock.slot_component_count",
+        "Extensions.Duo.Stock.packing_component_point",
+        "Extensions.Duo.Stock.concrete_component_projection",
+        "Extensions.Duo.Stock.concrete_one_count_projection"
+      ]
+    },
+    "two-orientation": {
+      "title": "Integer tree profiles from concrete root orientations",
+      "kind": "lean",
+      "scope": "Explicit nonnegative allocations on allowed indexed pairs, with endpoint flows for every root and shared resource capacities, imply the actual component bounds and produce disjoint trees at every integer demand and pair of appearance counts. A real second count can also be rounded with the first count fixed. Transport and addition preserve the explicit endpoint-flow constraints.",
+      "formal": [
+        "Extensions.Choice.RootedAllocation.internal_bound",
+        "Extensions.Choice.RootedAllocation.component_deficit",
+        "Extensions.Choice.RootedAllocation.transfer",
+        "Extensions.Choice.RootedAllocation.congr",
+        "Extensions.Choice.RootedAllocation.sum",
+        "Extensions.Duo.Stock.type_candidate_owner",
+        "Extensions.Duo.Stock.type_candidate_active",
+        "Extensions.Duo.Stock.RootAllocation.component_bound",
+        "Extensions.Duo.Stock.RootAllocation.component_point",
+        "Extensions.Duo.Stock.orientation_to_packing",
+        "Extensions.Duo.Stock.orientation_to_one_count"
+      ]
+    },
+    "filter-moments": {
+      "title": "Fourth moment and path estimates",
+      "kind": "lean",
+      "scope": "A centered fourth-moment estimate implies mass at least 1/60 on positive values. Lean also sums the clipped bounds given both path normalizations. The polynomial expansion, convex separation, Haar and complex operator arguments are written.",
+      "formal": [
+        "Extensions.Filter.moment",
+        "Extensions.Filter.depth",
+        "Extensions.Filter.branch_sum"
+      ]
+    },
+    "clip-helper": {
+      "title": "Clipping and tetrahedral estimates",
+      "kind": "lean",
+      "scope": "Lean proves the quadratic majorant, tangent identity, numerical constant and the finite clipping inequality. The POVM and conversion arguments are written.",
+      "formal": [
+        "Extensions.Erasure.upper",
+        "Extensions.Erasure.tangent",
+        "Extensions.Erasure.constant",
+        "Extensions.Erasure.clip_loss"
+      ]
+    },
+    "logarithmic-loss": {
+      "title": "An unrestricted logarithmic loss on the crossed graph",
+      "kind": "partial",
+      "scope": "For w equal to twice the number of copies, fixed positive unconditional key overlap or GHZ fidelity requires a loss of at least one half log base two of the copy count up to a constant. The operator bound uses two different flattenings, and the key argument averages random bras. The unrestricted rate is still open.",
+      "uses": [
+        "filter-moments",
+        "crossed",
+        "public-path",
+        "pure-helpers"
+      ]
+    },
+    "pure-helpers": {
+      "kind": "partial",
+      "title": "Private-key and GHZ rates coincide with trusted helpers on pure inputs",
+      "scope": "Pure inputs, public discussion, no other eavesdropper system, fixed sites and arbitrary local quantum memory. Both vanishing-error and zero-error capacities coincide between key and GHZ tasks. Finite-block losses can differ. The exact conversion uses an adaptive good-sign measurement.",
+      "uses": [
+        "clip-helper",
+        "filter-moments"
+      ]
+    },
+    "tetra": {
+      "kind": "partial",
+      "title": "A uniform full-size fidelity gap with one helper",
+      "scope": "The tetrahedral qubit example has perfect keys and a dimension-independent bound on GHZ fidelity at full size for all separable trace-preserving maps. The scalar supporting inequalities have Lean checks.",
+      "uses": [
+        "clip-helper"
+      ]
+    },
+    "assist-local": {
+      "title": "Frame identity and helper elimination",
+      "kind": "lean",
+      "scope": "Weighted signs with identity second moments. Lean checks the norm identity, the step given projected norm and residual cost bounds, and adaptive iteration. Construction of the good frame and the matrix moment estimate are written proofs.",
+      "formal": [
+        "Extensions.Assistance.frame",
+        "Extensions.Assistance.eliminate",
+        "Extensions.Assistance.iterate"
+      ]
+    },
+    "assist-project": {
+      "title": "Projection loss and return to exact success",
+      "kind": "lean",
+      "scope": "Inner product bound in a real Hilbert space, heavy-subspace comparison, and the final recovery inequality. The quantum channel and measurement constructions are written.",
+      "formal": [
+        "Extensions.Assistance.adjoint",
+        "Extensions.Assistance.heavy",
+        "Extensions.Assistance.exact_recovery"
+      ]
+    },
+    "assist-finite": {
+      "title": "Direct one-shot bounds independent of local dimensions",
+      "kind": "partial",
+      "scope": "The spectral tail argument uses a different hypothetical truncation at each cut. The helper measurement at an actual history is the same for all cuts.",
+      "uses": [
+        "assist-local",
+        "assist-project"
+      ]
+    },
+    "assist-direct": {
+      "title": "Direct exponential rates with multiple separate helpers",
+      "kind": "partial",
+      "scope": "The rate maximizes the Rényi expression separately at each cut and then takes the minimum. Includes exact heralded success, unconditional squared fidelity and the lower moderate-deviation regime. Type estimates and limiting arguments are written.",
+      "uses": [
+        "assist-finite",
+        "assist-local"
+      ]
+    },
+    "assist-joint": {
+      "title": "A real covariance at all minimizing cuts",
+      "kind": "written",
+      "scope": "The submodular equality is differentiated on a unitary curve with a separate argument for null eigenvalues. The ordered central limit and the small perturbation estimate are written."
+    },
+    "assist-window": {
+      "title": "A joint Gaussian threshold for both performance measures",
+      "kind": "partial",
+      "scope": "At every continuity point of the minimum of the cut fluctuations. At a possible atom the theorem gives one-sided inequalities. No assertion about a universal third-order correction.",
+      "uses": [
+        "assist-joint",
+        "assist-finite",
+        "assist-project"
+      ]
+    },
+    "assist-w": {
+      "title": "An arcsine probability for two independent W states",
+      "kind": "written",
+      "scope": "One W state for each of two paths with separate helpers. The numerical count concerns classical fluctuation events. It does not evaluate the finite-copy LOCC optimum.",
+      "uses": [
+        "assist-window"
+      ]
+    },
+    "assist-dual": {
+      "title": "Convex test for the strong converse fidelity exponent",
+      "kind": "partial",
+      "scope": "A finite optimization controls the best squared fidelity under LOCC up to a polylogarithmic factor in target dimension for fixed helper count. A regularized formula follows. It does not give the strong converse exponent for exact success.",
+      "uses": [
+        "assist-finite",
+        "assist-project"
+      ]
+    },
+    "assist-smooth": {
+      "title": "A restricted simultaneous smoothing bound",
+      "kind": "written",
+      "scope": "All cuts separating two fixed parties at a common threshold. Auxiliary Bell products allow thresholds shifted by a graph cut. This does not imply unrestricted simultaneous typicality.",
+      "uses": [
+        "assist-dual"
+      ]
+    }
+  }
+}

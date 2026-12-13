@@ -1,0 +1,657 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{xcolor,graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec,needspace,pict2e}
+\usepackage[unicode=true,breaklinks=true]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{accent}{HTML}{006862}
+\definecolor{secondary}{HTML}{445A70}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=navy,
+ pdfauthor={Willy Nilsson},pdftitle={Algebraic relations in binary information theory}}
+\setlength{\parskip}{3.2pt plus 0.6pt minus 0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Algebraic relations in binary information theory}
+\fancyhead[R]{\small\sffamily\color{secondary}Willy Nilsson}
+\fancyfoot[L]{\footnotesize\sffamily\color{secondary}Research note 06\quad\textbar\quad Information theory and transcendence}
+\fancyfoot[R]{\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{start}{
+\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{navy}}{\color{accent}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{navy}}{\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex minus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .5ex minus .2ex}{0.65ex}
+\newtheoremstyle{result}{7pt}{6pt}{\itshape}{}{\sffamily\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{navy}\textbf{\sffamily Abstract.}\ }{\par\endgroup\vspace{2pt}}
+\begin{document}
+\thispagestyle{start}
+{\sffamily\bfseries\small\color{accent}RESEARCH NOTE \enspace 06\hfill
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/notes/entropy.tex}{Source and verification}\par}
+\vspace{4pt}
+{\color{accent}\hrule height 1.15pt}
+\vspace{12pt}
+{\sffamily\bfseries\color{navy}\fontsize{23}{26}\selectfont\raggedright Algebraic relations in binary information theory\par}
+\vspace{4pt}
+{\sffamily\large\color{secondary}\raggedright A classification of rational coins and a family of one-sided channels\par}
+\vspace{10pt}
+{\sffamily Willy Nilsson\hfill\small\color{secondary}Independent research \enspace / \enspace December 2026\par}
+\vspace{5pt}
+{\color{rulegray}\hrule}
+\begin{abstract}
+When do the entropy and information variance of a rational coin
+satisfy a polynomial equation over the algebraic numbers?
+For a reduced probability $0<p=u/(u+v)\le1/2$, dependence occurs exactly
+when $u=1$ and either $v$ or $v+1$ is a power of two. We deduce this
+classification from independence of the prime logarithms. We also
+derive independence of capacity and dispersion for every Z-channel
+whose success probability is the reciprocal of an integer at least
+three. Lean checks the coin dichotomy and channel independence under
+a premise covering both $\pi$ and prime logarithms. It proves uniqueness
+of the maximizing input law starting from the stochastic matrix. A separate source build supplies the logarithm theorem to the
+coin and optimized channel results. The transcendence degrees and a joint
+rank formula are written arguments. A broader classification for
+algebraic parameters uses stronger hypotheses. We distinguish several
+consequences of Gelfond--Schneider and Baker that are independent of
+the recent inputs.
+\end{abstract}
+
+\Needspace{6\baselineskip}
+\section{Inputs and terminology}
+
+Write $K=\overline{\mathbb Q}\subset\mathbb C$. Algebraic independence
+means that no nonzero polynomial with coefficients in $K$ vanishes on
+the tuple. Transcendence degree is also over $K$. Write $\log$ for
+base two and $\ln$ for natural logarithms. We use two distinct external
+inputs. The coin classification and the reciprocal-integer Z-channels use only
+prime logarithms. Other rational Z-channel parameters can require
+logarithms of irrational algebraic arguments.
+\begin{description}
+\item[(L)] A rationally linearly independent list of real logarithms of
+positive algebraic numbers is algebraically independent over $K$.
+\item[(S)] If $z_1,\ldots,z_d$ are rationally linearly independent,
+the field generated by them and their exponentials has transcendence
+degree at least $d$.
+\end{description}
+We use the real specializations of the complex statements in OpenAI's
+December 2026 release \cite{logs,sch}. The formulation with $K$ in (S)
+is equivalent to the one over $\mathbb Q$, since adjoining algebraic
+numbers does not change transcendence degree. In particular (S) implies
+(L). The rest of the arguments can be read as implications with these
+inputs displayed. We use no generalized independence assumption for
+logs of arbitrary transcendental numbers.
+
+For positive rational numbers, prime valuations turn multiplicative
+relations into rational linear algebra. For example, $(\ln p)_p$ over
+any finite set of distinct primes is rationally linearly independent
+by unique factorization. Given (L), the normalized logarithms
+$\log p$ of the \emph{odd} primes are algebraically independent.
+Indeed take $\ln 2$ as a further variable, clear the denominators of
+a putative relation, and specialize that variable to one to see that
+the cleared polynomial was nonzero. The same argument applies to
+any independent logarithm coordinates including $\ln2$. In the actual
+Lean types the supplied family is indexed by the primes together with one
+extra coordinate for $\pi$. The proofs use only prime coordinates.
+The portable premise is therefore stronger than the prime-only
+assumption sufficient in the written argument. A collection
+of affine forms in independent variables has transcendence degree
+equal to the rank of its linear parts. To see this, extend a basis
+of those parts to an invertible linear change of coordinates.
+
+\Needspace{6\baselineskip}
+\section{Rational Bernoulli laws}
+
+For probabilities $p,1-p$ let $H$ and $V$ denote the mean and variance
+of the information $-\log p_X$ of a sampled outcome. These are also
+the entropy and varentropy of the diagonal two-level state. The
+information variance enters second-order coding formulas
+\cite{hayashi,ppv}. Exchanging the labels leaves $H,V$ unchanged, so
+the condition $p\le1/2$ covers both orderings. This symmetry is used in
+the prose. The Lean equivalence takes the order of the integers as a
+hypothesis.
+
+The exceptional cases are already visible in small examples. At $p=1/3$
+the two information values differ by exactly one bit, forcing
+$V=2/9$. At $p=1/4$ one has $3V=(2-H)^2$. At $p=1/6$ no polynomial
+relation survives under (L).
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{coins}
+Assume (L) for prime logarithms. Let $p=u/(u+v)$ with positive coprime
+integers $u\le v$. Then $H,V$ are algebraically independent, except in
+the following cases.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+$u,v$ & Relation & Transcendence degree\\
+\midrule
+$1,1$ & $H=1,\ V=0$ & 0\\
+$1,2^m$, $m\ge1$ & $V=2^m m^2/(1+2^m)^2$ & 1\\
+$1,2^m-1$, $m\ge2$ & $vV=(m-H)^2$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Put $N=u+v$. Direct calculation gives
+\[
+  H=\log N-\tfrac uN\log u-\tfrac vN\log v,\qquad
+  V=\tfrac{uv}{N^2}\bigl(\log v-\log u\bigr)^2 .
+\]
+Taking a nonzero algebraic multiple of a square leaves transcendence
+degree unchanged, because the original quantity is algebraic over the
+square. Thus it suffices to find the rank of the two log forms before
+squaring. For an odd prime with valuation $\nu$, its column in the
+coefficient matrix, with the first row multiplied by $N$, is
+\[
+       \binom{N\nu(N)-u\nu(u)-v\nu(v)}{\nu(v)-\nu(u)} .
+\]
+The three integers $u,v,N$ are pairwise coprime. The nonzero columns
+therefore point in the three directions $(N,0),(-u,-1),(-v,1)$, any
+two of which are independent. The only way to avoid rank two is for at
+least two integers in this triple to be powers of two, counting one.
+Coprimality and the order $u\le v$ leave exactly the table. Substitution
+gives the displayed relations. In both degree-one rows the entropy
+has nonzero linear part.
+\end{proof}
+
+Under (L) the first independent example in increasing denominator
+with $p\le1/2$ is $2/5$. The columns for three and five are
+$(-3,1)$ and $(5,0)$, with determinant $-5$. The first such example
+with numerator one is $p=1/6$. Here
+\[
+               H=1+\log3-\tfrac56\log5,\qquad
+               V=\tfrac5{36}(\log5)^2.
+\]
+At $1/6$ only the input at two, three and five is needed.
+Our portable Lean proof for general $u,v$ starts with the ratios
+$N/u$ and $v/u$. Write $\lambda=\log(N/u)$ and $\mu=\log(v/u)$.
+Then $H=\lambda-(v/N)\mu$ and $V=(uv/N^2)\mu^2$. A nonzero
+two-column valuation minor gives an explicit polynomial left inverse
+to the substitution of $\ln2,\ln(N/u),\ln(v/u)$ for three variables.
+Set every other prime coordinate to zero, send $\ln2$ to the first
+variable, subtract its contribution to the last two forms and solve
+the two-by-two system. This proves independence before normalization
+and squaring. For the reverse implication the exceptional polynomials
+are shown nonzero by specialization.
+
+\begin{proposition}[A consequence of Gelfond--Schneider]\label{gscoins}
+Every nonfair rational coin with $0<p<1$ has transcendental entropy.
+In particular the two nonfair rows of the table have transcendence
+degree one without (L).
+\end{proposition}
+\begin{proof}
+We have $2^{NH}=N^N/(u^u v^v)$. At least one of $u,v,N$ has an odd
+prime divisor. Otherwise the three pairwise coprime powers of two would
+force the fair case. Any such divisor has nonzero valuation in this
+ratio. Consequently $H$ is irrational. Since $2^H$ is algebraic,
+Gelfond--Schneider \cite{gs} applied to base two excludes algebraic
+irrational $H$.
+\end{proof}
+
+\begin{proposition}[Classical linear independence]\label{baker}
+Let $\mu=\log(v/u)$ for a nonfair rational coin, with $u<v$.
+Without (L), $V$ is algebraic exactly for $u=1$ and $v=2^m$.
+In all cases $H^2/V$ is transcendental. Outside the exceptional
+families, $1,H,\mu$ are linearly independent over $K$.
+\end{proposition}
+\begin{proof}
+A rational value of $\mu$ forces $v/u$ to be an integral power
+of two by prime valuations. Otherwise $\mu$ is transcendental by
+Gelfond--Schneider. This settles the first assertion because
+$V=uv\mu^2/N^2$. If $H/\mu$ were algebraic, multiply by $N\ln2$ in
+the equation $H=(H/\mu)\mu$. Baker's linear independence theorem
+\cite{baker} forces every prime coefficient to vanish. Indeed the
+natural logs of the distinct primes are independent over the rationals
+by unique factorization, even after adjoining $2\pi i$ by reality.
+A prime dividing $N$ divides neither $u$ nor $v$, so its coefficient
+on the entropy side is nonzero and on the other side is zero.
+Squaring and scaling preserves transcendence. Finally, in a relation
+among $1,H,\mu$, multiplication by $\ln2$ and the same theorem force
+the odd-prime coefficient rows to cancel. Their rank is two outside
+the exceptional cases by the calculation in Theorem~\ref{coins}.
+This forces the coefficients of $H,\mu$ and then of $1$ to vanish.
+\end{proof}
+This argument was suggested by Claude Fable. For instance, a relation
+$V=c(\alpha H+\gamma)^2$ with coefficients in $K$ would give just
+such a linear dependence by taking a square root in $K$.
+The conclusion is weaker than full algebraic independence.
+
+\begin{corollary}
+Under the assumption of Theorem~\ref{coins}, for a binary symmetric channel with crossover $0<p\le1/2$ rational,
+capacity and dispersion are algebraically independent exactly in the
+rank-two case of Theorem~\ref{coins}.
+\end{corollary}
+\begin{proof}
+Uniform input maximizes output entropy and achieves capacity $1-H$.
+When $p<1/2$ it is the unique maximizer. The information density is one
+minus the noise information, of variance $V$. At $p=1/2$ the density is
+identically zero for every input. An invertible affine change of the
+first quantity preserves independence.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\section{A one-sided binary channel}
+
+A binary Z-channel transmits zero without error and sends input one to
+output one with probability $a\in(0,1)$ and to zero with probability
+$b=1-a$. Use $w$ for the input probability of one. Write
+\[
+       \beta=b/a,\qquad t=b^\beta,\qquad Q=1+at .
+\]
+The optimizing input $w_*$, capacity $C$ in bits and dispersion $V_Z$
+are
+\begin{equation}\label{z}
+      w_*=\frac{t}{Q},\qquad C=\log Q,\qquad
+      V_Z=w_*\,\beta\,(\log b)^2 .
+\end{equation}
+For clarity these expressions follow directly from the channel law.
+The mutual information is $H_2(aw)-wH_2(a)$, where $H_2$ is binary
+entropy. It is strictly concave and the displayed $w_*$ lies strictly
+between zero and one. The output law there is $(1/Q,at/Q)$.
+The information density minus $\log Q$ takes values
+$0,\log b,-\log t$ on the events $(0,0),(1,0),(1,1)$ respectively.
+Its mean is zero conditional on either input. Equivalently the two
+row divergences agree, or the derivative of the mutual information
+vanishes. Equivalently, if $q_*$ is the displayed output law, any
+input with output law $q'$ has mutual information $\log Q-D(q'\Vert q_*)$,
+by expanding the row divergences. This proves optimality and the
+capacity formula, with equality only at $w_*$. The second
+moment is $w_*(b+a\beta^2)(\log b)^2$, giving \eqref{z}.
+
+\begin{theorem}[Reciprocal-integer channels]\label{recip}
+Assume independence of the prime logarithms. For $a=1/(k+1)$,
+$k\ge2$ an integer, $C$ and $V_Z$ are algebraically independent.
+\end{theorem}
+\begin{proof}
+Set $M=(k+1)^{k+1}+k^k$. Then $Q=M/(k+1)^{k+1}$ and
+$w_*=(k+1)k^k/M$. The integer $M>1$ is odd and coprime to $k(k+1)$.
+A prime dividing $M$ contributes to $\ln Q$ alone. An odd prime
+dividing the odd one of $k,k+1$ exists since that integer is at
+least three. It contributes to $\ln b=\ln k-\ln(k+1)$. These
+columns give a nonzero minor for the two log forms on odd primes.
+Normalization and the nonzero rational factor $w_* k$ in
+\eqref{z} finish the proof. For example, $a=1/3$ gives
+$C=\log31-3\log3$ and $V_Z=(24/31)(1-\log3)^2$.
+\end{proof}
+
+The formal calculation uses the three information values
+$-\log(1-aw_*)$, $\log b-\log(1-aw_*)$ and $-\log w_*$
+with their actual channel probabilities. The Lean statement identifies
+their moments and checks independence at the displayed input law.
+The portable theorem \texttt{z\_maximizer} proves the strict
+comparison against all other probabilities, including zero and one,
+by the elementary tangent inequality for logarithms. We define
+\texttt{zCapacity} as the supremum of the actual information mean
+over the closed unit interval. The declaration \texttt{optimal\_z}
+then connects the capacity and the variance at its unique optimizer.
+In the portable project \texttt{Binary.cells} derives those moments
+from a stochastic matrix and its output law, including input laws with
+a zero cell. The statement \texttt{Binary.optimized} takes the supremum
+over every probability vector on the two inputs and proves uniqueness
+at that level. We divide the natural-log capacity by $\ln 2$ for the
+comparison. The interpretation as operational dispersion uses the
+coding theorems cited above.
+
+\Needspace{6\baselineskip}
+\subsection{Joint rank and a relation between the two models}
+
+\begin{theorem}[Joint valuation rank]\label{joint}
+Consider finitely many reduced rational coins and finitely many
+Z-channels with $a=1/(k+1)$ for integers $k\ge1$. For each coin
+use the two rational arguments $N/u,v/u$. For each channel use
+$Q,b$ from \eqref{z}. Form the matrix of their prime valuations,
+one row per argument and one column per odd prime dividing any
+numerator or denominator. Under prime-logarithm independence,
+the transcendence degree of all the entropy--variance and
+capacity--dispersion pairs together is the rank of this matrix.
+\end{theorem}
+\begin{proof}
+Before the moment transformations the observables are affine
+forms in the independent odd-prime logarithms in bits. Their joint
+degree is the rank. Passing to each pair of moments generates a
+subfield of this field. Conversely, for a coin one recovers $\mu$
+by a square root and then $\lambda$ by an affine operation.
+For a channel the optimizer $w_*$ is rational, the capacity is
+already $\log Q$ and one recovers $\log b$ by a square root.
+Thus the larger field is algebraic over the smaller one. This remains
+true for zero variance.
+\end{proof}
+
+For example, the coins $1/6$ and $1/10$ each give an independent
+pair, yet the four numbers together have degree only two.
+Writing $H_1,H_2$ for the two entropies, elimination gives the
+unconditional relation
+\[
+ V(1/6)=\frac5{36}
+ \left(2(H_2-1)+\frac{18}{5}(H_1-1)\right)^2 .
+\]
+Indeed $H_2=1+\log5-(9/5)\log3$. The relation and the stacked
+valuation calculation were suggested by Claude Fable.
+
+An example pairing different parameters came from Fable's request
+to test the coin $1/31$ together with the Z-channel $a=1/3$. The
+four rows of odd valuations in the order $Q,b,31,30$ have rank
+three on the primes $3,5,31$. There is an explicit relation even
+without (L). Put $D=C-H+3$, $A=30V$ and $B=93V_Z/8$. Then
+\[
+                        (D^2-A-B)^2=4AB.
+\]
+Indeed $D=(30/31)\log30+3\log(2/3)$ and the two terms have
+squares $A,B$. The independence of each pair on its own therefore
+gives no guarantee for their union.
+
+Now set the coin probability equal to the channel parameter
+$1/(k+1)$, $k\ge2$. The four quantities obey
+\begin{equation}\label{cross}
+ \left(\frac{V_Z}{w_*k}-H^2-\frac Vk\right)^2
+                  =4H^2\frac Vk .
+\end{equation}
+This follows by writing $x=(\log k)/(k+1)$. Then $V=kx^2$ and
+$\log b=x-H$. If both $k$ and $k+1$ have odd prime divisors,
+the degree is exactly three. Indeed $k$, $k+1$ and
+$(k+1)^{k+1}+k^k$ have disjoint prime supports and each has an
+odd prime. If one of the first two is a power of two, the degree is
+two.
+
+There are infinitely many such four-tuples with joint degree exactly
+three per parameter. To construct them, take $P$ to be the product
+of \emph{all} odd primes dividing any earlier $k(k+1)M$, initially one,
+where $M=(k+1)^{k+1}+k^k$ at that step. Set
+\[
+                   k=P(4P+1)(4P-1)^{e},
+          \qquad e=\begin{cases}0&P\equiv1\pmod4,\\
+                                1&P\equiv3\pmod4.\end{cases}
+\]
+Then $k\equiv1\pmod4$. There is a new odd prime in $4P+1$,
+another in $(k+1)/2$ and a third in $(k+1)^{k+1}+k^k$.
+The last two integers are coprime to $P$ since each old prime
+divides $k$. The three new columns are disjoint among the three
+arguments within this step. Block triangularity now gives degree
+$3j$ after $j$ steps, while \eqref{cross} holds at every step.
+
+\Needspace{6\baselineskip}
+\subsection{Beyond rational log arguments}
+
+\begin{theorem}[Algebraic transition probabilities]\label{zclass}
+Let $a\in(0,1)$ be algebraic. For rational $a$ assume (L)
+for logarithms of algebraic numbers, including irrational algebraic
+numbers. For irrational $a$ assume (S).
+The capacity $C$ is transcendental in all cases. The pair $C,V_Z$
+is algebraically independent except when $b=2^{-m}$ for a positive
+integer $m$. In that case $V_Z$ is algebraic. More precisely,
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Parameter & $\operatorname{trdeg}(C,V_Z)$ & $\operatorname{trdeg}(C,V_Z,w_*)$\\
+\midrule
+$a$ rational, $\log b$ rational & 1 & 1\\
+$a$ rational, $\log b$ irrational & 2 & 2\\
+$a$ irrational, $\log b$ rational & 2 & 2\\
+$a$ irrational, $\log b$ irrational & 2 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\Needspace{6\baselineskip}
+\subsection{Rational transition probabilities}
+\begin{proof}[Proof of the first two rows]
+Write $a=u/v$ in lowest terms, $d=v-u$, so $t=(d/v)^{d/u}$
+is algebraic. We show that $\ln Q$ does not belong to the rational
+span of $\ln2,\ln b$.
+
+Suppose first that $u>1$. If $t$ were rational, each prime valuation
+of $d/v$ would be divisible by $u$, since $\gcd(d,u)=1$. Thus
+$d$ and $v$ would be relatively prime perfect $u$-th powers differing
+by $u$. But consecutive positive $u$-th powers differ by at least
+$2^u-1>u$. Hence $t$ has a distinct conjugate $t'$. Since $t^u$ is
+positive rational, $|t'|=t$. The strict triangle inequality gives
+$|1+at'|<1+at$ as $a>0$ and $t'\ne t$. A positive integral power
+of $Q$ cannot be rational, since its conjugate would have smaller modulus. A rational
+linear dependence expressing $\ln Q$ in terms of $\ln2,\ln b$ would
+force exactly such a power.
+
+If $u=1$, then $Q=(v^v+(v-1)^{v-1})/v^v$. Its numerator is odd, exceeds
+one and is coprime to $v(v-1)$. Any prime dividing it excludes the
+same dependence by valuations. This covers $v=2$ as well.
+
+Now (L) and normalization give the transcendence of $\log Q$ and,
+when $\log b$ is irrational, its algebraic independence from $\log b$.
+The optimizer is algebraic by \eqref{z}. If $\log b$ is rational, then
+$b$ rational forces $b=2^{-m}$ by unique factorization. Substitution
+into \eqref{z} completes the two cases.
+\end{proof}
+
+There is an unconditional part of this conclusion. For rational $a$,
+$Q$ is algebraic and the preceding proof shows $\log Q$ irrational.
+Gelfond--Schneider therefore gives transcendental $C$ without (L).
+This settles the first row without (L). For irrational algebraic $a$,
+$\beta$ is algebraic irrational, so the same theorem applied to
+$b^\beta$ gives transcendental $t$ and hence transcendental $w_*$
+without (S).
+
+\Needspace{6\baselineskip}
+\subsection{Irrational algebraic transition probabilities}
+\begin{proof}[Proof of the last two rows]
+Here $\beta$ is algebraic irrational. Choose a basis $L$ for the
+rational span of $\ln2,\ln b$, taking $\ln2$ first and $\ln b$ if
+needed. Let $d$ be its size, either one or two. Put $U=\beta\ln b$.
+Then $L,U$ are rationally linearly independent. In dimension one this
+uses the irrationality of $\beta$ and the nonzero rational ratio of
+the logs. In dimension two it follows from (L) applied to $L$,
+which implies linear independence even over $K$.
+
+By (S) applied to $L,U$, the $d+1$ quantities $L,t$ are algebraically
+independent. Indeed $U$ is an algebraic linear combination of $L$, its
+exponential is $t$, and exponentials of $L$ are algebraic. In particular
+$t$ is transcendental.
+
+Adjoin $W=\ln Q$. A rational linear relation among $L,U,W$, after
+clearing denominators and exponentiating, would make
+$t^j(1+at)^k$ algebraic for some integers $j,k$. The rational function
+$X^j(1+aX)^k$ over $K$ is nonconstant unless $j=k=0$, as is seen from
+its orders at $0$ and $-1/a$. At a transcendental argument a nonconstant
+rational function over $K$ cannot take an algebraic value. Hence $j=k=0$
+and independence of $L$ rules out the remaining relation.
+
+Apply (S) again to $L,U,W$. The only additional exponential $Q$ is
+already in $K(t)$. The $d+2$ quantities $L,t,W$ are therefore
+algebraically independent. Replace $t$ by $w_*=t/(1+at)$ and divide
+$W$ and any second coordinate of $L$ by $\ln2$, retaining $\ln2$.
+This change is rationally invertible, so preserves independence.
+When $d=1$, $V_Z$ is a nonzero algebraic multiple of $w_*$, giving
+the third row. When $d=2$, adjoining $V_Z$ to $C,w_*$ recovers
+$\log b$ up to a square root and gives the fourth row.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\subsection{An infinite jointly independent family}
+
+Individual independence of several pairs need not imply joint independence.
+The next result chooses the channels so that every finite subfamily works.
+
+\begin{theorem}\label{primes}
+Assume (S). For each odd prime $p$, let $b_p=p^{-1/2}$ and
+$a_p=1-b_p$. The combined collection of capacities, dispersions
+and optimizing input probabilities of these Z-channels is algebraically
+independent over $K$.
+\end{theorem}
+\begin{proof}
+Fix distinct odd primes $p_1,\ldots,p_m$ and abbreviate
+$L_0=\ln2$, $L_i=\ln p_i$, $U_i=\beta_i\ln b_i=-L_i/(2(\sqrt{p_i}-1))$,
+$t_i=\exp U_i$, $W_i=\ln(1+a_i t_i)$. The $L_i$ including $L_0$ are
+algebraically independent by (L). The $m$ coefficients multiplying the
+respective $L_i$ in $U_i$ are irrational algebraic. Thus the list of
+all $L_i,U_i$ is linearly independent over $\mathbb Q$. By (S), all
+$L_i,t_i$ are algebraically independent, by counting $2m+1$ generators
+as before.
+
+A rational linear relation after including the $W_i$ would force
+$\prod_i t_i^{j_i}(1+a_i t_i)^{k_i}$ to be algebraic for integral
+$j_i,k_i$. The corresponding rational function of $m$ variables has
+orders $j_i,k_i$ along the distinct divisors $X_i=0$ and
+$X_i=-1/a_i$, respectively. Thus every exponent vanishes. Now (S)
+gives independence of the $3m+1$ quantities $L_i,t_i,W_i$ including
+$L_0$. Replace the latter list by $L_0$ and, per prime, the three
+quantities
+\[
+           w_{*,i},\quad C_i=W_i/L_0,\quad
+           V_{Z,i}=\frac{\beta_i}{4}w_{*,i}(L_i/L_0)^2 .
+\]
+They generate a field over which the original quantities are algebraic:
+recover $t_i$ by inversion, $W_i$ by multiplication and $L_i$ up to
+a square root. They are $3m+1$ generators of transcendence degree
+$3m+1$. Drop $L_0$ and vary the finite set of primes.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\Needspace{6\baselineskip}
+\section{Contrasting examples at fixed parameters}
+
+At $a=1/3$, the Z-channel has $b=2/3$, $t=4/9$ and $Q=31/27$.
+Its capacity and dispersion are
+\[
+           C=\log(31/27),\qquad V_Z=\tfrac{24}{31}(\log(2/3))^2.
+\]
+These two quantities are algebraically independent under (L), by the
+distinct prime coordinates three and 31. The binary symmetric channel
+with crossover $1/3$ instead has rational dispersion $2/9$.
+
+At $a=1/2$ one has $C=\log(5/4)$ and $V_Z=w_*=2/5$.
+At $a=3/4$ one has $t=4^{-1/3}$ and $V_Z=4w_*/3$.
+Here $w_*$ is algebraic irrational: otherwise one could recover the
+irrational cube root $t$ from $w_*$ by a rational function with rational
+coefficients. In particular algebraic dispersion need not be rational.
+
+Finally take $a=1-1/\sqrt2$. Although $\log b=-1/2$ is rational,
+the input optimizer now supplies a transcendental coordinate under (S),
+and $V_Z=\beta w_*/4$. The pair of capacity and dispersion is
+independent over $K$ even though the triple satisfies this linear relation.
+
+\Needspace{6\baselineskip}
+\section{Reproducible checks and limitations}
+
+For reduced rational Bernoulli laws with $u\le v$ and denominator at most
+512, the program constructs the exact two-row integer matrix in the
+proof. It computes the rank by minors and compares with the case split.
+For rational Z-channels through denominator 256, it tests the prime
+valuation obstruction to rational $t$ and checks the new prime condition
+when $t$ is rational.
+% BEGIN CHECKED TABLE entropy
+\begin{center}
+\begin{tabular}{rr}
+\toprule
+Bernoulli class & Count\\
+\midrule
+Fair & 1\\
+Constant variance family & 8\\
+Quadratic relation family & 8\\
+Rank two & 39,909\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE entropy
+Of $19{,}947$ Z-channel parameters tested, $255$ had rational $t$ and
+eight had rational $\log b$. A separate 78-digit computation of row
+divergences and information density checks \eqref{z} to absolute
+tolerance $10^{-65}$ on 129 examples, including ten irrational
+algebraic parameters. We also check the joint ranks for six lists of
+coins, the mixed rank-three example and the common-parameter identity at 765 rational substitutions
+for the formal logarithms. These are consistency checks only.
+
+The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/bridges/logarithms}
+{source composition} uses the pinned proof of joint independence
+of $\pi$ and the prime logarithms. The
+\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/actions/runs/49117855320}
+{combined Lean 4.34.1 build} applied it to
+the rational coin theorem \texttt{LogApplication.coins} and to the
+channel theorem \texttt{LogApplication.matrix}, which starts with
+the stochastic matrix. These applications list
+only the three standard axioms and were replayed against their
+compiled imports. The coin statement is the equivalence with the
+exceptional set. The channel result uses the actual supremum over
+all input laws for the stochastic matrix and the variance at its
+unique maximizing law. The same build checked the type and dependencies
+of the general logarithm theorem used for (L). The full proof of (S)
+is outside that build.
+The degree statements and
+Theorem~\ref{joint} are written arguments. The remaining
+Z-channel classification and joint independence theorem are written
+deductions using the indicated inputs. In
+particular, statistical independence of random variables is distinct
+from algebraic independence of real constants. The latter is the
+subject of this paper.
+
+\Needspace{10\baselineskip}
+\section*{Evidence and scope}
+\begingroup\small\raggedright
+The following parts have been checked in Lean. Links lead to the exact types printed by Lean and the corresponding sources.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-normalize}{\textbf{Algebraically independent coordinates after division by one of them.}} \texttt{Entropy.\allowbreak{}normalize}, \texttt{Entropy.\allowbreak{}relation\_\allowbreak{}test}. Clear powers of a common denominator and drop its coordinate. Polynomial relations in derived observables then reduce to polynomial substitution.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-transform}{\textbf{Triangular change of variables and coordinate powers.}} \texttt{Entropy.\allowbreak{}reparametrize}, \texttt{Entropy.\allowbreak{}power\_\allowbreak{}coordinate}, \texttt{Entropy.\allowbreak{}affine\_\allowbreak{}power}. An explicit polynomial inverse gives the affine step. Positive integral powers preserve independence.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-sixth}{\textbf{Entropy and information variance of a Bernoulli law with parameter one sixth.}} \texttt{Entropy.\allowbreak{}one\_\allowbreak{}sixth}, \texttt{Entropy.\allowbreak{}entropy\_\allowbreak{}variance\_\allowbreak{}independent}. Exact real formulas in bits, followed by algebraic independence assuming independence of the logarithms of two, three and five.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-prime-logs}{\textbf{The two Bernoulli observables from the prime-logarithm family.}} \texttt{Entropy.of\_prime\_logs}. This portable theorem takes the imported statement as a hypothesis. The additional source build is tracked separately.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-valuations}{\textbf{Prime exponents and two ratios in bits.}} \texttt{Entropy.\allowbreak{}rank\_\allowbreak{}two}, \texttt{Entropy.\allowbreak{}coin\_\allowbreak{}of\_\allowbreak{}minor}. Nonzero determinant on two odd prime columns gives independence for the two log ratios and then the information pair, assuming prime-logarithm independence.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-coins}{\textbf{Full rational-coin dichotomy.}} \texttt{Entropy.\allowbreak{}ordinary\_\allowbreak{}coin}, \texttt{Entropy.\allowbreak{}power\_\allowbreak{}relations}, \texttt{Entropy.\allowbreak{}coin\_\allowbreak{}classification}. For reduced u and v with 0 < u at most v, the pair at u/(u+v) is independent exactly outside the exceptional families. This implication uses the prime-logarithm input. The two exceptional relations need no external input.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-reciprocal}{\textbf{Reciprocal-integer Z-channels.}} \texttt{Entropy.\allowbreak{}zWeight\_\allowbreak{}valid}, \texttt{Entropy.\allowbreak{}zFormula}, \texttt{Entropy.\allowbreak{}reciprocal\_\allowbreak{}z}. For k at least two the input weight is interior and the three-cell moments have the stated values. Their independence uses the prime-logarithm input.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-z-optimum}{\textbf{Unique input optimizer and capacity of a one-sided channel.}} \texttt{Entropy.\allowbreak{}z\_\allowbreak{}dominates}, \texttt{Entropy.\allowbreak{}z\_\allowbreak{}balanced}, \texttt{Entropy.\allowbreak{}z\_\allowbreak{}maximizer}, \texttt{Entropy.\allowbreak{}z\_\allowbreak{}capacity\_\allowbreak{}eq}, \texttt{Entropy.\allowbreak{}optimal\_\allowbreak{}z}. For a reciprocal success probability, the capacity is the supremum of the actual three-cell information mean. The explicit input uniquely attains it. Independence of the capacity and the variance uses the prime-logarithm premise.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md#claim-matrix-z}{\textbf{Optimizing over the entire input probability simplex.}} \texttt{Binary.\allowbreak{}input\_\allowbreak{}prob}, \texttt{Binary.\allowbreak{}channel\_\allowbreak{}prob}, \texttt{Binary.\allowbreak{}input\_\allowbreak{}unique}, \texttt{Binary.\allowbreak{}cells}, \texttt{Binary.\allowbreak{}optimized}, \texttt{Binary.\allowbreak{}capacity\_\allowbreak{}variance}. The stochastic matrix gives the three-cell formulas for mutual information and joint variance. For reciprocal success probabilities the optimizing input distribution is unique, and after base conversion the pair is algebraically independent under the stated prime-family assumption.
+\par\textbf{Written proof.} Classical independence statements without the recent inputs. Degree of each exceptional family and the binary symmetric channel application.
+\par\textbf{Conditional.} Joint valuation rank for coins and reciprocal channels. Complete case split for algebraic Z-channel parameters. Joint independence of the prime-indexed Z-channel triples.
+\par\href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/tree/main/diagnostics}{Numerical checks} cover the examples indicated in the text. The \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/docs/theorems.md}{registry} records dependencies and the scope of each claim.
+\par\textbf{Contributions.} Willy Nilsson directed the research. ChatGPT/Codex developed the mathematical arguments, prepared the text and implemented the checks.
+Claude Fable 5.2 (Anthropic), used as an AI critic and drafting tool, corrected the first independent example and proposed the classical reductions including Baker’s theorem, reciprocal channels, the input comparison and the mixed rank-three test. Codex derived the mixed polynomial relations and formalized the coin, channel and stochastic-matrix proofs. See the \href{https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions/blob/main/reviews/entropy.md}{reading record}.
+This research note makes no claim of peer review or priority.
+\par\endgroup
+\Needspace{12\baselineskip}
+
+\begin{thebibliography}{9}
+\bibitem{logs} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/MixedTate/NumericalPeriods.lean}
+{Numerical periods of mixed Tate motives and 1-motives},
+Lean statements and proofs of the logarithm results, December 2026.
+\bibitem{sch} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean}
+{The full Schanuel bound over the rationals}, Lean source, December 2026. See also
+\href{https://math.mit.edu/~drew/schanuel/}{A. V. Sutherland's verification
+page} for the distinction between exported proof checks and per-module
+replay.
+\bibitem{gs} I. Niven,
+\href{https://doi.org/10.5948/9781614440116.011}
+{The Gelfond--Schneider theorem}, Chapter X in \emph{Irrational Numbers}
+(1956).
+\bibitem{hayashi} M. Hayashi,
+\href{https://arxiv.org/abs/cs/0503089}{Second-order asymptotics in
+fixed-length source coding and intrinsic randomness} (2005).
+\bibitem{ppv} Y. Polyanskiy, H. V. Poor and S. Verd\'u,
+\href{https://doi.org/10.1109/TIT.2010.2043769}
+{Channel coding rate in the finite blocklength regime},
+IEEE Trans. Inform. Theory 56 (2010), 2307--2359.
+\bibitem{baker} A. Baker,
+\href{https://doi.org/10.1112/S0025579300003971}{Linear forms in the logarithms of algebraic numbers},
+Mathematika 13 (1966), 204--216.
+\end{thebibliography}
+\end{document}

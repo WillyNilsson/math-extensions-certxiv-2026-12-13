@@ -1,0 +1,30 @@
+{
+  "abstract": "How large an alphabet suffices to generate $n$ pairwise independent uniform symbols from two seed symbols? In the index-one model the least size lies between $n-1$ and $7(n-1)/6$. The upper factor is sharp at seven columns. Excluding that case, the field construction needs at most $23(n-1)/20$, attaining this factor only at 21 columns. We give infinite families with minimum alphabet exactly $n$ and exactly $n+1$, respectively. The counting bound fails on a set of lower density at least one half. Lean checks the counting bound, both constant-factor constructions, a one-column completion lemma and the first-power case of the Bruck--Ryser obstruction. The elementary construction uses a pair of corrected period-$210$ floor inequalities. A separate route via the Schoenfeld estimate gives decreasing overhead. A written argument reduces the sharp factor for all arrays after the seven-column exception to plane existence at five orders, using the order-ten nonexistence result.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 suggested the 23/20 factor, deletion and order-four tests, completion and density questions, the two-order gap and a non-Desarguesian test. Codex derived the infinite families, the density proof and the five-order reduction. It formalized one-column completion, the character-sum obstruction and the elementary field guarantees from period-210 floor sums. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "pairwise independence",
+    "orthogonal arrays",
+    "prime powers",
+    "finite fields",
+    "Lean 4"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "How many possible values do we need to generate many pairwise independent samples from two random symbols? Lean checks the sharp universal bound by elementary estimates and proves exact minima for 7, 22 and 70 samples. A written argument explains why the smallest size allowed by counting fails for a set of sizes with lower density at least one half.",
+  "primary_category": "math.CO",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-0",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "The alphabet cost of pairwise independence"
+}

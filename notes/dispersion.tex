@@ -1,0 +1,985 @@
+\begin{abstract}
+How much can information fluctuate if a channel's capacity is fixed?
+We optimize the second moment $J$ of information density, so the variance
+is $J-C^2$ at capacity $C$ nats. Write $L=\log d$ and fix $C>0$.
+For classical channels with smaller alphabet of size at most $d$,
+the largest $J/C$ is $L+\kappa+4(1-a_*)/L+O(L^{-2})$,
+where $a_*=0.796812\ldots$ and $\kappa=0.179239\ldots$.
+For quantum outputs of dimension $d$ the answer increases to
+$L+\log L-\log C+\kappa-1+o(1)$. Pure outputs lose the constant
+$\kappa$. Dropping the capacity condition and fixing only classical
+mutual information gives yet another constant, $2\kappa-1$.
+The classical correction holds uniformly down to arbitrarily small
+positive capacity. We also derive the transition up to full capacity
+and the largest gap between two optimal input laws of a single classical channel.
+The asymptotics are written proofs. Lean checks a finite channel bound
+and several ingredients of the optimization.
+\end{abstract}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\KL}{\mathrm{D}}
+\newcommand{\G}{\widehat g}
+\newcommand{\kk}{\kappa}
+\newcommand{\aaopt}{a_*}
+\newcommand{\lb}{\mathbf{1}}
+\section{Four different constraints}
+
+For a finite joint law with positive marginals $p_x,q_y$, let
+$W_{xy}=\Prb(Y=y\mid X=x)$, $t=W_{xy}/q_y$, $\ell=\log t$ and
+\[
+  C=\E\ell,\qquad J=\E\ell^2,\qquad V=J-C^2 .
+\]
+All logarithms are natural. Moments ignore zero-probability cells.
+For a channel we require that $p$ achieve its capacity, so each active
+row satisfies $\KL(W_x\Vert q)=C$. This equal-divergence condition
+follows by differentiating mutual information along exchanges of active
+probability. Conversely, if all available rows have divergence $C$ from
+their common average $q$, then any input law $p'$ with output $q'$ has
+mutual information $C-\KL(q'\Vert q)$. This verifies optimality in every
+construction below.
+
+For a finite ensemble of density matrices $\rho_x$ let
+$\sigma=\sum_x p_x\rho_x$. Work on its support. The corresponding
+quantities for a classical input and quantum output are
+\[
+ C=\sum_x p_x\tr\rho_x(\log\rho_x-\log\sigma),\qquad
+ J=\sum_x p_x\tr\rho_x(\log\rho_x-\log\sigma)^2 .
+\]
+Use any finite extension of $\log\rho_x$ on its kernel. The expressions
+are independent of that extension. We maximize the first expression
+over input laws to define the Holevo capacity of this list of states.
+The active divergences again equal $C$, by differentiation on the
+support. The same change-of-average identity proves the converse.
+For pure states only the spectrum of $\sigma$ matters for both moments.
+
+Dispersion enters finite-blocklength coding \cite{ppv,tt}. An optimal
+input need not be unique. We optimize over all optimal inputs and all
+channels in the indicated class. In the last row of the next theorem we
+instead consider every joint law with the prescribed mutual information.
+We do not infer a coding theorem uniform in a growing dimension.
+
+\Needspace{14\baselineskip}
+\begin{theorem}[Four fixed-information limits]\label{thm:limits}
+Let $L=\log d$, let $\aaopt\in(0,1)$ solve
+$\log(1-\aaopt)=-2\aaopt$, and put $\kk=\log\aaopt+2(1-\aaopt)$.
+For fixed $C>0$, as $d\to\infty$ the suprema are as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Model and constraint & $\sup J/C$\\
+\midrule
+Classical channel at capacity & $L+\kk+4(1-\aaopt)/L+O(L^{-2})$\\
+Pure quantum outputs at capacity & $L+\log L-\log C-1+o(1)$\\
+General quantum outputs at capacity & $L+\log L-\log C+\kk-1+o(1)$\\
+Classical joint law, mutual information $C$ & $L+\log L-\log C+2\kk-1+o(1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a classical model the smaller alphabet has size at most $d$.
+For a quantum model the output dimension is at most $d$.
+All four lower bounds use at most $d$ inputs and at most $d$ output
+letters or dimensions.
+\end{theorem}
+
+A rare event of probability about $C/L$ can carry almost all the
+information. Its likelihood ratio can reach order $dL/C$ under the
+last three constraints. In the first row the equal divergence of
+each input limits the mass that can be put on any such event. The
+discrepancy is large enough to distinguish commuting and noncommuting
+output families of the same dimension.
+
+Reeb and Wolf \cite{rw} optimize the variance of surprisal at fixed
+dimension. At fixed entropy the pure-state extremizer also follows from
+Sakai and Iwata \cite[Theorem 1]{si}. Their power-sum comparison is tight for one
+large probability and a uniform remainder. The power sums agree to
+first order at exponent one, so the second derivatives give the
+second-moment comparison. We give a common threshold proof to exhibit
+which steps persist for mixed outputs. The projection estimate in
+Section~\ref{sec:mixed} is needed to distinguish the last two rows.
+
+\section{Finite bounds and a threshold inequality}
+
+Write $\phi(t)=t\log t-t+1$ for $t\ge0$, with $\phi(0)=1$. Under
+the reference law $p_xq_y$ the mean of $\phi(t)$ is $C$.
+The corresponding cost of cell $y$ in row $x$ is $K_{xy}=q_y\phi(t)$,
+including $q_y$ when $W_{xy}=0$.
+We will use
+\begin{equation}\label{eq:scalar}
+ t\log^2t\le(2+\max\{0,\log t\})\phi(t).
+\end{equation}
+Below one the derivative of $2\phi(t)-t\log^2 t$ is $-\log^2 t$.
+Above one the difference in \eqref{eq:scalar} is
+$(t+1)\log t-2(t-1)$, with derivative $\log t+1/t-1\ge0$.
+
+\begin{proposition}[A tilted first moment]\label{prop:finite}
+With the classical channel hypotheses of Theorem~\ref{thm:limits},
+\[
+  \sum_{xy}p_x K_{xy}t\le dC,\qquad V\le C(2+\log(1+d)-C).
+\]
+For $d>1$ one may sharpen the second bound to
+$V\le C\big((\log d)^2/(\log d-1+1/d)-C\big)$.
+\end{proposition}
+\begin{proof}
+For each $y$, $K_{xy}\le C$ and $\sum_xp_xt=1$. This proves the
+output bound. For each $x$, $p_xt\le1$ and $\sum_y K_{xy}=C$ give
+the input bound. For $C>0$ use the weights $p_x K_{xy}/C$ in
+\eqref{eq:scalar} and apply Jensen's inequality to $\log(1+t)$.
+At $C=0$ every active row equals the output law.
+
+For the sharpening, the ratio $t\log^2 t/\phi(t)$ has the continuous
+extension
+\[
+  B(t)=\left(\int_0^1(1-s)t^{-s}\,ds\right)^{-1}
+      =\inf_{\int_0^1(1-s)u(s)\,ds=1}
+        \int_0^1(1-s)u(s)^2t^s\,ds .
+\]
+For $t>0$ the identities follow by integration and Cauchy--Schwarz,
+with equality at $u(s)=B(t)t^{-s}$. Hence $B$ is increasing and
+concave, also at $B(0)=0$ by continuity. Apply Jensen again.
+\end{proof}
+
+Define, with endpoint values by continuity whenever finite,
+\[
+ h(a)=-\frac{(1-a)\log(1-a)}{a},\qquad
+ f(a)=\log a+h(a),\qquad g(a)=a f(a).
+\]
+Here $0\le h\le1$. The derivative
+$f'(a)=(2a+\log(1-a))/a^2$ changes sign once from positive to
+negative at $\aaopt=0.796812\ldots$, by strict concavity of the
+numerator and its endpoint behavior. Thus $\max f=\kk$. At the endpoint $f(1)=0<\kk$, since
+$f(1/2)=0$ and $f$ increases strictly from $1/2$ to $\aaopt$.
+The least concave majorant $\G$ of $g$ on $[0,1]$ is $\kk a$ for
+$a\le\aaopt$ and $g(a)$ for $a\ge\aaopt$. Indeed the first line
+joins two contact points and is tangent at the second, beyond which
+$g''(a)=1/a-1/(1-a)<0$.
+
+\begin{lemma}[Removing high cells]\label{lem:low}
+Let a finite collection of nonnegative ratios have mean one under
+weights $\mu$ of sum one. For $\lambda\ge6$ and $0<k\le\lambda-2$
+remove ratios with $\ell\ge k$, writing
+$b=\sum_{\ell\ge k}\mu t$. Then
+\[
+ \sum_{\ell<k}\mu t(\ell^2-\lambda\ell)
+ \le (1-b)\log^2(1-b)+\lambda b h(b)
+ \le 2b+\lambda b h(b).
+\]
+\end{lemma}
+\begin{proof}
+Replace the removed values by zero. The new mean is $z=1-b$.
+For $z=0$ the assertion follows immediately. The tangent at $z$ to
+$F(t)=t(\log^2t-\lambda\log t)$ dominates $F$ up to $e^k$.
+Indeed $F''(t)=(2\log t+2-\lambda)/t$ first gives concavity up
+to $\log t=\lambda/2-1$. From there through $\lambda-2$ the quadratic
+$\ell(\ell-\lambda)$ is at most $-\lambda$ by checking both endpoints.
+The tangent has slope at least $-\lambda$ and nonnegative intercept.
+Take expectations, and use $z\log^2z\le 2(1-z)$, which follows from
+\eqref{eq:scalar} on $[0,1]$.
+\end{proof}
+
+\section{Classical channels over the entire capacity range}
+
+\begin{theorem}[Uniform classical law]\label{thm:curve}
+For $0<C\le L$ put $\theta=C/L$. Under the classical channel
+constraint in Theorem~\ref{thm:limits},
+\[
+  \sup J/C=L+\G(\theta)/\theta+O\big((1+\log^2 L)/L\big).
+\]
+On every range $0<\theta\le1-\delta$ with fixed $\delta>0$ the
+remainder is $O_\delta(1/L)$. Throughout, the lower bounds hold with
+both alphabets bounded by $d$.
+\end{theorem}
+
+\begin{proof}
+Let $\lambda\ge6$ and $k=\lambda-2$. Write $H=\{\ell\ge k\}$,
+$\pi=\Prb(H)$, $b_y=\Prb(H\mid Y=y)$, $m_{xy}=p_xW_{xy}\ell\lb_H$,
+and use $m_x,m_y$ for its marginal sums, $M$ for the total. Put
+$A=Ck/(k-1)$. The inequality
+$K_{xy}\ge(1-1/k)W_{xy}\ell$ on $H$ gives
+$m_x\le p_x A$ and $M\le A$.
+
+We first record an estimate valid for either alphabet bound.
+\begin{equation}\label{eq:classhigh}
+ \E[\ell(\ell-\lambda)\lb_H]
+ \le\sum_y m_y\log b_y+
+ M\big(L-\lambda+\log(A/M)\big).
+\end{equation}
+All zero-mass terms are zero by continuity. If there are at most $d$
+inputs, on $H$ we have $t\le b_y/p_x\le b_y A/m_x$. If there are at
+most $d$ outputs, let $T_y$ be the largest high ratio in column $y$
+when one exists. Then
+$m_y\le q_y b_y\log T_y$ and $q_y T_y\log T_y\le A$ by the row
+bound at a maximizing cell. Thus $t\le b_y A/m_y$.
+In either case sum the logarithm with weights $m_{xy}$ and use
+entropy at most $\log d$ for the normalized marginal.
+
+Take $\lambda=L+\kk-1$. Apply Lemma~\ref{lem:low} with weights $p_x$
+in each column, then multiply by $q_y$. Since $m_y\ge kq_y b_y$,
+the low contribution is at most $\sum_y m_y(h(b_y)+4/k)$.
+Adding \eqref{eq:classhigh} gives
+\[
+  J-\lambda C
+  \le M\big(1+4/k+\log(A/M)\big)\le A e^{4/k}.
+\]
+The last step uses $\log z\le z-1$. This proves the claimed upper
+bound up to $\theta=\aaopt$, even if $C$ tends to zero arbitrarily fast.
+
+For $\theta\ge\aaopt$ use the tangent at
+$u=\min(\theta,1-1/L)$, with $\gamma=\G'(u)$ and
+$\lambda=L+\gamma-1$. Then $|\gamma|=O(1+\log L)$.
+We have $\E e^\ell\le d$ since $t\le1/p_x$ and $t\le1/q_y$.
+Consequently $\E(\ell-L)_+\le1$, and
+$|M-L\pi|\le1+|k-L|$. In \eqref{eq:classhigh} replace
+$m_y\log b_y$ from above by $kq_y b_y\log b_y$.
+The low bound in Lemma~\ref{lem:low} combines with these terms to
+give at most $L\sum_y q_y g(b_y)+O(1+|\gamma|)$, since $b\log b$
+and $bh(b)$ are bounded. Also
+$M\log(A/M)\le A-M=C-M+O(1)$. It follows that
+\begin{align*}
+ J-\lambda C
+ &\le C-\gamma M+L\G(\pi)+O(1+|\gamma|)\\
+ &\le C-\gamma C+L\big(\G(u)+\gamma(\theta-u)\big)
+      +O(1+\gamma^2).
+\end{align*}
+When $u<\theta$, replacing the tangent by $\G(\theta)$ costs only
+$O(1+\log L)$ after multiplication by $L$, by the formula for $g$
+on $[1-1/L,1]$. Divide by $C\ge\aaopt L$.
+Away from $\theta=1$ the slopes are bounded and the truncation is
+unnecessary.
+
+For the matching channels let $N$ inputs have uniform prior.
+With probability $s$ send a symbol through the symmetric channel with
+correct probability $a$ and uniform wrong outputs. With probability
+$1-s$ send an erasure. In the signal part the two information values
+are $\log(Na)$ and $\log(N(1-a)/(N-1))$, with weights $a,1-a$.
+Write $D_N(a)$ and $J_N(a)$ for their first and second moments.
+The input achieves capacity $s D_N(a)$ by equal divergences and
+symmetry. Uniformly for $\aaopt\le a\le1$,
+\begin{equation}\label{eq:signal}
+ D_N(a)=a\log N-H_2(a)+O(1/N),\qquad
+ J_N(a)/D_N(a)=\log N+f(a)+O(1/\log N),
+\end{equation}
+where $H_2(a)=-a\log a-(1-a)\log(1-a)$. Expand both moments,
+using boundedness of $(1-a)\log^2(1-a)$.
+
+If $\theta\le\aaopt$, take $N=d-1$, $a=\aaopt+1/L$ and
+$s=C/D_N(a)\le1$ for large $d$, as $H_2(a)\le\log 2$.
+Otherwise take $N=d$, no erasure, and solve $D_d(a)=C$.
+The expression increases from zero to $L$ on $[1/d,1]$ and
+$\theta\le a\le\theta+(\log 2)/L$, since
+$D_d(a)-aL=-H_2(a)+(1-a)\log(d/(d-1))\le0$ there.
+The change in $f$ is $O((1+\log L)/L)$ up to the endpoint and
+$O_\delta(1/L)$ away from it. Equation~\eqref{eq:signal} completes
+the proof.
+\end{proof}
+
+\subsection{The next coefficient at fixed capacity}
+
+For $L+\kk\ge7$ the first part of the proof gives the explicit bound
+\begin{equation}\label{crude}
+  J/C\le L+\kk-1+\frac{k}{k-1}e^{4/k},\qquad k=L+\kk-3 .
+\end{equation}
+It is valid for either alphabet bound and all $0<C\le L$.
+The coefficient of $1/L$ in this upper bound is five.
+The matching example at leading order has a smaller coefficient.
+The following refinement closes that gap.
+
+\begin{theorem}[Fixed-capacity correction]\label{refined}
+Uniformly for $0<C\le\aaopt L$, even when $C$ tends to zero, the
+classical supremum satisfies
+\[
+  \sup J/C=L+\kk+\frac{4(1-\aaopt)}{L}+O(L^{-2}).
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound take $N=d-1$, $a=\aaopt+1/L$ in the symmetric
+construction and use the erasure rate from Theorem~\ref{thm:curve}.
+Set $\Lambda=\log N+\log a$ and $e=(1-a)\log(1-a)$.
+Up to $O(1/N)$ corrections the two signal moments are
+$a\Lambda+e$ and $a\Lambda^2+(1-a)\log^2(1-a)$.
+Division gives
+\[
+ \frac{J_N(a)}{D_N(a)}
+     = L+f(a)+A(a)/L+O(L^{-2}),\qquad
+ A(b)=\frac{(1-b)\log^2(1-b)}{b^2}.
+\]
+Since $f'(\aaopt)=0$ and $A(\aaopt)=4(1-\aaopt)$, this gives the
+claimed lower bound. The expansion at the critical signal fraction
+and comparison with \eqref{crude} were suggested by Claude Fable.
+
+For the converse first take arbitrary $\lambda\ge18$ and set
+$k=\lambda-6$. We will choose $\lambda$ only at the end.
+Keep $H$ and $b_y$ from the proof of Theorem~\ref{thm:curve}.
+We charge the high cells the information \emph{net} of the
+low-column mean correction. On $H$ write
+\[
+ v_{xy}=\ell-h(b_y),\qquad n_{xy}=p_xW_{xy}v_{xy},\qquad
+ n_y=\sum_{x:(x,y)\in H} n_{xy},\qquad
+ r_x=\sum_{y:(x,y)\in H} W_{xy} v_{xy}.
+\]
+Use $\mathcal N=\sum_x p_x r_x$ for the total in this part of the proof.
+All high values $v_{xy}$ are at least $k-1$.
+
+Let $\tilde t$ equal $t$ off $H$ and zero on $H$. Its column mean
+under $p_x$ is $z_y=1-b_y$. Put
+$F(t)=t(\log^2 t-\lambda\log t)$ and let $\Delta_x$ be the sum over
+$y$ with weights $q_y$ of the tangent at $z_y$ minus $F$, evaluated
+at $\tilde t$. A column with $z_y=0$ has $\tilde t=0$ on every active
+row and contributes zero to this difference. Lemma~\ref{lem:low}
+gives $\Delta_x\ge0$ by the pointwise tangent domination established
+in its proof, with the smaller value of $k$ used here. Let $\Delta=\sum_xp_x\Delta_x$.
+
+Jensen's inequality for $t\log t$ on each column gives
+$C-\mathcal N=\sum_yq_y(\sum_xp_x\tilde t\log\tilde t-z_y\log z_y)\ge0$.
+Summing the tangent identity over columns gives exactly
+\begin{equation}\label{eq:netcost}
+ J-\lambda C
+  =\sum_H n_{xy}(\ell-\lambda+h(b_y))
+     +\sum_H p_xW_{xy} A(b_y)-\Delta .
+\end{equation}
+Indeed $A(b)=(1-b)\log^2(1-b)/b+h(b)^2$, with continuous endpoint
+values. Expanding $v_{xy}(\ell-\lambda+h(b_y))$ cancels the last
+square. We next bound the excess of $\ell$ over $L+\log b_y$.
+
+\emph{First estimate.} For either alphabet constraint,
+\begin{equation}\label{eq:netentropy}
+ \sum_H n_{xy}(\ell-L-\log b_y)
+    \le \mathcal N\log(C/\mathcal N)+\sum_x p_xr_x\log(r_x/C)
+    \le \sum_x p_x C\phi(r_x/C).
+\end{equation}
+When the input alphabet is bounded, use
+$\ell-L-\log b_y\le-\log(dp_x)$ and the entropy bound for
+$p_xr_x/\mathcal N$. For bounded output size let
+$\bar v_y=n_y/(q_y b_y)$ in each high column. Then on $H$
+\[
+ \ell-L-\log b_y
+   = \log\frac{C}{d n_y}
+      +\log\frac{W_{xy} v_{xy}}{C}
+      +\log\frac{\bar v_y}{v_{xy}} .
+\]
+The first term sums to at most $\mathcal N\log(C/\mathcal N)$ by the entropy of
+$n_y/\mathcal N$. For the second use $W_{xy}v_{xy}\le r_x$.
+The last term sums to at most zero in each column by $\log t\le t-1$.
+Finally $\mathcal N\log(C/\mathcal N)\le C-\mathcal N$ proves the second inequality, including
+the case $\mathcal N=0$ by continuity.
+
+\emph{Second estimate.} We claim a bound uniform down to arbitrarily
+small $C>0$,
+\begin{equation}\label{eq:rowloss}
+              C\phi(r_x/C)\le\tfrac12\Delta_x+\frac{9C}{(k-1)^2}.
+\end{equation}
+The left side is at most $(r_x-C)^2/C$ by $\log t\le t-1$.
+If $r_x\ge C$ the claim follows from $r_x\le Ck/(k-1)$ by the
+high-cell row bound. Otherwise put $w=C-r_x$. The key observation
+is that the linear terms in the divergence must be retained.
+Indeed on a high cell the difference between $K_{xy}$ and $W_{xy}v_{xy}$
+equals $W_{xy}(h(b_y)-1)+q_y\le q_y$.
+The sum of these $q_y$ in the row is at most $e^{-k}C/(k-1)$,
+by the row bound on high probability.
+
+For a low cell let $\delta(t,z)$ denote the tangent difference used
+in $\Delta_x$, where $z=z_y$ and $b=1-z$. For $0\le t\le1$ and
+$z>0$ we have $\delta(t,z)\ge(\lambda-2)(t-z)^2/2$ by the second
+derivative in Lemma~\ref{lem:low} and continuity at zero. Thus
+\[
+  \phi(t)\le(1-t)^2\le2b^2+2(t-z)^2
+            \le2b+\delta(t,z)/4.
+\]
+At $z=0$ every remaining active low value is zero and $\phi(0)\le2b$.
+For $1<t<e^k$ the tangent at $z$ dominates the tangent at one,
+by concavity on $[z,1]$. Consequently
+$\delta(t,z)\ge\lambda\phi(t)-t\log^2t\ge4\phi(t)$ by
+\eqref{eq:scalar}. Summing the charges gives the following bound. Here
+$\sum_y q_y b_y=\pi$ is the high probability averaged over all
+rows, and $0\le w\le C$ because $r_x\ge0$.
+\[
+   w\le e^{-k}C/(k-1)+2\pi+\Delta_x/4
+           \le3C/(k-1)+\Delta_x/4 .
+\]
+Multiply by $w/C\le1$ and use $2wu\le w^2+u^2$ at $u=3C/(k-1)$
+to obtain \eqref{eq:rowloss}. No inverse power of the capacity
+appears in the final estimate.
+
+Write $R_{xy}=\ell-L-\log b_y$ on $H$. Combining the estimates gives
+\begin{align}
+ J-\lambda C
+ &=\sum_H n_{xy}\left(L-\lambda+f(b_y)+R_{xy}
+                         +\frac{A(b_y)}{v_{xy}}\right)-\Delta ,
+                                      \label{eq:basic-net}\\
+ \sum_H n_{xy} R_{xy}
+ &\le \tfrac12\Delta+9C/(k-1)^2 .       \label{eq:residual}
+\end{align}
+Take $\lambda=L+\kk-1$. Since $v_{xy}\ge k-1$, $A\ge0$ and
+$\mathcal N\le C$, this implies
+\[
+ \frac JC\le L+\kk+\frac{9}{(k-1)^2}
+    +\max_{0<b\le1}\left(f(b)-\kk+\frac{A(b)}{k-1}\right).
+\]
+The maximum is nonnegative by taking $b=\aaopt$. The function
+$A$ is bounded, $f$ tends to minus infinity at zero, and $f$ has a
+unique maximum at $\aaopt$. Hence for large $L$ all maximizing points
+are in a fixed small neighborhood of $\aaopt$. There
+$f(b)-\kk\le-c(b-\aaopt)^2$ for some $c>0$ since
+$f''(\aaopt)<0$, while $A$ is Lipschitz. Completing the square gives
+a maximum of $A(\aaopt)/(k-1)+O((k-1)^{-2})$.
+This proves the upper expansion.
+\end{proof}
+
+\begin{corollary}[Explicit finite remainder]\label{finitecorr}
+For every $0<C\le L$ with $L+\kk\ge19$, put $K=L+\kk-8$.
+Under either alphabet constraint every capacity-achieving input satisfies
+\[
+  \frac JC\le L+\kk+\min\left\{
+       \frac1K+\frac9{K^2},\ \frac{4(1-\aaopt)}{K}+\frac{10}{K^2}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+The converse above holds at every such $C$, since only the matching
+construction used $C\le\aaopt L$. Here $k-1=K$. Claude Fable
+suggested the first bound by observing $A(b)\le1$. Indeed
+$1-s^2+2s\log s\ge0$ on $(0,1]$ by its derivative and its value at
+one. Put $s=\sqrt{1-b}$ and use continuity. This scalar step is
+also checked in Lean.
+
+To localize the second bound put $y=-\log(1-b)$ for $0<b<1$.
+Differentiation and the series for $y$ give
+\begin{align*}
+ -b^3 f''(b)&=2b+b/(1-b)-2y
+      = b+\sum_{j\ge3}(1-2/j)b^j\ge b,\\
+ -b^3 A'(b)&=y\big((2-b)y-2b\big),\qquad
+ (2-b)y-2b=\sum_{j\ge3}\frac{j-2}{j(j-1)}b^j
+                       \le\frac{b^3}{6(1-b)} .
+\end{align*}
+In particular $f(b)\le\kk-(b-\aaopt)^2/2$ and $A$ decreases.
+For $b\le\aaopt\le4/5$, $y\le2\aaopt\le8/5$, so $|A'(b)|\le4/3$.
+With $u=(\aaopt-b)_+$ we obtain
+\[
+  f(b)-\kk+A(b)/K
+   \le A(\aaopt)/K-u^2/2+4u/(3K)
+   \le A(\aaopt)/K+8/(9K^2).
+\]
+Use continuity at one and add the previous $9/K^2$ term.
+\end{proof}
+
+A complementary observation from Claude Fable is that the supremum
+of $J/C$ is nonincreasing in $C$ when we bound the smaller alphabet.
+If there are more than $d$ active inputs, fix the output law and
+maximize $J$ over probabilities on the active rows with that output.
+The objective is linear and a vertex has at most $d$ positive entries,
+by linear dependence of any larger set of rows. Restrict to that
+support. A fresh erasure output of probability $1-u$ now multiplies
+both $C$ and $J$ by $u$, preserving optimality and the input count.
+This monotonicity alone gives no uniform upper estimate at small
+capacity. The row estimate above does, and the construction uses at
+most $d$ letters on \emph{each} side.
+
+\subsection{Above the transition}
+
+\begin{theorem}\label{secondcurve}
+For fixed $\delta>0$ and $\aaopt\le\theta=C/L\le1-\delta$,
+uniformly as $d$ increases,
+\[
+  \sup J/C=L+f(\theta)
+       +\frac{A(\theta)+H_2(\theta)f'(\theta)}{L}
+       +O_\delta(L^{-2}).
+\]
+\end{theorem}
+\begin{proof}
+Use the symmetric channel with $D_d(a)=C$. Equation~\eqref{eq:signal}
+gives $a=\theta+H_2(\theta)/L+O_\delta(L^{-2})$.
+The division in Theorem~\ref{refined} holds uniformly for these $a$
+with $N=d$, proving the lower bound by Taylor expansion.
+
+For the converse put
+$c=g(\theta)-\theta g'(\theta)=-\theta^2 f'(\theta)\ge0$,
+$\lambda=L+g'(\theta)-1$ and $k=\lambda-6$.
+All shifts from $L$ are bounded in terms of $\delta$.
+The additional constraint is
+$\sum_H n_{xy}/(b_y v_{xy})=\sum_{y:b_y>0}q_y\le1$.
+Thus in \eqref{eq:basic-net} we may add $cL$ outside the sum and
+subtract $cL/(b_y v_{xy})$ inside it to get an upper bound.
+
+For an individual high cell abbreviate $b=b_y$, $v=v_{xy}$,
+$R=R_{xy}$. We claim
+\begin{align}
+ f(b)-\frac{cL}{bv}+\frac{A(b)}v
+ &\le g'(\theta)+
+   \frac{A(\theta)+(c/\theta)(\log\theta-h(\theta)+R)}{L}
+    +O_\delta\left(\frac{1+R^2}{L^2}\right). \label{eq:tangent2}
+\end{align}
+For sufficiently small $b$ this follows from $f(b)\to-\infty$,
+boundedness of $A$ and $R\ge k-L$. Otherwise $b$ lies in a fixed
+interval $[\epsilon,1]$. On it
+\[
+ f(b)-c/b\le g'(\theta)-u_\delta(b-\theta)^2
+\]
+for a constant $u_\delta>0$. Indeed the supporting tangent to $\G$
+at $\theta$ strictly dominates $g$ at all other positive arguments.
+At $\theta=\aaopt$ equality with the tangent on the linear segment
+belongs to $\G$, whereas $g$ itself is strictly smaller there except
+at the endpoints. Uniform strict concavity of $g$ near the allowed
+$\theta$, followed by compactness off the diagonal, gives the bound.
+Use $-L/v\le-1+(v-L)/L$ and
+$A(b)/v\le A(b)/L+O_\delta(L^{-2})$. The resulting numerator at
+order $1/L$ is $A(b)+(c/b)(\log b-h(b)+R)$.
+Replacing $b$ by $\theta$ costs at most
+$O_\delta((1+|R|)|b-\theta|)$ in this numerator, by smoothness
+near $\theta$ and boundedness away from it. Complete the square
+against the strict tangent gap to obtain \eqref{eq:tangent2}.
+
+The remainders sum with weights $n_{xy}$ to $O_\delta(1/L)$.
+To see this, $\sum_H n_{xy}R_{xy}^2=O_\delta(L)$.
+The positive part of $\ell-L$ has bounded fourth moment by
+$\E e^\ell\le d$. Its negative part on $H$ is bounded.
+Also $\sum_H p_xW_{xy}|\log b_y|^4\le\sup_{b\in[0,1]} b|\log b|^4$.
+Use $v\le L+(\ell-L)_+$ and Cauchy--Schwarz.
+
+The coefficient of $\sum n_{xy}R_{xy}$ is now
+$1+c/(\theta L)\le2$ for large $L$, so \eqref{eq:residual}
+absorbs that term into $\Delta$ up to $O_\delta(C/L^2)$.
+The remaining coefficient of $\mathcal N$ is
+$1+O_\delta(1/L)>0$, so use $\mathcal N\le C$.
+Divide by $C\ge\aaopt L$ and use
+$g'(\theta)+c/\theta=f(\theta)$ and
+$(c/\theta)(\log\theta-h(\theta))=H_2(\theta)f'(\theta)$.
+\end{proof}
+
+\subsection{Two optimal input laws for the same channel}
+
+\begin{corollary}\label{cor:gap}
+For fixed $C>0$ the largest possible difference $V_{\max}-V_{\min}$
+between optimal inputs on one classical channel with at most $d$
+inputs and outputs is $C(L+\kk-C+4(1-\aaopt)/L)+O_C(L^{-2})$.
+An optimal input of exactly zero variance is possible on some finite
+channel of capacity $C$ if and only if $e^C$ is rational.
+\end{corollary}
+\begin{proof}
+Nonnegativity and Theorem~\ref{refined} give the upper bound.
+Choose $d$ sufficiently large that $r=\lfloor\sqrt d\rfloor>e^C$.
+Let $N$ be the largest multiple
+of $r$ at most $d-r$. Use the symmetric signal with $a=\aaopt$,
+$s=C/D_N(a)$, and split the erasure into $r$ equally likely labels.
+Group the outputs into $r$ bins, each with $N/r$ signals and one
+erasure label. Each bin has mass $1/r$ under the original output $q$.
+
+Append $r$ input rows. Each chooses a bin using one of the cyclic
+shifts of a vector $u$, then samples from $q$ conditioned on that bin.
+The new rows alone, used uniformly, have average $q$. Put
+$b=\lfloor r e^{-C}\rfloor$. For large $r$ choose $u$ with
+$b$ entries $(1-z)/b$, one entry $z$ and the rest zero, choosing
+$z\in[0,1/(b+1)]$ by continuity to give entropy $\log r-C$.
+All the old and new rows now have divergence $C$ from $q$. Thus
+the two input laws are both optimal, and the new variance is
+\[
+ z(1-z)\log^2((1-z)/(bz))=O(1/b),
+\]
+since $bz\le1$ and $v\log^2 v$ is bounded on $[0,1]$.
+For the first variance use the lower expansion in
+Theorem~\ref{refined}, since $\log N=L+O(d^{-1/2})$.
+
+If $e^C=r/b$ with positive integers $b<r$, the same cyclic bin
+channel with $u$ uniform on $b$ bins attains zero exactly. Conversely,
+at zero variance the active support matrix $A$ has entries in
+$\{0,1\}$ with $Aq=v\mathbf1$, $A^\top p=v\mathbf1$, $v=e^{-C}$.
+Together with the two mass-one equations this is a rational linear
+system. Its value $v$ is unique since pairing $p$ from one solution
+with $q$ from any other gives both values as $p^\top A q$.
+Consistency gives a rational solution by elimination, so $v$ is rational.
+\end{proof}
+
+\section{A common high-information estimate}\label{sec:truncate}
+
+For the remaining three models fix $C>0$. Use
+\[
+  k=L-\sqrt L,\qquad T=L+4\log L,\qquad
+  H=\{\ell\ge k\},\quad A=\{k\le\ell\le T\}.
+\]
+Let $\pi=\Prb(H)$, let $m$ denote the measure with weights
+$\ell\lb_A$ times the true probability, and write $M=\sum m$.
+We use $m_j$ for column sums. For classical joint laws take the
+smaller alphabet as the columns.
+
+For quantum ensembles expand each row and the average in orthonormal
+eigenbases. Write $w_{xi}$ and $q_j>0$ for their eigenvalues, and
+$S_{xij}$ for the squared moduli of the overlaps. Index all eigenvectors
+in the support of the average, retaining zero eigenvalues of each row.
+In the classical representation of the two moments \cite{tt},
+\begin{equation}\label{eq:spectral}
+ \Prb(x,i,j)=p_xw_{xi}S_{xij},\quad
+ \mu(x,i,j)=p_xq_jS_{xij},\quad t=w_{xi}/q_j .
+\end{equation}
+This follows by expanding the traces. Each $S_x$ is doubly stochastic,
+and the column marginal of both measures is $q$. In particular the
+reference conditional mean of $t$ in each column is one. We have
+$\E e^\ell\le d$ since $t\le1/q_j$. The same facts hold for the
+classical joint law with reference $p_xq_j$ and $t=W_{xj}/q_j$.
+
+In both representations $\sum\mu\phi(t)=C$. Thus
+$\pi\le C/(k-1)$ and $M\le Ck/(k-1)$. For $T>2$ the tail satisfies
+\[
+ \E[\ell^2\lb_{\ell>T}]\le T^2 e^{-T}d=O(L^{-2}).
+\]
+Throughout the next sections choose $\lambda=L+\log L+O_C(1)$.
+Consequently
+\begin{equation}\label{eq:truncate}
+ \lambda\pi=M+o(1),\qquad
+ \E[\ell(\ell-\lambda)\lb_{\ell>T}]=o(1) ,
+\end{equation}
+uniformly in the laws under consideration. In the first estimate
+the discrepancy on $A$ is at most $\pi\max(\lambda-k,T-\lambda)$.
+
+Write $r_j=\Prb(H,j)$ and $b_j=r_j/q_j$. Whenever an atom in $A$
+satisfies $\ell\le\log u+\log b_j-\log r_j$, summation gives
+\begin{equation}\label{eq:high}
+ \E[\ell(\ell-\lambda)\lb_A]\le
+ \sum_A m(\log u+\log b_j)+
+ M(L+\log T-\lambda-\log M).
+\end{equation}
+Indeed $r_j\ge m_j/T$ and the entropy of $m_j/M$ is at most $L$.
+Use the limiting value zero for $M\log M$ at zero. In
+\eqref{eq:spectral} take $u=w_{xi}$. For a joint law take
+$u=a_x=\Prb(H\mid X=x)$, since $W_{xj}\le a_x$ on $H$.
+
+\subsection{The pure case}
+
+Now the information values are $-\log q_j$ with probabilities $q_j$.
+For high atoms $u=b_j=1$. On the low event
+$z=-\log(1-\pi)\le\ell<k$. The maximum of
+$\ell(\ell-\lambda)$ on $[z,k]$ is at $z$ for large $L$, because
+$z=O_C(1/L)$ and $k(k-\lambda)\to-\infty$.
+Hence the low contribution is at most $-\lambda\pi+o(1)=-M+o(1)$.
+With $\lambda=L+\log L-\log C-2$, \eqref{eq:high} yields
+\[
+ J-\lambda C\le M(1+\log(C/M))+o(1)\le C+o(1),
+\]
+as required. Section~\ref{sec:match} gives equality asymptotically.
+
+\section{The cost of mixing quantum outputs}\label{sec:mixed}
+
+For a mixed ensemble put $\lambda=L+\log L-\log C+\kk-2$.
+We can restrict to $J\ge CL$, since otherwise the desired bound
+holds for all sufficiently large $d$. In each input row define
+\[
+ K_{x,F}=\sum_{(i,j)\in F}q_j S_{xij}\phi(w_{xi}/q_j)
+\]
+for any subset $F$ of that row, so $K_{x,\mathrm{all}}=C$.
+The low cost $K_{\rm low}=\sum_x p_x K_{x,H^c}$ obeys
+\begin{equation}\label{eq:cheap}
+ CL\le J\le (T+2)C-(T-k)K_{\rm low}+O(L^{-2})
+\end{equation}
+by \eqref{eq:scalar} and the tail bound. Thus
+$K_{\rm low}=O_C((\log L)/\sqrt L)$.
+
+The remaining issue is that a large eigenvalue of a row can overlap
+a very small eigenvalue of the average. Changing eigenvectors also
+moves mass in the opposite direction. We quantify that cost in the
+columns with large average eigenvalues. All projections below act
+on the support of $\sigma$. Write
+\[
+  Q=\lb_{\{\sigma\ge1/8\}},\qquad R=\lb_{\{\sigma\le e^{-k}\}},
+ \qquad K_Q=\sum_x p_x K_{x,\{j:q_j\ge1/8\}}.
+\]
+Let $M_{\rm big}$ be the mass under $m$ of atoms with $w_{xi}\ge1/4$.
+Every column in $Q$ is low and every high cell has column in $R$.
+
+\begin{lemma}[Cost in the large columns]\label{lem:projection}
+For every fixed real $b$,
+$(\lambda-b)K_Q\ge M_{\rm big}-o(1)$.
+\end{lemma}
+\begin{proof}
+Set $\varepsilon=L^{-1/6}$ and $\eta=\sqrt\varepsilon$.
+Rows with $K_{x,H^c}>\varepsilon^2$ have total input probability
+$o(1)$ by \eqref{eq:cheap}. Their contribution to $M_{\rm big}$
+is $o(1)$ since each row contributes at most $Ck/(k-1)$ before
+weighting by $p_x$.
+
+Fix a remaining row, write $\rho=\rho_x$, and suppress $x$.
+For $0\le w\le1$, $0<q\le1$,
+$(w-q)^2\le2q\phi(w/q)$ by integrating the second derivative $1/w$
+of $w\log(w/q)-w+q$ and using continuity at zero. On $H$ also
+$(w-q)^2\le w$. Expanding in the two bases gives
+\[
+ \|\rho-\sigma\|_{\op}^2\le\|\rho-\sigma\|_{\hs}^2
+  =\sum_{ij}S_{ij}(w_i-q_j)^2
+ \le 2\varepsilon^2+C/(k-1)=O_C(\varepsilon^2).
+\]
+Let $B=\lb_{\{\rho\ge1/4\}}$ and $P=\lb_{\{\rho\ge\eta\}}$,
+so $B\le P$ for large $L$. Since
+\[
+ \tfrac14\|B(I-Q)\|_{\op}\le\|B\rho(I-Q)\|_{\op}
+ \le\|\rho-\sigma\|_{\op}+\tfrac18\|B(I-Q)\|_{\op},
+\]
+we have $\|B(I-Q)\|_{\op}=O_C(\varepsilon)$.
+It follows that for some constant $c_C$ independent of the dimension,
+\begin{equation}\label{eq:compress}
+  P Q\sigma P\ \ge\ B\rho B-c_C\varepsilon P .
+\end{equation}
+Indeed $\|B(Q\sigma-\rho)\|_{\op}=O_C(\varepsilon)$. In the
+decomposition $P=B+(P-B)$ this controls the first diagonal block
+and both off-diagonal blocks of the difference, while its last
+diagonal block is positive semidefinite.
+
+In the $Q$ columns paired with $I-P$ one has $w_i/q_j\le8\eta$,
+so $\phi(w_i/q_j)\ge1-o(1)$ uniformly. The row cost in these
+columns is therefore at least
+\begin{align*}
+ (1-o(1))\|(I-P)Q\sigma^{1/2}\|_{\hs}^2
+ &\ge (1-o(1))\|RPQ\sigma^{1/2}\|_{\hs}^2\\
+ &\ge (1-o(1))\big(\tr(R B\rho B)-c_C\varepsilon\tr(RP)\big).
+\end{align*}
+Here $RQ=0$ gives the first inequality and \eqref{eq:compress}
+the second. The first trace dominates the probability of high cells
+with $w_i\ge1/4$ in this row. For the other trace, cells in $P,R$
+have $\ell\ge k+\log\eta$, so
+\[
+  C\ge\eta(k+\log\eta-1)\tr(RP).
+\]
+Multiplication by $\lambda-b$ makes the error $O_C(\varepsilon/\eta)=o(1)$.
+On $A$, $\ell\le T$ and $(\lambda-b)/T\to1$. The possible
+shortfall from replacing this ratio by one is $o(1)$, since the total
+weighted mass is bounded by $Ck/(k-1)$.
+Sum the row bounds with weights $p_x$ to obtain the assertion.
+\end{proof}
+
+On the $Q$ columns the total of $\mu(t-1)$ is zero. Since $t\le8$
+there, \eqref{eq:scalar} and Lemma~\ref{lem:projection} bound their
+contribution to $J-\lambda C$ by
+$-(\lambda-2-\log 8)K_Q\le-M_{\rm big}+o(1)$.
+On the other columns Lemma~\ref{lem:low} bounds the low contribution
+by $\sum_A m h(b_j)+o(1)$, since $h\le1$ and
+$\sum_j|\lambda r_j-m_j|=o(1)$ by the same estimate as
+\eqref{eq:truncate}. In \eqref{eq:high}, cells with $w_{xi}<1/4$
+satisfy $\log w_{xi}\le-1$, while all other logarithms of $w_{xi}$
+are nonpositive. Adding the three bounds and using $f\le\kk$ gives
+\[
+ J-\lambda C\le M(L+\log L-\lambda-\log M+\kk-1)+o(1)
+              \le C+o(1).
+\]
+This proves the upper bound for general quantum outputs.
+
+\section{Classical joint laws without row balance}
+
+Here $p_x,q_j$ are the marginals, and $a_x,b_j$ the conditional
+probabilities of $H$ given the respective coordinates. We choose
+$\lambda=L+\log L-\log C+2\kk-2$. In contrast to the channel
+case, the row divergence can be arbitrarily large. Both marginal
+constraints now contribute to the low part.
+
+Let $U$ be the true subprobability on $H^c$ extended by zero to $H$,
+let $\mu_{xj}=p_xq_j$, and put
+\[
+ c_{xj}=\frac{(1-a_x)(1-b_j)}{1-\pi},\qquad
+ E_0=\sum_{xj} U_{xj}\log\frac{U_{xj}}{\mu_{xj}c_{xj}} .
+\]
+The two measures in this divergence have the same marginals and
+mass $1-\pi$. A zero denominator always has zero numerator.
+Writing $t_0=U/\mu$, we have
+$E_0=\sum\mu c\phi(t_0/c)\ge0$, with zero terms omitted.
+
+\begin{lemma}\label{lem:lowjoint}
+The low second moment satisfies
+$\sum U\log^2t_0\le(k+2)E_0+O_C(\pi)$.
+\end{lemma}
+\begin{proof}
+For $0<t_0\le1$ bound the squared logarithm by
+$2\log_-^2(t_0/c)+2\log_-^2 c$, where $\log_-z=\max(0,-\log z)$.
+By \eqref{eq:scalar} the first part weighted by $U$ costs at most
+$4\mu c\phi(t_0/c)$. The second part sums to $O(\pi)$ by the
+marginals of $U$, since
+$\log_-c\le-\log(1-a_x)-\log(1-b_j)$ on its support and
+$(1-v)\log^2(1-v)\le2v$.
+
+For $t_0>1$ and $c\le1$, we have
+$c\phi(t_0/c)\ge\phi(t_0)$ by differentiation in $c$.
+Equation~\eqref{eq:scalar} then gives the claimed factor.
+For $t_0>1$ and $c>1$ use
+\[
+ \log^2t_0\le\log_+^2(t_0/c)+2\log t_0\log c,\qquad
+ 0\le\log c\le-\log(1-\pi).
+\]
+Here $\log_+z=\max(0,\log z)$. The first term uses
+\eqref{eq:scalar} again and the second sums with weights $U$ to
+$O_C(\pi)$ since $\E\ell_+\le C+1/e$ by $-t\log t\le1/e$.
+The cellwise charges are disjoint and $k+2\ge4$ for large $L$.
+\end{proof}
+
+Since the low first moment is $E_0+\sum U\log c$, the low contribution
+to $J-\lambda C$ is at most
+\begin{align*}
+ &\lambda\bigg(\sum_x p_xa_x h(a_x)+\sum_j q_jb_j h(b_j)
+                    +(1-\pi)\log(1-\pi)\bigg)+O_C(\pi)\\
+ &\hspace{12mm}=\sum_A m\big(h(a_x)+h(b_j)\big)-M+o(1).
+\end{align*}
+We used $\lambda\ge k+2$, the two marginal versions of
+\eqref{eq:truncate} and $\lambda\pi^2=o(1)$.
+Apply \eqref{eq:high} with $u=a_x$ and use $f\le\kk$ twice.
+This gives
+$J-\lambda C\le M(1+\log(C/M))+o(1)\le C+o(1)$.
+
+\section{Matching rare-event constructions}\label{sec:match}
+
+Set $N=d-1$, $a=\aaopt$, and let $p$ now denote a small scalar
+parameter. Throughout this section take $C/(2L)\le p\le2C/L$.
+We list complete information laws. The formulas below describe
+the first and second moments of the displayed constructions before
+adjusting $p$ to meet the constraint.
+
+\subsection{A classical joint law}
+
+Give each of $N$ rare diagonal cells probability $p/N$. Put
+$(s-p)/N$ in each of the $2N$ cells joining one rare and one common
+symbol, where $s=p/a$. The common diagonal gets $1-2s+p$. Thus the
+three pairs of total mass and ratio are
+\[
+ (p,Na^2/p),\qquad
+ (2(s-p),(1-a)/(1-s)),\qquad
+ (1-2s+p,(1-2s+p)/(1-s)^2).
+\]
+With $D=\log(Na^2/p)$, direct expansion gives
+\[
+ I(p)=p(D+1-2h(a))+O(p^2),\qquad J(p)=pD^2+O(p).
+\]
+In particular the common diagonal contributes $p+O(p^2)$ to the mean.
+
+\subsection{A simplex of mixed states}
+
+Let $v_0,\dots,v_N$ be unit vectors in $\mathbb C^N$ with zero mean
+and average projector $I_N/N$. One choice is
+$(v_x)_j=N^{-1/2}\exp(2\pi\mathrm{i}xj/d)$ for $1\le j\le N$.
+In a space with one additional unit vector $e_0$ orthogonal to the
+simplex, set
+\[
+ s=p/a,\quad u=(s-p)/N,\quad w=1-s+p,\quad \delta=p/(w-u),
+ \qquad
+ \psi_x=\sqrt{1-\delta}\,e_0+\sqrt{\delta}\,v_x.
+\]
+Use the $d$ equiprobable outputs
+$\rho_x=uI_d+(w-u)|\psi_x\rangle\langle\psi_x|$.
+For large $d$ we have $0<\delta<1$. The eigenvalues are $w$ once
+and $u$ with multiplicity $N$. The average has eigenvalues $1-s$
+on $e_0$ and $s/N$ on its orthogonal complement. Formula
+\eqref{eq:spectral} gives the same four pairs in every row.
+\[
+ \begin{array}{c|cc}
+     &e_0 & e_0^\perp\\ \hline
+ w & (w(1-\delta), w/(1-s)) & (w\delta,wN/s)\\[2pt]
+ u & (u\delta,u/(1-s)) & (u(N-\delta),1-a).
+ \end{array}
+\]
+The equal row divergences prove optimality of the uniform law.
+With $D=\log(Na/p)$ these moments are
+\[
+ I(p)=p(D+1-h(a))+O(p^2),\qquad
+ J(p)=pD^2+O(p+p^2 L).
+\]
+Indeed $w\delta=p+O(p^2/N)$, $\log w=O(p)$,
+$\log(w/(1-s))=p+O(p^2)$ and $u\delta=O(p^2/N)$.
+For pure outputs take $a=1$, so $u=0$, ignoring both zero-mass
+cells. The formulas continue to hold with $h(1)=0$.
+
+\subsection{Solving the information constraint}
+
+In all three cases $D=\log(N/p)+b$ and
+$I(p)=p(D+c+O(p))$ with constants $b,c$ given above.
+At the two endpoints of our interval $I(p)$ tends to $C/2$ and $2C$.
+Hence a solution to $I(p)=C$ exists by continuity, and any such
+solution in this interval satisfies $p\sim C/L$. Then
+\[
+ \frac{J(p)}{C}=D-c+o(1)
+   =L+\log L-\log C+b-c+o(1).
+\]
+For the joint law $b-c=2\kk-1$, for the mixed states $b-c=\kk-1$,
+and for pure states $b-c=-1$. Together with Theorem~\ref{thm:curve}
+and the three upper bounds this proves Theorem~\ref{thm:limits}.
+
+\section{Numerical checks and limitations}
+
+At $C=1$ the following table subtracts $L$ from $J/C$ for the
+classical channel, and $L+\log L$ in each of the other columns.
+The first row illustrates how slowly the constants emerge.
+We solve for the required probability in decimal arithmetic with
+63 digits of precision. The classical column uses the fixed
+fraction $\aaopt$ and $N=d-1$ signals.
+
+% BEGIN CHECKED TABLE dispersion
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$\log_2 d$ & Classical & Pure & Mixed & Joint\\
+\midrule
+8 & 0.339080 & -0.384883 & -0.302746 & -0.165450\\
+16 & 0.256943 & -0.612591 & -0.492512 & -0.328307\\
+32 & 0.216959 & -0.767507 & -0.621564 & -0.448646\\
+64 & 0.197826 & -0.864973 & -0.703689 & -0.527301\\
+256 & 0.183836 & -0.957428 & -0.783020 & -0.604435\\
+1,024 & 0.180385 & -0.987293 & -0.809292 & -0.630213\\
+4,096 & 0.179526 & -0.996324 & -0.817397 & -0.638197\\
+16,384 & 0.179311 & -0.998958 & -0.819797 & -0.640567\\
+\midrule
+Limit & 0.179239 & -1.000000 & -0.820761 & -0.641521\\
+\bottomrule
+\end{tabular}
+\end{center}
+% END CHECKED TABLE dispersion
+
+A separate calculation reconstructs the density matrices and their
+logarithms for dimensions 4, 7, 13 and 22. It compares 276 pairs of
+trace moments with the four-cell formula and checks each average matrix.
+We also test 225 balanced channels with cyclic rows, the high-threshold
+bound in 75 eligible cases and two optimal input laws in five explicit
+channels. A second grid covers 300 near-extremal signals under the
+two alphabet bounds. At $d=2^{500}$, $L(J/C-L-\kk)$ on the
+distinguished signal is $0.81424$ against $4(1-\aaopt)=0.81275\ldots$.
+In 81 products with asymmetric binary channels, we check
+\eqref{eq:netcost}, the bound by the sum of row charges in
+\eqref{eq:netentropy}, and \eqref{eq:rowloss} row by row.
+Three additional row checks use capacities down to $10^{-22}$.
+At $\log_2 d=4096$ and $\theta=0.93$, the symmetric construction
+gives $L(J/C-L-f(\theta))=0.337789$ against a limit of $0.337950$.
+A further $3{,}185$ numerical evaluations use a cyclic signal with
+two groups of wrong letters, varying the mass split and group sizes,
+and the symmetric reference. An erasure sets capacity to one nat.
+At $\log_2 d=4096$ the largest observed scaled correction was
+$0.812933$, below the explicit upper bound $0.818538$ from
+Corollary~\ref{finitecorr}. Nearly indistinguishable grid values
+cannot determine a maximizing channel.
+
+The portable Lean result \texttt{smaller\_alphabet} uses both alphabet
+bounds. It assumes equal divergence on every indexed input and a
+positive output law, obtained by deleting inactive letters here.
+The root interval and its optimality on the open interval are
+formalized. Uniqueness and the decimals come from analysis and
+bisection respectively. The harmonic-mean improvement, finite
+remainder and asymptotic statements are written proofs.
+The mixed and unrestricted asymptotics above hold for
+fixed positive information. Their analogues with a growing fraction
+of full capacity remain open here.
+
+\begin{thebibliography}{9}
+\bibitem{ppv}
+Y. Polyanskiy, H. V. Poor and S. Verd\'u.
+\href{https://doi.org/10.1109/TIT.2010.2043769}
+{Channel coding rate in the finite blocklength regime}.
+IEEE Transactions on Information Theory 56 (2010), 2307--2359.
+
+\bibitem{tt}
+M. Tomamichel and V. Y. F. Tan.
+\href{https://arxiv.org/abs/1308.6503}
+{Second-order asymptotics for the classical capacity of image-additive quantum channels}.
+Communications in Mathematical Physics 338 (2015), 103--137.
+
+\bibitem{rw}
+D. Reeb and M. M. Wolf.
+\href{https://arxiv.org/abs/1304.0036}
+{Tight bound on relative entropy by entropy difference}.
+IEEE Transactions on Information Theory 61 (2015), 1458--1473.
+
+\bibitem{si}
+Y. Sakai and K. Iwata.
+\href{https://arxiv.org/abs/1601.07678}
+{Extremal relations between Shannon entropy and $\ell_\alpha$-norm}.
+arXiv:1601.07678 (2016).
+\end{thebibliography}

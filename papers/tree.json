@@ -1,0 +1,30 @@
+{
+  "abstract": "A known pure state is to be prepared at terminals whose distances are realized by a tree. We charge for ideal Bell pairs by length, with free classical communication. We show that the entire one-shot fidelity curve, even with arbitrary extra relay points and postselection, reduces to pure approximation with simultaneous tree ranks. For independent copies we derive a joint Gaussian formula for the second-order cost. Its covariance uses the fluctuations of the marginal information operators. Equal edge entropies and even equal edge spectra can give different second-order costs. When the marginal outside a root system commutes with the lifted subtree marginals, we also determine the logarithmic correction up to bounded error. It is minus one half the sum of the lengths of the nonflat edges times the logarithm of the block length. An exact product rule extends this correction to independent pieces meeting at shared vertices. The quantum arguments are written proofs.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 proposed the equal-label binomial argument, a fixed-supply counterexample, re-rooting and one-shot tests, the edge-product rule and the negative-correlation test law. It requested a flat-edge support justification. Codex derived the commuting expansion, articulation product and partial-layer certificates. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "entanglement cost",
+    "quantum information",
+    "tree tensor networks",
+    "second-order asymptotics",
+    "information variance"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "Two quantum targets may need the same resources at first order and still have different costs at a fixed accuracy. The distinction comes from correlations among the information requirements of different cuts of the network. Code reproduces finite examples, and the quantum limit arguments are written proofs.",
+  "primary_category": "quant-ph",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-2",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Tree entanglement costs beyond the entropy rate"
+}

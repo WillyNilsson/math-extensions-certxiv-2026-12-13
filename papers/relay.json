@@ -1,0 +1,30 @@
+{
+  "abstract": "Let all but at most two vertices of a multigraph be terminals. We use an integer packing theorem to give the exact number of perfect shared key bits from independent private edge bits, and of deterministic GHZ bits from ideal Bell pairs. The tree packing part has a Lean proof in a companion article. With one helper we also determine the interval of uses when a leaf is forbidden. For independent uses of pure bipartite quantum links with correlated public flags we derive the optimal fidelity exponent. A Gaussian minimum over active partitions determines the critical window, with sharp bounds at atoms. Above capacity the moderate-deviation constant uses the minimum variance on the convex hull of active partitions. Below capacity it uses the largest variance of one active partition. These information results are written proofs. A three-helper example separates both operational quantities from the fractional packing rate.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 suggested the necessary leaf restrictions, marking examples, Gaussian atom bounds, a curvature check and a distinction between shortfall and infidelity. Codex proved the nonleaf characterization, extended the operational arguments to two helpers using its packing theorem and derived the exponents and two-sided moderate deviations. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "GHZ distillation",
+    "Steiner tree packing",
+    "finite blocklength",
+    "strong converse",
+    "public flags"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "With up to two helpers, the same partition value determines exactly how many perfect private key bits or shared GHZ bits can be obtained from a network of ideal links. We derive the optimal fidelity exponent and limiting fluctuations for repeated use of pure links with public flags. The operational deductions are written proofs. The companion proves the packing criterion in Lean.",
+  "primary_category": "quant-ph",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-2",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Tree packings and GHZ fidelity with up to two helpers"
+}

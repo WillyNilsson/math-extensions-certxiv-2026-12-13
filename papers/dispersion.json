@@ -1,0 +1,30 @@
+{
+  "abstract": "How much can information fluctuate if a channel's capacity is fixed? We optimize the second moment $J$ of information density, so the variance is $J-C^2$ at capacity $C$ nats. Write $L=\\log d$ and fix $C>0$. For classical channels with smaller alphabet of size at most $d$, the largest $J/C$ is $L+\\kappa+4(1-a_*)/L+O(L^{-2})$, where $a_*=0.796812\\ldots$ and $\\kappa=0.179239\\ldots$. For quantum outputs of dimension $d$ the answer increases to $L+\\log L-\\log C+\\kappa-1+o(1)$. Pure outputs lose the constant $\\kappa$. Dropping the capacity condition and fixing only classical mutual information gives yet another constant, $2\\kappa-1$. The classical correction holds uniformly down to arbitrarily small positive capacity. We also derive the transition up to full capacity and the largest gap between two optimal input laws of a single classical channel. The asymptotics are written proofs. Lean checks a finite channel bound and several ingredients of the optimization.",
+  "ai_provenance": {
+    "human_role": "Willy Nilsson initiated the project, set the research direction and coordinated the work. ChatGPT/Codex developed the mathematical arguments, wrote the paper and code, and ran the checks. Claude Fable 5.2 derived the lower coefficient 4(1-a*), proposed dilution, a finite correction bound and a split-signal test. Codex derived the uniform converse, the above-transition expansion and a localized finite remainder with the sharp coefficient. The named contributions are AI assistance. No independent human proof audit is claimed.",
+    "models": [
+      "ChatGPT",
+      "Codex",
+      "Claude Fable 5.2",
+      "Lean 4.33.1"
+    ]
+  },
+  "authors": [
+    "Willy Nilsson"
+  ],
+  "keywords": [
+    "information variance",
+    "quantum ensembles",
+    "channel dispersion",
+    "asymptotics",
+    "finite alphabets"
+  ],
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "plain_summary": "How much can information fluctuate if the average is fixed? We compare classical channels, pure and mixed quantum outputs, and unrestricted joint distributions. Code recomputes the examples and Lean checks finite component inequalities. The sharp asymptotic comparisons are written proofs.",
+  "primary_category": "math.PR",
+  "prior_venue_note": "Research manuscript and reproducibility materials posted on GitHub in the linked repository.",
+  "requested_tcb": "TCB-2",
+  "source_repo_url": "https://github.com/WillyNilsson/OpenAIAnthropicMathExtensions",
+  "submitter_track": "independent_or_student",
+  "title": "Extremal information variance at fixed capacity"
+}
